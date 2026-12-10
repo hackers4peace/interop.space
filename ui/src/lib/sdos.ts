@@ -43,6 +43,7 @@ const LEGACY_IDS: Record<string, string> = {
   oasis: 'https://www.oasis-open.org/',
   lf: 'https://www.linuxfoundation.org/',
   apache: 'https://www.apache.org/',
+  ogc: 'https://www.ogc.org/',
   nlnet: 'https://nlnet.nl/',
   sta: 'https://www.sovereign.tech/',
   localfirst: 'https://www.localfirst.fm/',

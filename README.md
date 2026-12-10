@@ -21,6 +21,7 @@ Run from the repository root with `devbox run <script>`:
 | `dump` | Runs the W3C staged crawl (alias for `dump:w3c`) |
 | `dump:w3c` | Runs W3C stages; writes `data/dump/w3c/*.nq` and per-stage logs |
 | `dump:ietf` | Runs IETF stages; writes `data/dump/ietf/*.nq` and per-stage logs |
+| `dump:apache` | Runs ASF stages; reads `data/apache/overlay.json` and writes `data/dump/apache/*.nq` |
 | `dump:w3c-references` | Crawls rendered W3C specs and records every reference URL (`data/dump/w3c/references.json`); resumable |
 | `dump:ietf-references` | Same for RFCs via `datatracker.ietf.org/doc/html` (`data/dump/ietf/references.json`); ~25 min, resumable |
 | `dump:cross` | Links both reference files into `data/dump/cross/refs.nq` + `cross-report.json`; no network |
@@ -249,6 +250,30 @@ publishing a partial list. `seed` includes this directory in `all`, and
 `devbox run seed -- localfirst` seeds only these files. See
 `data/localfirst/README.md` for sources, the RDF mapping and refresh steps.
 
+## Apache data
+
+`dump:apache` runs the ASF staged import on its own `apache` Temporal task
+queue. It reads the reviewed overlay in `data/apache/overlay.json` and writes
+`data/dump/apache/groups.nq`, `people.nq`, `specs.nq` and `software.nq`.
+
+The Dagger module name in `dagger.json` is `dcent-quest`; keep it when changing
+the engine version. Renaming the module broke function exposure with the
+generated TypeScript bindings. The engine is pinned to `v0.21.12` in both
+`dagger.json` and `_EXPERIMENTAL_DAGGER_RUNNER_HOST`.
+
+At the current snapshot it emits 238 groups (215 PMCs + 23 podlings), 9,162
+committers with PMC/PPMC and committer edges, 18 specifications, and 441 active
+projects with `ex:sdo <https://www.apache.org/>` plus curated
+`doap:implements` claims. Releases are not imported yet; see
+`data/apache/README.md` for the overlay contract, Jena conformance evidence and
+the release follow-up.
+
+Merge the Apache identity delta after the people stage:
+
+```sh
+STAGES_DIR=data/dump/apache devbox run identities:write
+```
+
 ## IETF crawl
 
 `dump:ietf` runs the same stage-file model against the IETF Datatracker, on its
@@ -381,6 +406,8 @@ identity-map identifiers, and since the identity rework they are URNs:
 | W3C person | `urn:w3c:person:<id>` |
 | W3C group | `urn:w3c:group:<id>` |
 | W3C affiliation (organization) | `urn:w3c:affiliation:<id>` |
+| Apache person | `urn:apache:person:<uid>` |
+| Apache group / project | `urn:apache:group:<id>` / `urn:apache:project:<id>` |
 | GitHub account | `github:<numeric>` / `github-user:<login>` |
 
 Creators of the edges keep using the local identity, so membership is
@@ -403,6 +430,8 @@ devbox run identities                       # W3C dry run: counts, collisions, r
 devbox run identities:write                 # W3C: rewrite data/identities.json
 STAGES_DIR=data/dump/ietf devbox run identities        # IETF dry run
 STAGES_DIR=data/dump/ietf devbox run identities:write  # IETF: apply
+STAGES_DIR=data/dump/apache devbox run identities        # Apache dry run
+STAGES_DIR=data/dump/apache devbox run identities:write  # Apache: apply
 ```
 
 The merge keeps committed order, appends new entries sorted by `id`, unions

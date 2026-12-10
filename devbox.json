@@ -29,7 +29,7 @@
     "apache-jena-fuseki": "latest"
   },
   "env": {
-    "_EXPERIMENTAL_DAGGER_RUNNER_HOST": "docker-container://dagger-engine-v0.21.9",
+    "_EXPERIMENTAL_DAGGER_RUNNER_HOST": "docker-container://dagger-engine-v0.21.12",
     "FUSEKI_URL": "https://sparql.hackers4peace.net/catalog",
     "FUSEKI_SSH_HOST": "root@5.75.154.192"
   },
@@ -42,6 +42,7 @@
       "dump": "mkdir -p data/dump/w3c && dagger call dump-w-3-c --source=. -o ./data/dump/w3c && bun run scripts/stage-status.ts w3c",
       "dump:w3c": "mkdir -p data/dump/w3c && dagger call dump-w-3-c --source=. -o ./data/dump/w3c && bun run scripts/stage-status.ts w3c",
       "dump:ietf": "mkdir -p data/dump/ietf && dagger call dump-ietf --source=. -o ./data/dump/ietf && bun run scripts/stage-status.ts ietf",
+      "dump:apache": "mkdir -p data/dump/apache && dagger call dump-apache --source=. -o ./data/dump/apache && bun run scripts/stage-status.ts apache",
       "dump:w3c-references": "mkdir -p data/dump/w3c && dagger call dump-w-3-c-references --source=. -o ./data/dump/w3c",
       "dump:ietf-references": "mkdir -p data/dump/ietf && dagger call dump-ietf-references --source=. -o ./data/dump/ietf",
       "dump:cross": "mkdir -p data/dump/cross && dagger call dump-cross --source=. -o ./data/dump/cross && bun run scripts/stage-status.ts cross",

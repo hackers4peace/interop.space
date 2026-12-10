@@ -25,6 +25,7 @@ export type SoftwareSpec = {
   name: string // catalog name when the spec is in the catalog, else the tail
   shortname?: string
   landingPage?: string
+  sdo?: string // ex:sdo, URL of the standards body that owns the spec
 }
 
 // One end of a dependency edge: used for both directions, so a project can

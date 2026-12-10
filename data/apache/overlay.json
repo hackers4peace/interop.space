@@ -1,0 +1,472 @@
+{
+  "snapshot": "2026-12-09",
+  "projects": {
+    "parquet-format": {
+      "description": "Apache Parquet Format is the specification of the Parquet columnar file format: the file layout and the Thrift definitions used to read and write Parquet metadata.",
+      "homepage": "https://parquet.apache.org/docs/file-format/",
+      "repository": [
+        "https://github.com/apache/parquet-format"
+      ],
+      "category": [
+        "file-format"
+      ],
+      "note": "projects.json carries only name, maintainer and release[] for parquet-format, so the overlay supplies description, homepage and repository and forces the spec project into the catalog. The 2.14.0 release is the parquet-format artifact release, not the thrift FileMetadata.version stored in files."
+    },
+    "jena": {
+      "repository": [
+        "https://github.com/apache/jena"
+      ],
+      "note": "projects.json has the outdated git://git.apache.org/jena.git; repositories.json has https://gitbox.apache.org/repos/asf/jena.git and GitHub mirrors the repository at https://github.com/apache/jena."
+    },
+    "orc-format": {
+      "homepage": "https://orc.apache.org/specification/",
+      "repository": [
+        "https://github.com/apache/orc-format"
+      ],
+      "note": "projects.json carries only name, maintainer and release[] for orc-format; the specification lives on the ORC site and the repository holds the specification documents and the protobuf definition."
+    }
+  },
+  "specs": [
+    {
+      "id": "ossie-core",
+      "uri": "https://ossie.apache.org/spec/",
+      "name": "Apache Ossie Core Metadata Specification",
+      "shortname": "ossie-core",
+      "sdo": "https://www.apache.org/",
+      "group": "ossie",
+      "specProject": "incubator-ossie",
+      "landingPage": "https://ossie.apache.org/spec/",
+      "editorDraft": "https://github.com/apache/ossie/blob/main/core-spec/spec.md",
+      "publisher": "Apache Ossie PPMC",
+      "status": "DRAFT 0.3.0.dev0",
+      "source": "https://github.com/apache/ossie",
+      "note": "The /spec/ page is still a placeholder (\"This directory will contain the rendered Apache Ossie specification once build-time import is re-implemented\"); the editor draft is the normative text and carries the DRAFT version 0.3.0.dev0 header."
+    },
+    {
+      "id": "arrow-columnar",
+      "uri": "https://arrow.apache.org/docs/format/Columnar.html",
+      "name": "Apache Arrow Columnar Format",
+      "shortname": "arrow-columnar",
+      "sdo": "https://www.apache.org/",
+      "group": "arrow",
+      "specProject": "arrow",
+      "landingPage": "https://arrow.apache.org/docs/format/Columnar.html",
+      "publisher": "Apache Arrow PMC",
+      "status": "Format version 1.5",
+      "source": "https://github.com/apache/arrow",
+      "note": "\"Version: 1.5\" is the format version stated by the Columnar Format document itself; the \"Apache Arrow v26.0.1\" documentation header is the library documentation version."
+    },
+    {
+      "id": "parquet-file-format",
+      "uri": "https://parquet.apache.org/docs/file-format/",
+      "name": "Apache Parquet File Format",
+      "shortname": "parquet-format",
+      "sdo": "https://www.apache.org/",
+      "group": "parquet",
+      "specProject": "parquet-format",
+      "landingPage": "https://parquet.apache.org/docs/file-format/",
+      "publisher": "Apache Parquet PMC",
+      "status": "parquet-format 2.14.0",
+      "source": "https://github.com/apache/parquet-format",
+      "note": "2.14.0 is the parquet-format release recorded in projects.json, not the thrift FileMetadata.version. https://parquet.apache.org/docs/file-format/versions/ states that writers populate FileMetadata.version 1 or 2 without a consistent relationship to the features used and that the parquet-format release version \"is not recorded in the FileMetaData\"."
+    },
+    {
+      "id": "orc-file-format",
+      "uri": "https://orc.apache.org/specification/",
+      "name": "Apache ORC Specification",
+      "shortname": "orc-format",
+      "sdo": "https://www.apache.org/",
+      "group": "orc",
+      "specProject": "orc-format",
+      "landingPage": "https://orc.apache.org/specification/",
+      "publisher": "Apache ORC PMC",
+      "status": "Apache ORC Format 1.1.1",
+      "source": "https://github.com/apache/orc-format",
+      "note": "1.1.1 is the orc-format release in projects.json, not an ORC file version: the specification page documents ORC file versions v0 and v1 as released and ORC v2 as \"a work in progress and is rapidly evolving\"."
+    },
+    {
+      "id": "geosparql",
+      "uri": "https://www.ogc.org/standards/geosparql/",
+      "name": "OGC GeoSPARQL",
+      "shortname": "geosparql",
+      "sdo": "https://www.ogc.org/",
+      "landingPage": "https://www.ogc.org/standards/geosparql/",
+      "publisher": "Open Geospatial Consortium",
+      "status": "OGC GeoSPARQL 1.0 (11-052r4)",
+      "source": "https://docs.ogc.org/is/11-052r4/11-052r4/pdf",
+      "note": "The OGC standard page covers the series and now lists both 1.1 (22-047r1) and 1.0 (11-052r4); the version documented by Jena is 1.0, document 11-052r4 \"OGC GeoSPARQL - A Geographic Query Language for RDF Data\"."
+    },
+    {
+      "id": "shex-semantics",
+      "uri": "https://shex.io/shex-semantics/",
+      "name": "Shape Expressions Language 2.1",
+      "shortname": "shex-semantics",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://shex.io/shex-semantics/",
+      "publisher": "W3C Shape Expressions Community Group",
+      "status": "Final Community Group Report 2.1",
+      "source": "https://shexspec.github.io/spec/",
+      "note": "Final Community Group Report dated 8 October 2019, published by the Shape Expressions Community Group. It is a CG report rather than a W3C Recommendation, which is why the W3C API dump has no record for it."
+    },
+    {
+      "id": "sparql11-query",
+      "uri": "https://www.w3.org/TR/sparql11-query/",
+      "name": "SPARQL 1.1 Query Language",
+      "shortname": "sparql11-query",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/sparql11-query/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 21 March 2013",
+      "source": "https://www.w3.org/TR/2013/REC-sparql11-query-20130321/",
+      "note": "The W3C API dump only carries the current SPARQL 1.2 series, so this 1.1 Recommendation is added because Jena documents SPARQL 1.1 support."
+    },
+    {
+      "id": "sparql11-update",
+      "uri": "https://www.w3.org/TR/sparql11-update/",
+      "name": "SPARQL 1.1 Update",
+      "shortname": "sparql11-update",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/sparql11-update/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 21 March 2013",
+      "source": "https://www.w3.org/TR/2013/REC-sparql11-update-20130321/",
+      "note": "The W3C API dump only carries the current SPARQL 1.2 series, so this 1.1 Recommendation is added because Jena documents SPARQL 1.1 Update support."
+    },
+    {
+      "id": "sparql11-protocol",
+      "uri": "https://www.w3.org/TR/sparql11-protocol/",
+      "name": "SPARQL 1.1 Protocol",
+      "shortname": "sparql11-protocol",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/sparql11-protocol/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 21 March 2013",
+      "source": "https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/",
+      "note": "The W3C API dump only carries the current SPARQL 1.2 series, so this 1.1 Recommendation is added because Jena documents the SPARQL protocol."
+    },
+    {
+      "id": "sparql11-http-rdf-update",
+      "uri": "https://www.w3.org/TR/sparql11-http-rdf-update/",
+      "name": "SPARQL 1.1 Graph Store HTTP Protocol",
+      "shortname": "sparql11-http-rdf-update",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/sparql11-http-rdf-update/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 21 March 2013",
+      "source": "https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/",
+      "note": "The W3C API dump only carries the current SPARQL 1.2 series, so this 1.1 Recommendation is added because Jena documents the Graph Store Protocol."
+    },
+    {
+      "id": "turtle",
+      "uri": "https://www.w3.org/TR/turtle/",
+      "name": "RDF 1.1 Turtle",
+      "shortname": "turtle",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/turtle/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-turtle-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents RDF 1.1 Turtle support."
+    },
+    {
+      "id": "n-triples",
+      "uri": "https://www.w3.org/TR/n-triples/",
+      "name": "RDF 1.1 N-Triples",
+      "shortname": "n-triples",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/n-triples/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-n-triples-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents N-Triples support."
+    },
+    {
+      "id": "n-quads",
+      "uri": "https://www.w3.org/TR/n-quads/",
+      "name": "RDF 1.1 N-Quads",
+      "shortname": "n-quads",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/n-quads/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-n-quads-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents N-Quads support."
+    },
+    {
+      "id": "trig",
+      "uri": "https://www.w3.org/TR/trig/",
+      "name": "RDF 1.1 TriG",
+      "shortname": "trig",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/trig/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-trig-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents TriG support."
+    },
+    {
+      "id": "rdf-syntax-grammar",
+      "uri": "https://www.w3.org/TR/rdf-syntax-grammar/",
+      "name": "RDF 1.1 XML Syntax",
+      "shortname": "rdf-syntax-grammar",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/rdf-syntax-grammar/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents RDF/XML support."
+    },
+    {
+      "id": "rdf11-concepts",
+      "uri": "https://www.w3.org/TR/rdf11-concepts/",
+      "name": "RDF 1.1 Concepts and Abstract Syntax",
+      "shortname": "rdf11-concepts",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/rdf11-concepts/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena's core RDF API implements the RDF abstract syntax."
+    },
+    {
+      "id": "rdf-schema",
+      "uri": "https://www.w3.org/TR/rdf-schema/",
+      "name": "RDF Schema 1.1",
+      "shortname": "rdf-schema",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/rdf-schema/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 25 February 2014",
+      "source": "https://www.w3.org/TR/2014/REC-rdf-schema-20140225/",
+      "note": "The W3C API dump only carries the current RDF 1.2 series, so this 1.1 Recommendation is added because Jena documents RDFS inference."
+    },
+    {
+      "id": "owl2-syntax",
+      "uri": "https://www.w3.org/TR/owl2-syntax/",
+      "name": "OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax",
+      "shortname": "owl2-syntax",
+      "sdo": "https://www.w3.org/",
+      "landingPage": "https://www.w3.org/TR/owl2-syntax/",
+      "publisher": "W3C",
+      "status": "W3C Recommendation 11 December 2012",
+      "source": "https://www.w3.org/TR/2012/REC-owl2-syntax-20121211/",
+      "note": "Not produced by the W3C API crawl (which returned no OWL specification records); added because Jena's ontology API is built on the OWL 2 structural specification."
+    }
+  ],
+  "implements": [
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/sparql11-query/",
+      "status": "conformant",
+      "conformanceClass": "SPARQL 1.1 Query",
+      "evidence": "https://jena.apache.org/",
+      "date": "2026-12-09",
+      "note": "Homepage: \"Query your RDF data using ARQ, a SPARQL 1.1 compliant engine\"; the ARQ page describes it as a query engine supporting the SPARQL query language with \"Standard SPARQL\"."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/sparql11-update/",
+      "status": "implements",
+      "conformanceClass": "SPARQL 1.1 Update",
+      "evidence": "https://jena.apache.org/documentation/query/update.html",
+      "date": "2026-12-09",
+      "note": "Page: \"SPARQL Update is a W3C standard for an RDF update language with SPARQL syntax. It is described in 'SPARQL 1.1 Update'\"; the ARQ page states \"ARQ supports the W3C standard SPARQL Update language\"."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/sparql11-protocol/",
+      "status": "implements",
+      "conformanceClass": "SPARQL 1.1 Protocol",
+      "evidence": "https://jena.apache.org/documentation/rdfconnection/",
+      "date": "2026-12-09",
+      "note": "RDFConnection \"provides SPARQL Query, SPARQL Update and the SPARQL Graph Store operations\" for remote data \"using HTTP and the SPARQL protocols (SPARQL protocol)\"; Fuseki is the server exposing them."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/sparql11-http-rdf-update/",
+      "status": "implements",
+      "conformanceClass": "Graph Store HTTP Protocol",
+      "evidence": "https://jena.apache.org/documentation/rdfconnection/",
+      "date": "2026-12-09",
+      "note": "RDFConnection documents \"the SPARQL Graph Store operations\" and the Graph Store Protocol as \"a set of operations to work on whole graphs in a dataset\"."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/shacl/",
+      "status": "implements",
+      "conformanceClass": "SHACL Core; SHACL SPARQL Constraints",
+      "evidence": "https://jena.apache.org/documentation/shacl/",
+      "date": "2026-12-09",
+      "note": "\"jena-shacl is an implementation of the W3C Shapes Constraint Language (SHACL). It implements SHACL Core and SHACL SPARQL Constraints.\""
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/turtle/",
+      "status": "implements",
+      "conformanceClass": "RDF 1.1 Turtle",
+      "evidence": "https://jena.apache.org/documentation/io/",
+      "date": "2026-12-09",
+      "note": "\"The following RDF formats are supported by Jena\": Turtle is listed with its .ttl extension and riot/turtle commands; the ARQ page links the RDF 1.1 Turtle specification."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/n-triples/",
+      "status": "implements",
+      "conformanceClass": "RDF 1.1 N-Triples",
+      "evidence": "https://jena.apache.org/documentation/io/",
+      "date": "2026-12-09",
+      "note": "N-Triples is listed among the supported RDF formats with the .nt extension and an ntriples command."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/n-quads/",
+      "status": "implements",
+      "conformanceClass": "RDF 1.1 N-Quads",
+      "evidence": "https://jena.apache.org/documentation/io/",
+      "date": "2026-12-09",
+      "note": "N-Quads is listed among the supported RDF formats with the .nq extension and an nquads command."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/trig/",
+      "status": "implements",
+      "conformanceClass": "RDF 1.1 TriG",
+      "evidence": "https://jena.apache.org/documentation/io/",
+      "date": "2026-12-09",
+      "note": "TriG is listed among the supported RDF formats with the .trig extension and a trig command."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/rdf-syntax-grammar/",
+      "status": "implements",
+      "conformanceClass": "RDF 1.1 XML Syntax",
+      "evidence": "https://jena.apache.org/documentation/io/",
+      "date": "2026-12-09",
+      "note": "RDF/XML is listed among the supported RDF formats with the .rdf and .owl extensions and an rdfxml command; the Jena homepage names RDF/XML as a serialisation of the RDF API."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/rdf11-concepts/",
+      "status": "implements",
+      "evidence": "https://jena.apache.org/documentation/rdf/",
+      "date": "2026-12-09",
+      "note": "The core RDF API implements the RDF abstract syntax: a triple is a subject-predicate-object statement in a graph, with named nodes, literals (with datatypes) and blank nodes as the node kinds."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/rdf-schema/",
+      "status": "implements",
+      "conformanceClass": "RDFS reasoner",
+      "evidence": "https://jena.apache.org/documentation/inference/",
+      "date": "2026-12-09",
+      "note": "The RDFS rule reasoner \"supports almost all of the RDFS entailments described by the RDF Core working group\"; full mode \"implements all of the RDFS axioms and closure rules\" except bNode closure and rdfD1 datatype entailments, both deliberately omitted."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/owl2-syntax/",
+      "status": "partial",
+      "conformanceClass": "OWL 2 DL / EL / QL / RL in-memory specifications",
+      "evidence": "https://jena.apache.org/documentation/ontology/",
+      "date": "2026-12-09",
+      "note": "The OntModel API is built on OWL 2 structural constructs and OntSpecification offers OWL2_EL/QL/RL/DL models, but Jena does not provide complete OWL 2 DL reasoning: the inference documentation describes its OWL reasoner as a subset of OWL/full and recommends an external DL reasoner for complete OWL DL reasoning."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.ogc.org/standards/geosparql/",
+      "status": "conformant",
+      "conformanceClass": "Core, Topology Vocabulary, Geometry Extension, Geometry Topology, RDFS Entailment Extension, Query Rewrite Extension",
+      "evidence": "https://jena.apache.org/documentation/geosparql/",
+      "date": "2026-12-09",
+      "note": "\"An implementation of the GeoSPARQL 1.0 standard for SPARQL queries and APIs\"; \"This implementation follows the 11-052r4 OGC GeoSPARQL standard\"; \"It implements the six Conformance Classes described in the GeoSPARQL document\"."
+    },
+    {
+      "project": "jena",
+      "spec": "https://shex.io/shex-semantics/",
+      "status": "partial",
+      "evidence": "https://jena.apache.org/documentation/shex/",
+      "date": "2026-12-09",
+      "note": "\"jena-shex is an implementation of the ShEx (Shape Expressions) language\". It reads ShExC and supports validation, but the page lists semantic actions and EXTERNAL as not currently supported."
+    },
+    {
+      "project": "jena",
+      "spec": "https://www.w3.org/TR/json-ld11/",
+      "status": "implements",
+      "conformanceClass": "JSON-LD 1.1",
+      "evidence": "https://jena.apache.org/documentation/io/json-ld-11.html",
+      "date": "2026-12-09",
+      "note": "\"JSON-LD 1.1 is the default version of JSON-LD supported by Apache Jena\"; JSON-LD is also listed among the supported RDF formats on the I/O page."
+    },
+    {
+      "project": "incubator-ossie",
+      "spec": "https://ossie.apache.org/spec/",
+      "status": "implements",
+      "evidence": "https://github.com/apache/ossie",
+      "date": "2026-12-09",
+      "note": "The repository README describes the project as providing \"a single JSON- and YAML-based specification\" with the machine-readable schema, compliance tests and validation tooling in core-spec/ and compliance/, plus a Python SDK for parsing, validating and serializing Ossie documents."
+    },
+    {
+      "project": "arrow",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://arrow.apache.org/",
+      "date": "2026-12-09",
+      "note": "\"Arrow's libraries implement the format and provide building blocks for a range of use cases\"; the implementation status page states that all official Arrow libraries follow Arrow format version 1.0.0 or later compatible minor versions."
+    },
+    {
+      "project": "arrow-rs",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://github.com/apache/arrow-rs/blob/main/arrow/README.md",
+      "date": "2026-12-09",
+      "note": "\"This crate contains the official Native Rust implementation of Apache Arrow in memory format\"; the crate defers to the Arrow implementation status page (Rust column) for the supported format features."
+    },
+    {
+      "project": "arrow-go",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://arrow.apache.org/docs/status.html",
+      "date": "2026-12-09",
+      "note": "The implementation status tables track the Go library per data type and encoding, and the page states that all official Arrow libraries follow Arrow format version 1.0.0 or later compatible minor versions."
+    },
+    {
+      "project": "arrow-java",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://arrow.apache.org/docs/status.html",
+      "date": "2026-12-09",
+      "note": "The implementation status tables track the Java library per data type and encoding; the Arrow Java README documents the ValueVector/VectorSchemaRoot in-memory structures and reading/writing the IPC format."
+    },
+    {
+      "project": "arrow-nanoarrow",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://github.com/apache/arrow-nanoarrow/blob/main/README.md",
+      "date": "2026-12-09",
+      "note": "The libraries \"produce and consume Arrow data\" and, \"to the greatest extent practicable, nanoarrow strives to support the entire Arrow columnar specification\", deferring to the Arrow implementation status page for details."
+    },
+    {
+      "project": "arrow-swift",
+      "spec": "https://arrow.apache.org/docs/format/Columnar.html",
+      "status": "implements",
+      "evidence": "https://arrow.apache.org/docs/status.html",
+      "date": "2026-12-09",
+      "note": "The implementation status tables carry a Swift column listing the supported Arrow data types, and the page states that all official Arrow libraries follow Arrow format version 1.0.0 or later compatible minor versions."
+    },
+    {
+      "project": "parquet",
+      "spec": "https://parquet.apache.org/docs/file-format/",
+      "status": "implements",
+      "evidence": "https://parquet.apache.org/docs/file-format/implementationstatus/",
+      "date": "2026-12-09",
+      "note": "parquet-java is listed as a Parquet implementation and its column records support per physical type and logical type; the parquet-format README says parquet-java \"implement[s] the core components of reading and writing\" and maps them onto the parquet format."
+    },
+    {
+      "project": "orc",
+      "spec": "https://orc.apache.org/specification/",
+      "status": "implements",
+      "evidence": "https://orc.apache.org/specification/",
+      "date": "2026-12-09",
+      "note": "The specification page describes the library behaviour per file version: \"Each version of the library will detect the format version and use the appropriate reader. The library can also write the older versions of the file format\"."
+    }
+  ]
+}

@@ -129,6 +129,13 @@
     ]
   },
   {
+    "id": "https://www.ogc.org/",
+    "name": "Open Geospatial Consortium",
+    "website": "https://www.ogc.org/",
+    "logo": "/logos/ogc.png",
+    "sections": []
+  },
+  {
     "id": "https://www.apache.org/",
     "name": "The Apache Software Foundation",
     "website": "https://www.apache.org/",

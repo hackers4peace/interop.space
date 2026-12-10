@@ -1,6 +1,6 @@
 {
   "name": "dcent-quest",
-  "engineVersion": "v0.21.4",
+  "engineVersion": "v0.21.12",
   "sdk": {
     "source": "typescript"
   },

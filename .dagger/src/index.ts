@@ -245,6 +245,7 @@ export class DcentQuest {
     sdo: string,
     stagesPath = `data/dump/${sdo}`,
     allDumpsPath: string | undefined = "data/dump",
+    overlayPath?: string,
   ): Promise<Directory> {
     const runId = `run-${Date.now().toString(36)}`
     const temporal = await this.temporal(source, runId)
@@ -280,6 +281,12 @@ export class DcentQuest {
         "/identities.json",
         source.file("data/identities.json"),
       )
+
+    if (overlayPath !== undefined) {
+      container = container
+        .withMountedFile("/overlay.json", source.file(overlayPath))
+        .withEnvVariable("APACHE_OVERLAY_PATH", "/overlay.json")
+    }
 
     // FediDB is a self-contained download and does not read the other SDO
     // stage directories. Skip the data/dump mount so a fresh checkout can run
@@ -370,6 +377,21 @@ export class DcentQuest {
   @func({ cache: "never" })
   async dumpLocalfirst(source: Directory): Promise<Directory> {
     return this.stagedDump(source, "localfirst", "data/localfirst", undefined)
+  }
+
+  /**
+   * ASF projects, committees, podlings and people. The committed overlay in
+   * data/apache supplies specs and implementation claims; no per-project crawl.
+   */
+  @func({ cache: "never" })
+  async dumpApache(source: Directory): Promise<Directory> {
+    return this.stagedDump(
+      source,
+      "apache",
+      "data/dump/apache",
+      undefined,
+      "data/apache/overlay.json",
+    )
   }
 
   /**

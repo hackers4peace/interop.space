@@ -2,19 +2,27 @@ import type { Component } from 'solid-js'
 import { For, Match, Show, Switch } from 'solid-js'
 import { InfiniteScroll } from '../components/InfiniteScroll'
 import { SearchBar } from '../components/SearchBar'
+import { SdoPanel } from '../components/SdoPanel'
 import { SoftwareCard } from '../components/SoftwareCard'
 import { appActor } from '../store/app'
 import { createListingSearch } from '../lib/listing'
+import { sdoById } from '../lib/sdos'
+import { useSdoNav } from '../lib/sdoNav'
 import { softwareSlice } from '../store/selectors'
 
 const Software: Component = () => {
-  const { query, onInput } = createListingSearch('software')
+  const { sdo, clearSdo } = useSdoNav()
+  const { query, onInput } = createListingSearch('software', () => sdo())
+  const currentSdo = () => sdoById(sdo())
 
   const total = () => softwareSlice().total ?? softwareSlice().data.length
   const isSearch = () => softwareSlice().query.trim().length > 0
 
   return (
     <section class="space-y-6">
+      <Show when={currentSdo()}>
+        {(current) => <SdoPanel sdo={current()} onUnpin={clearSdo} />}
+      </Show>
       <div class="space-y-1">
         <h1 class="text-3xl font-bold tracking-tight">Software</h1>
         <p class="text-slate-600 dark:text-slate-400">

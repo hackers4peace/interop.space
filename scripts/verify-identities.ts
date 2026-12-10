@@ -12,6 +12,11 @@ import { join } from 'node:path'
 import { Parser } from 'n3'
 import { canonicalW3cId } from '../typescript/src/w3c-api/person-ids.ts'
 import {
+  APACHE_GROUP_SILO,
+  APACHE_PERSON_SILO,
+  APACHE_PROJECT_SILO,
+} from '../typescript/src/apache/silo-ids.ts'
+import {
   LEGACY_W3C_AFFILIATION_SILO,
   LEGACY_W3C_SILO,
   W3C_AFFILIATION_SILO,
@@ -153,21 +158,33 @@ fail(
 )
 fail(
   'every person silo id in the graph is an identity-map identifier',
-  [...new Set(siloValues.filter((value) => value.startsWith(W3C_PERSON_SILO)))].filter(
-    (value) => !owners.has(value.toLowerCase()),
-  ),
+  [
+    ...new Set(
+      siloValues.filter(
+        (value) =>
+          value.startsWith(W3C_PERSON_SILO) ||
+          value.startsWith(APACHE_PERSON_SILO),
+      ),
+    ),
+  ].filter((value) => !owners.has(value.toLowerCase())),
 )
 const families = new Map<string, number>()
 for (const value of siloValues) {
   const family = value.startsWith(W3C_PERSON_SILO)
-    ? 'person'
+    ? 'w3c-person'
     : value.startsWith(W3C_GROUP_SILO)
-      ? 'group'
+      ? 'w3c-group'
       : value.startsWith(W3C_AFFILIATION_SILO)
-        ? 'affiliation'
-        : value.startsWith('github:')
-          ? 'github'
-          : 'other'
+        ? 'w3c-affiliation'
+        : value.startsWith(APACHE_PERSON_SILO)
+          ? 'apache-person'
+          : value.startsWith(APACHE_GROUP_SILO)
+            ? 'apache-group'
+            : value.startsWith(APACHE_PROJECT_SILO)
+              ? 'apache-project'
+              : value.startsWith('github:')
+                ? 'github'
+                : 'other'
   families.set(family, (families.get(family) ?? 0) + 1)
 }
 console.log(

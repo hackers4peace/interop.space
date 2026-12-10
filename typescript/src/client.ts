@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import { Client, Connection } from '@temporalio/client'
 
-/** Which SDO workflow to run: `w3c` (default), `ietf`, `fedidb` or `localfirst`. */
+/** Which SDO workflow to run: `w3c` (default), `ietf`, `fedidb`, `localfirst` or `apache`. */
 const SDO = (process.env.SDO ?? 'w3c').toLowerCase()
 
 interface StepSummary {
@@ -77,6 +77,18 @@ async function runLocalfirst(client: Client): Promise<void> {
   console.log('localfirst workflow result:', JSON.stringify(result))
 }
 
+async function runApache(client: Client): Promise<void> {
+  const result = (await client.workflow.execute('apacheWorkflow', {
+    taskQueue: 'apache',
+    workflowId: `apache-${Date.now()}`,
+    // ASF JSON feeds plus the public LDAP export; no per-project crawl.
+    workflowExecutionTimeout: '30 minutes',
+  })) as { steps?: StepSummary[] }
+
+  logSteps(result.steps)
+  console.log('apache workflow result:', JSON.stringify(result))
+}
+
 async function run() {
   const address = process.env.TEMPORAL_ADDRESS ?? 'temporal:7233'
   const connection = await Connection.connect({ address })
@@ -93,6 +105,10 @@ async function run() {
   }
   if (SDO === 'localfirst') {
     await runLocalfirst(client)
+    return
+  }
+  if (SDO === 'apache') {
+    await runApache(client)
     return
   }
   //   const handle = await client.workflow.execute('greetingWorkflow', {

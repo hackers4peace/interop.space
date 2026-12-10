@@ -9,6 +9,7 @@ const STAGES_BY_SDO: Record<string, string[]> = {
   // ietf-plan.md §7: areas → series → groups → people → specs → spec-people →
   // citations. Only implemented stages are listed here.
   ietf: ['areas', 'series', 'groups', 'specs', 'spec-people', 'citations'],
+  apache: ['groups', 'people', 'specs', 'software'],
   // Written by `dump:cross` from both reference files; no Temporal stages.
   cross: ['refs'],
   w3c: ['groups', 'people', 'specs', 'spec-people', 'citations'],

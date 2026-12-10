@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname, join } from 'node:path'
 import { canonicalW3cId } from './person-ids.ts'
 import { IETF_PERSON_SILO } from '../ietf-api/silo-ids.ts'
+import { APACHE_PERSON_SILO } from '../apache/silo-ids.ts'
 import { W3C_AFFILIATION_SILO, W3C_PERSON_SILO } from './silo-ids.ts'
 
 export interface IdentityEntry {
@@ -36,6 +37,8 @@ export interface PersonIdentityInput {
   w3cId?: number
   /** Datatracker numeric person id (`urn:ietf:person:<id>`). */
   ietfPersonId?: number
+  /** ASF committer login (`urn:apache:person:<uid>`). */
+  apacheId?: string
   githubId?: string
   githubUsername?: string
   /** ORCID identifier, published by Datatracker `personextresource`. */
@@ -173,6 +176,7 @@ function personIdentifiers(input: PersonIdentityInput): string[] {
   if (input.ietfPersonId !== undefined) {
     identifiers.add(`${IETF_PERSON_SILO}${input.ietfPersonId}`)
   }
+  if (input.apacheId) identifiers.add(`${APACHE_PERSON_SILO}${input.apacheId}`)
   if (input.orcid) identifiers.add(`orcid:${input.orcid}`)
   if (input.githubId) identifiers.add(`github:${input.githubId}`)
   if (input.githubUsername) {

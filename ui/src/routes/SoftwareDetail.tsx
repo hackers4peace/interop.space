@@ -5,8 +5,9 @@ import { ArrowRight, Pin } from 'lucide-solid'
 import { ContributorSection } from '../components/ContributorChips'
 import { FundingList } from '../components/FundingList'
 import { OrgLogo } from '../components/OrgLogo'
+import { SdoLogo } from '../components/SdoLogo'
 import { appActor } from '../store/app'
-import { useSdoNav } from '../lib/sdoNav'
+import { useSdoNav, withSdo } from '../lib/sdoNav'
 import { detailFor } from '../store/selectors'
 import type { SoftwareRef, SoftwareSpec, SpecReference } from '../worker/protocol'
 
@@ -268,6 +269,7 @@ const SoftwareDetail: Component = () => {
                                 fill={isPinned() ? 'currentColor' : 'none'}
                               />
                             </button>
+                            <SdoLogo sdo={spec.sdo} size="sm" />
                             <div class="min-w-0 flex-1 space-y-1">
                               <p class="truncate font-semibold">
                                 {spec.name}
@@ -279,7 +281,7 @@ const SoftwareDetail: Component = () => {
                               </Show>
                             </div>
                             <A
-                              href={href(`/specifications/${spec.id}`)}
+                              href={withSdo(`/specifications/${spec.id}`, spec.sdo)}
                               aria-label={`Open ${spec.name}`}
                               title={`Open ${spec.name}`}
                               class={`${iconButton} ${idleIcon}`}
@@ -330,7 +332,7 @@ const SoftwareDetail: Component = () => {
                           <For each={referenceMatches(dep)}>
                             {(ref) => (
                               <A
-                                href={href(`/specifications/${ref.id}`)}
+                                href={withSdo(`/specifications/${ref.id}`, ref.sdo)}
                                 class="flex min-h-14 flex-col justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                               >
                                 <span class="text-sm leading-5 font-semibold">

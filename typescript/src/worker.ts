@@ -8,6 +8,7 @@ import * as w3cActivities from './w3c-api/activities'
 import * as ietfActivities from './ietf-api/activities'
 import * as fedidbActivities from './fedidb/activities'
 import * as localfirstActivities from './localfirst/activities'
+import * as apacheActivities from './apache/activities'
 
 async function connectWithRetry(address: string) {
   while (true) {
@@ -81,6 +82,16 @@ async function run() {
       activities: localfirstActivities,
     })
 
+    // ASF projects, committees, podlings and people. The overlay in
+    // data/apache supplies the spec/implementation layer.
+    const apacheWorker = await Worker.create({
+      connection,
+      namespace: 'default',
+      taskQueue: 'apache',
+      workflowsPath: new URL('./apache/workflows.ts', import.meta.url).pathname,
+      activities: apacheActivities,
+    })
+
     const readyPath = process.env.WORKER_READY_PATH
     if (readyPath) await writeFile(readyPath, 'ready\n', 'utf8')
 
@@ -91,6 +102,7 @@ async function run() {
       ietfWorker.run(),
       fedidbWorker.run(),
       localfirstWorker.run(),
+      apacheWorker.run(),
     ])
   } finally {
     await connection.close()

@@ -264,14 +264,15 @@ const LISTING_SORT_KEY: Partial<Record<ListingKind, string>> = {
 // ascending in both directions, so keyset pagination remains deterministic.
 const LISTING_DESCENDING = new Set<ListingKind>(['events'])
 
-// Only specs, groups, use cases, events and locations belong to an SDO.
-// People, projects, organizations and software are SDO-independent.
+// Specs, groups, use cases, events, locations and official ASF software are
+// SDO-scoped. People, projects and organizations are SDO-independent.
 const SDO_LISTINGS = new Set<ListingKind>([
   'specifications',
   'useCases',
   'groups',
   'events',
   'locations',
+  'software',
 ])
 
 const sdoFilter = (kind: ListingKind, sdo: string | undefined) => {
@@ -769,7 +770,7 @@ async function softwareByUris(
   const rows = await queryBindings(`${PREFIXES}
     SELECT ?s ?name ?description ?language ?license ?homepage ?repo ?repoLocation ?docs
            ?maintainer ?maintainerName ?maintainerLogo ?maintainerSiloUsername
-           ?spec ?specName ?specShortname ?specLandingPage WHERE {
+           ?spec ?specName ?specShortname ?specLandingPage ?specSdo WHERE {
       VALUES ?s { ${uris.map(iri).join(' ')} }
       { ?s a doap:Project } UNION { ?s a ex:Software }
       OPTIONAL { ?s doap:name ?doapName }
@@ -798,6 +799,7 @@ async function softwareByUris(
         OPTIONAL { ?spec ex:name ?specName }
         OPTIONAL { ?spec ex:shortname ?specShortname }
         OPTIONAL { ?spec ex:landingPage ?specLandingPage }
+        OPTIONAL { ?spec ex:sdo ?specSdo }
       }
     }`)
   for (const b of rows) {
@@ -858,6 +860,7 @@ async function softwareByUris(
         name: value(b, 'specName') ?? short(spec),
         shortname: value(b, 'specShortname'),
         landingPage: value(b, 'specLandingPage'),
+        sdo: value(b, 'specSdo'),
       })
     }
   }
