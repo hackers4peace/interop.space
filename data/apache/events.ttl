@@ -1,0 +1,67 @@
+# Community Over Code events of the Apache Software Foundation (ASF).
+#
+# One-time manual scrape, not a Temporal stage. `data/dump/apache/` is written
+# by `devbox run dump:apache`; this file is committed data that is reviewed
+# like the other curated `data/**/*.ttl` files and seeded with
+# `devbox run seed -- static`. There is no `events` stage and no crawler:
+# refresh it by hand from the same page and update the snapshot date.
+#
+# Source: https://communityovercode.apache.org/events/
+# Detail pages:
+#   https://communityovercode.apache.org/events/sydney-2026/
+#   https://communityovercode.apache.org/events/glasgow-2026/
+#   https://communityovercode.apache.org/events/asia-2026/
+# Snapshot: 2026-12-10.
+#
+# At the snapshot the page listed no upcoming events; the 2026 series are the
+# three most recent past events, and the catalog keeps recent past events (see
+# `data/matrix/events.ttl`). The remaining 49 entries (2000-2025, ApacheCon and
+# Community Over Code) are history and mostly link to archive.apachecon.com;
+# they are not imported. Add them with the same pattern if that history is
+# wanted.
+#
+# Dates are published as calendar dates, so each event uses the catalog
+# convention 00:00:00Z ... 23:59:59Z for its first/last day. No times are
+# invented; the Glasgow page publishes "four in-person days" 11-14 October and
+# the co-located days on 10-11 October are not folded into the range.
+#
+# `ex:sdo` is the ASF. No `ex:organizer`: the catalog has no
+# <https://www.apache.org/> `ex:Organization` node yet, so an organizer link
+# would dangle.
+#
+# Event subjects are UUIDv5 values (URL namespace) derived from
+# `apache:event:<detail-page slug>`; the matching location nodes in
+# `data/locations.ttl` use `apache:location:<country>:<city>`.
+
+@prefix ex: <http://example.org#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The detail page is /events/asia-2026/ and its heading says "Community Over
+# Code Asia 2026", but the events listing and the site header call it
+# "Community Over Code Beijing 2026"; the catalog follows the listing.
+<urn:uuid:a1fa2f97-1258-542d-b0ec-7d934020ea55> a ex:Event ;
+  ex:sdo <https://www.apache.org/> ;
+  ex:name "Community Over Code Sydney 2026" ;
+  ex:startDate "2026-11-18T00:00:00Z"^^xsd:dateTime ;
+  ex:endDate "2026-11-19T23:59:59Z"^^xsd:dateTime ;
+  ex:location "Stone & Chalk Tech Central Sydney, Level 1/477 Pitt St, Haymarket, NSW 2000, Australia" ;
+  ex:atLocation <urn:uuid:bff8d37a-67fe-5731-b0f7-3fe887ef7a6d> ;
+  ex:source <https://communityovercode.apache.org/events/sydney-2026/> .
+
+<urn:uuid:304f048b-ce48-5b91-bab8-23e5bbeec256> a ex:Event ;
+  ex:sdo <https://www.apache.org/> ;
+  ex:name "Community Over Code Glasgow 2026" ;
+  ex:startDate "2026-10-11T00:00:00Z"^^xsd:dateTime ;
+  ex:endDate "2026-10-14T23:59:59Z"^^xsd:dateTime ;
+  ex:location "Hilton Glasgow, 1 William St, Glasgow G3 8HT, United Kingdom" ;
+  ex:atLocation <urn:uuid:ea0f0193-3605-56c5-962e-57ec552e8ffb> ;
+  ex:source <https://communityovercode.apache.org/events/glasgow-2026/> .
+
+<urn:uuid:b89cd191-a5fa-5c0b-b74d-550a635e4541> a ex:Event ;
+  ex:sdo <https://www.apache.org/> ;
+  ex:name "Community Over Code Beijing 2026" ;
+  ex:startDate "2026-08-07T00:00:00Z"^^xsd:dateTime ;
+  ex:endDate "2026-08-09T23:59:59Z"^^xsd:dateTime ;
+  ex:location "Convention Center of Zhongguancun National Independent Innovation Demonstration Zone, No. 2 Xinjian Gongmen Road, Haidian District, Beijing, China" ;
+  ex:atLocation <urn:uuid:1fa8551d-15e2-5d95-be93-e77f15dce850> ;
+  ex:source <https://communityovercode.apache.org/events/asia-2026/> .

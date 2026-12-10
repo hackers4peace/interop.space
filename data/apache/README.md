@@ -11,9 +11,10 @@ not say which projects are specifications, which projects implement them, or
 where the implementation/conformance evidence is; the overlay supplies those
 distinctions.
 
-This directory holds the reviewed overlay and its documentation. The generated
-stage files stay in `data/dump/apache/` (gitignored), like the W3C and IETF
-dumps.
+This directory holds the reviewed overlay, the curated Community Over Code
+events (`events.ttl`), the curated Ossie ecosystem software (`software.ttl`)
+and their documentation. The generated stage files stay in
+`data/dump/apache/` (gitignored), like the W3C and IETF dumps.
 
 ## Current scheme fit
 
@@ -182,6 +183,141 @@ UI change is:
 
 Without those three changes, `?sdo=` is ignored on `/software` and the relation
 is data-only.
+
+## Events
+
+`events.ttl` is a **one-time manual scrape**, not part of the dump. The ASF
+event calendar at <https://communityovercode.apache.org/events/> is a static
+site: an HTML listing plus one page per event, no JSON or iCal feed. The
+calendar changes a few times a year, so a Temporal stage would add a crawler
+for data that fits in one reviewed file. The file is committed and seeded with
+the other curated files (`devbox run seed -- static`).
+
+Snapshot **2026-12-10**: the page listed no upcoming events. It lists 52
+events from 2000 to 2026; the three most recent (the 2026 series) are imported
+because the catalog keeps recent past events (see `data/matrix/events.ttl`).
+The 49 older ApacheCon / Community Over Code entries are history and mostly
+link to `archive.apachecon.com`; add them with the same pattern if that
+history is wanted.
+
+| Event | Dates (UTC day boundaries) | Venue | Detail page |
+| --- | --- | --- | --- |
+| Community Over Code Sydney 2026 | 2026-11-18 … 2026-11-19 | Stone & Chalk Tech Central Sydney, Level 1/477 Pitt St, Haymarket NSW 2000 | `/events/sydney-2026/` |
+| Community Over Code Glasgow 2026 | 2026-10-11 … 2026-10-14 | Hilton Glasgow, 1 William St, Glasgow G3 8HT | `/events/glasgow-2026/` |
+| Community Over Code Beijing 2026 | 2026-08-07 … 2026-08-09 | Convention Center of Zhongguancun National Independent Innovation Demonstration Zone, No. 2 Xinjian Gongmen Road, Haidian District, Beijing | `/events/asia-2026/` |
+
+Notes:
+
+- `ex:sdo <https://www.apache.org/>` only. There is no ASF `ex:Organization`
+  node yet, so an `ex:organizer` link would dangle; add the organizer once the
+  organization record exists.
+- The sources publish calendar dates, so each event uses the catalog
+  convention `00:00:00Z … 23:59:59Z` for its first/last day. No times are
+  invented.
+- The Beijing detail page is `/events/asia-2026/` and its heading calls the
+  event “Community Over Code Asia 2026”; the listing calls it “… Beijing 2026”
+  and the catalog follows the listing.
+- Co-located days are not separate events: Glasgow has the Community Over Code
+  Hackathon on 10 October and Lakehouse Day / Airflow Contributor Day on 11
+  October inside the 11-14 October range.
+- Event subjects are UUIDv5 (URL namespace) values of
+  `apache:event:<detail-page slug>`; the city nodes in `data/locations.ttl`
+  use `apache:location:<country>:<city>`. Keeping the keys lets a refresh keep
+  the same URIs.
+- `data/locations.ttl` holds the three event-only cities (no local group yet)
+  in a marked block at the end of the file, so they carry no SDO icons.
+
+Refresh by hand:
+
+1. Open <https://communityovercode.apache.org/events/> and note the snapshot
+   date and which events are new or changed.
+2. Add or edit the event record, reusing an existing city node when there is
+   one and adding a new `ex:Location` in `data/locations.ttl` otherwise.
+3. `devbox run seed -- data/apache/events.ttl data/locations.ttl` (or
+   `seed -- static` for every curated file) and check `/events` in the UI.
+   Seeding only the events file is not enough: the events render, but their
+   `ex:atLocation` targets stay missing from `/locations` (and the “View …
+   location” link on the event page goes nowhere). The `/locations` listing
+   itself has no filter — it is `?id a ex:Location ; ex:name ?name` — so a
+   missing city means the file was not seeded.
+
+### Curated data vs workflow dumps
+
+See [Curated files vs generated stage dumps](../README.md#curated-files-vs-generated-stage-dumps)
+in the top-level README: the distinction is the file and the `seed` target, not
+a property in the graph.
+
+## Ossie ecosystem software
+
+`software.ttl` adds the third-party software listed on the Ossie ecosystem
+page. It is a **one-time manual scrape** like `events.ttl`: the page is static
+HTML (one card per organization, a `<dialog>` per “See Details” panel), so it
+gets no stage. The ASF projects stay in `data/dump/apache/software.nq`; this
+file adds only organizations that are not ASF projects.
+
+- Source: <https://ossie.apache.org/ecosystem/> (snapshot 2026-12-10)
+- 83 organization cards, 26 with a “See Details” panel, 28 software records.
+
+None of these records carries `ex:sdo <https://www.apache.org/>`: they are not
+ASF projects. Each one declares
+`doap:implements <https://ossie.apache.org/spec/>`, which makes them appear in
+the implementations list of the Ossie specification page:
+`specificationDetail` selects `?sw doap:implements <spec>` for every
+`doap:Project` or `ex:Software`. They also show up on `/software` with no SDO.
+
+One record also declares the W3C specs it supports: `ohi` implements OWL 2
+(`https://www.w3.org/TR/owl2-syntax/`), RDFS 1.1
+(`https://www.w3.org/TR/rdf-schema/`) and SHACL (`https://www.w3.org/TR/shacl/`)
+in addition to Ossie, so it also appears as an implementation on those three
+specification pages. The OWL 2 and RDFS records come from the Apache dump, the
+SHACL record from the W3C dump; the software page falls back to the spec URI
+tail when no `ex:Specification` is seeded.
+
+Selection rules:
+
+- One record per software product or artifact named in a “See Details” panel,
+  not one per vendor card. Vendors whose panel names only the platform get one
+  record under the platform name (Alteryx, Dawiso, Entropy Data, …).
+- Working-group rows are not software and are skipped: Databricks “Metric
+  language working group”.
+- Capabilities without their own product name fold into the product record: the
+  two Databricks converters share one record (one repository directory), and
+  the Snowflake read/create functions are one “Snowflake Semantic Views”
+  record.
+- Every URL comes from the panel and is classified by its label: “View on
+  GitHub” → `doap:repository`, “Documentation” / “Read the guide” / “Learn
+  more” → `doap:documentation`, a product landing page → `doap:homepage`. No
+  homepage is guessed. `semantido.ai/guides/*` now 404s and moved to
+  `docs.semantido.ai` (recorded there); the SqlDBM help article returns 403 to
+  curl. All other URLs returned 200 at the snapshot.
+
+Record shape:
+
+```turtle
+<urn:uuid:…> a doap:Project ;
+  doap:name "duckdb-ossie" ;
+  doap:shortdesc "Apache Ossie reference implementation for DuckDB. …" ;
+  doap:homepage <https://duckdb.org/community_extensions/extensions/ossie> ;
+  doap:repository <https://github.com/iqea-ai/duckdb-ossie> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Iqea Technologies Inc." ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+```
+
+- `ex:vendor` is a literal with the vendor name as the page prints it. There
+  are no vendor `ex:Organization` nodes yet; adding them (and `doap:vendor`)
+  would put 26 vendors in `/orgs`, so the relation stays a literal until there
+  is a reason to model it.
+- Subjects are UUIDv5 (URL namespace) values of
+  `ossie:software:<vendor slug>/<product slug>`, using the page’s modal id as
+  the vendor slug.
+- `doap:license` only where the page states an SPDX id (ohi, Apache-2.0);
+  `doap:programming-language` only where stated (semantido, Python).
+
+Refresh by hand: re-read the ecosystem page, diff the panels against this file,
+add or remove records, then `devbox run seed -- data/apache/software.ttl`. The
+file is in `STATIC_SEED_FILES` in `scripts/fuseki.ts`, so
+`devbox run seed -- static` also picks it up.
 
 ## Current overlay
 
@@ -611,7 +747,9 @@ claim is JSON-LD 1.1 (`https://www.w3.org/TR/json-ld11/`) before adding it.
    ```sh
    STAGES_DIR=data/dump/apache devbox run identities:write
    ```
-4. **Seed** normally; `data/dump/*/*.nq` is picked up automatically.
+4. **Seed** normally; `data/dump/*/*.nq` is picked up automatically, and
+   `seed -- static` also loads the curated `data/apache/events.ttl` and
+   `data/apache/software.ttl`.
 
 ## Releases
 
@@ -643,6 +781,15 @@ Releases are deliberately skipped in v1. Documented for a later stage:
 - The 12 W3C RDF 1.1 / SPARQL 1.1 / OWL 2 Recommendations are reviewed specs in
   the Apache overlay because the W3C dump only carries the 1.2 series; they are
   not duplicates of current catalog specs.
+- Community Over Code events are a curated one-time scrape
+  (`data/apache/events.ttl`, 2026 series), not a dump stage. They carry
+  `ex:sdo <https://www.apache.org/>` only; no `ex:organizer` until an ASF
+  `ex:Organization` node exists.
+- Ossie ecosystem software is a curated one-time scrape
+  (`data/apache/software.ttl`, 28 records), not a dump stage. These records are
+  not ASF projects: they carry `doap:implements <https://ossie.apache.org/spec/>`
+  and no `ex:sdo`, so they show up on the Ossie specification page without
+  joining the Apache SDO listing.
 
 No open questions for v1. `data/apache/overlay.json` is ready for review; the
 next step is implementing the dump.

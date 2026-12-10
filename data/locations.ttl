@@ -3585,3 +3585,23 @@
   ex:description "Mozilla West Africa is a group of people interested in collaborating, learning, and sharing experiences of new technologies." ;
   ex:homepage <https://community.mozilla.org/en/groups/mozilla-west-africa> ;
   ex:source <https://community.mozilla.org/en/groups/> .
+
+# Event-only locations for the Community Over Code events curated in
+# data/apache/events.ttl. They have no local group yet, so they carry no SDO
+# icons; the events link to them with ex:atLocation. Subjects are UUIDv5 values
+# (URL namespace) derived from `apache:location:<country>:<city>`, and the
+# source is the event page that publishes the city.
+<urn:uuid:1fa8551d-15e2-5d95-be93-e77f15dce850> a ex:Location ;
+  ex:name "Beijing, China" ;
+  ex:region "China" ;
+  ex:source <https://communityovercode.apache.org/events/asia-2026/> .
+
+<urn:uuid:ea0f0193-3605-56c5-962e-57ec552e8ffb> a ex:Location ;
+  ex:name "Glasgow, Scotland" ;
+  ex:region "United Kingdom" ;
+  ex:source <https://communityovercode.apache.org/events/glasgow-2026/> .
+
+<urn:uuid:bff8d37a-67fe-5731-b0f7-3fe887ef7a6d> a ex:Location ;
+  ex:name "Sydney, Australia" ;
+  ex:region "Australia" ;
+  ex:source <https://communityovercode.apache.org/events/sydney-2026/> .

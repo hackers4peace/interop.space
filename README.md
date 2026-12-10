@@ -75,6 +75,24 @@ directory path. `all` includes the generated exports and the curated files.
 `seed` only inserts, so a selective run leaves the other graphs alone; `wipe`
 still clears everything.
 
+### Curated files vs generated stage dumps
+
+A one-time manual scrape goes to a committed `.ttl` file; a workflow dump goes
+to a gitignored `.nq` stage file. Nothing in the graph marks the difference.
+
+| | Curated (one-time scrape) | Workflow dump |
+| --- | --- | --- |
+| File | `data/**/*.ttl` (`data/events.ttl`, `data/apache/events.ttl`, …) | `data/dump/<sdo>/*.nq`, `data/fedidb/`, `data/localfirst/` |
+| Git | committed and reviewed | gitignored stage output |
+| Producer | a person or an agent following the directory README | Temporal workflow, `devbox run dump:<sdo>` |
+| Seed target | `static` | a stage group (`w3c`, `apache`, `fedidb`, …) |
+| Resume | n/a | `.nq` = done, `<stage>.log` = failed, a rerun skips done stages |
+| Provenance | file header (sources + snapshot) and the directory README | per-record `ex:source`/`dcterms:source` from the upstream feed, plus per-stage `*-report.json` and `identities.json` |
+
+Everything is inserted into the default graph, so SPARQL cannot tell the two
+apart: there is no named graph per source and no `prov:` triple. Read the repo
+layout, the `seed` target and the per-record source properties instead.
+
 Devbox passes everything after `--` as positional parameters to the script
 file, not to the command inside it. Scripts that take arguments therefore end
 with `"$@"` in `devbox.json` (e.g. `bun run scripts/fuseki.ts seed "$@"`);
@@ -267,6 +285,25 @@ projects with `ex:sdo <https://www.apache.org/>` plus curated
 `doap:implements` claims. Releases are not imported yet; see
 `data/apache/README.md` for the overlay contract, Jena conformance evidence and
 the release follow-up.
+
+`data/apache/events.ttl` is separate from the dump: the three Community Over
+Code 2026 events are a **one-time manual scrape** of
+<https://communityovercode.apache.org/events/> (snapshot 2026-12-10, no
+upcoming events at the time), committed like the other curated `.ttl` files and
+seeded with `seed -- static`. The ASF calendar is a static HTML site that
+changes a few times a year, so it gets no workflow stage; the three event
+cities are in `data/locations.ttl`.
+
+`data/apache/software.ttl` is the second curated file: 28 third-party software
+records from the Ossie ecosystem page
+(<https://ossie.apache.org/ecosystem/>). They are not ASF projects, so they
+carry no `ex:sdo`; each one `doap:implements <https://ossie.apache.org/spec/>`,
+which is what lists them as implementations on the Ossie specification page.
+`ohi` additionally implements OWL 2, RDFS 1.1 and SHACL, so it also appears on
+those W3C specification pages.
+
+See `data/apache/README.md` for the selection rules of both files, the URI
+keys, the refresh steps and how curated files differ from stage dumps.
 
 Merge the Apache identity delta after the people stage:
 

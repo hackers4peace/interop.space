@@ -1,0 +1,305 @@
+# Third-party software of the Apache Ossie (incubating) ecosystem.
+#
+# One-time manual scrape, not a Temporal stage. `dump:apache` writes the ASF
+# projects to `data/dump/apache/software.nq`; this file adds the organizations
+# that list themselves on the Ossie ecosystem page. None of this software is an
+# ASF project, so no record carries `ex:sdo <https://www.apache.org/>`. The only
+# catalog relation is `doap:implements <https://ossie.apache.org/spec/>`, which
+# is what makes these records appear under the Ossie specification page.
+#
+# Source: https://ossie.apache.org/ecosystem/
+# Snapshot: 2026-12-10.
+#
+# Selection: one record per software product or artifact named in a vendor's
+# "See Details" panel, not one per vendor card. Working-group participation
+# rows are not software and are skipped (Databricks "Metric language working
+# group"). Capabilities without their own product name are folded into the
+# product record: the two Databricks converters share one record and one
+# repository directory, and the Snowflake read/create functions are one
+# "Snowflake Semantic Views" record. Vendors whose panel names only the
+# platform get a single record under the platform name.
+#
+# Every URL comes from the ecosystem page and is classified by the page's own
+# link label: "View on GitHub" -> doap:repository,
+# "Documentation"/"Read the guide"/"Learn more" -> doap:documentation, a product
+# landing page -> doap:homepage. No homepage was guessed. Two links had moved or
+# block bots at the snapshot: semantido's guides moved to docs.semantido.ai (the
+# page still links semantido.ai), and the SqlDBM help article returns 403 to
+# curl. Both are still recorded, and every other URL returned 200.
+#
+# ex:vendor is a literal with the vendor name as the page prints it. There are
+# no vendor ex:Organization nodes yet, so the relation cannot dangle.
+#
+# Subjects are UUIDv5 values (URL namespace) derived from
+# `ossie:software:<vendor slug>/<product slug>`, using the page's own modal id
+# as the vendor slug. Keep the keys stable across refreshes.
+#
+# Each record implements the Ossie specification. ohi additionally declares
+# the W3C specs it supports (OWL 2, RDFS 1.1 and SHACL); those spec records
+# come from the generated W3C and Apache dumps, so the ohi software page links
+# to the same nodes as the W3C spec pages.
+
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ex: <http://example.org#> .
+
+# Actian
+<urn:uuid:9eda6fc6-fcce-58e9-a6e7-737bc328611f> a doap:Project ;
+  doap:name "Actian AI Analyst" ;
+  doap:shortdesc "Imports Apache Ossie semantic models and exports governed semantic models in the Ossie format, so dimensions, measures, metrics and relationships can be reused across analytics and AI platforms." ;
+  doap:documentation <https://docs.actian.com/ai-analyst/governance/export-semantic-layer-and-agents/open-semantic-interchange-format.html> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Actian" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Alteryx
+<urn:uuid:60ab4d71-f632-5e29-9e40-2edf99223b23> a doap:Project ;
+  doap:name "Alteryx" ;
+  doap:shortdesc "Business logic layer for enterprise AI that supports Apache Ossie and its goal of open, vendor-neutral business semantics." ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Alteryx" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Celonis
+<urn:uuid:66d1783f-7b4e-5189-9dbf-616e58d790f9> a doap:Project ;
+  doap:name "Celonis Ossie converter" ;
+  doap:shortdesc "Converts Celonis JSON to Ossie core, ontology and mapping files, and converts those files back to Celonis JSON." ;
+  doap:repository <https://github.com/apache/ossie-converters/tree/main/celonis> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Celonis" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Databricks
+<urn:uuid:e8adc8e9-0286-5a04-95d4-0a191a50aedf> a doap:Project ;
+  doap:name "Databricks metric view converter" ;
+  doap:shortdesc "Exports a Databricks metric view to an Ossie model and imports an Ossie model as a Databricks metric view; maintained in the Ossie converters repository." ;
+  doap:repository <https://github.com/apache/ossie-converters/tree/main/databricks> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Databricks" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Datus
+<urn:uuid:c05ab372-14c9-53d9-b881-cec8aba982bf> a doap:Project ;
+  doap:name "dosi" ;
+  doap:shortdesc "Apache Ossie-native semantic engine for metrics. Any database. Any agent." ;
+  doap:homepage <https://dosi.datus.ai/> ;
+  doap:documentation <https://datus.ai/blog/apache-ossie-dosi-quickstart/> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Datus" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+<urn:uuid:fc69a312-1071-5bf5-b5b3-5fb65a5dc649> a doap:Project ;
+  doap:name "Datus Agent" ;
+  doap:shortdesc "Open-source data engineering agent that builds Apache Ossie YAML from existing SQL, dashboards, ETL pipelines and natural language." ;
+  doap:repository <https://github.com/Datus-ai/Datus-agent/> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Datus" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Dawiso
+<urn:uuid:262e59a4-d207-5026-8cad-70deb3879d50> a doap:Project ;
+  doap:name "Dawiso" ;
+  doap:shortdesc "Data governance and context platform with a business glossary, data catalog and lineage. Exports data products as Apache Ossie semantic models for reuse in Ossie-compatible tools." ;
+  doap:documentation <https://help.dawiso.com/actual/data-product-osi-export/> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Dawiso" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Entropy Data
+<urn:uuid:be6b3ca9-de74-5d07-ad3a-75eb27e2a8d2> a doap:Project ;
+  doap:name "Entropy Data" ;
+  doap:shortdesc "Data product marketplace that stores ontologies and semantic models as Apache Ossie documents and links them to data products." ;
+  doap:documentation <https://docs.entropy-data.com/concepts/semantic-models> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Entropy Data" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Exmergo
+<urn:uuid:7185c40b-16a2-5c71-bc40-0b704d566767> a doap:Project ;
+  doap:name "Dex" ;
+  doap:shortdesc "Exmergo's analytics engineering toolkit that helps AI agents read, author and maintain Apache Ossie semantic models directly in a repository." ;
+  doap:documentation <https://www.exmergo.com/connectors/ossie> ;
+  doap:repository <https://github.com/exmergo/dex> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Exmergo" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Golden Analytics
+<urn:uuid:1e6f03a9-e829-5a24-b77d-277edcb22292> a doap:Project ;
+  doap:name "Golden Analytics" ;
+  doap:shortdesc "AI-native BI tool that reads Apache Ossie semantic models as the shared source of business meaning and uses their datasets, metrics and relationships for AI-assisted analysis." ;
+  doap:documentation <https://goldenanalytics.com/partner/apache-ossie> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Golden Analytics" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Holistics
+<urn:uuid:974c94d2-824c-589e-9d49-6a000eda5f51> a doap:Project ;
+  doap:name "Holistics" ;
+  doap:shortdesc "Semantic layer written as code in AML that converts both ways with Apache Ossie, reporting anything the other side cannot hold as a structured issue." ;
+  doap:repository <https://github.com/apache/ossie-converters/tree/main/holistics> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Holistics" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Honeydew
+<urn:uuid:eb73a21c-d53a-5618-b6eb-7a07380e0183> a doap:Project ;
+  doap:name "Honeydew" ;
+  doap:shortdesc "YAML-based, git-native semantic layer that converts bidirectionally with Apache Ossie so metrics, attributes and relationships stay portable." ;
+  doap:repository <https://github.com/apache/ossie-converters/tree/main/honeydew> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Honeydew" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Iqea Technologies Inc.
+<urn:uuid:665888a6-f0d1-51dd-8386-c51ca9a706b4> a doap:Project ;
+  doap:name "duckdb-ossie" ;
+  doap:shortdesc "Apache Ossie reference implementation for DuckDB. Reads Ossie semantic models in YAML or JSON and answers semantic queries directly against tables in DuckDB." ;
+  doap:homepage <https://duckdb.org/community_extensions/extensions/ossie> ;
+  doap:repository <https://github.com/iqea-ai/duckdb-ossie> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Iqea Technologies Inc." ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Motley
+<urn:uuid:8eb33d68-f5bb-58c6-9bb8-385a73cda08a> a doap:Project ;
+  doap:name "SLayer" ;
+  doap:shortdesc "Open-source semantic layer for AI agents that stores Apache Ossie semantic models natively and answers Ossie wide-table queries with Ossie results." ;
+  doap:documentation <https://docs.motley.ai/slayer/interfaces/ossie-compliance/> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Motley" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# NeverBlink
+<urn:uuid:b694117e-662f-5a5c-a39b-7d2ebac1da8a> a doap:Project ;
+  doap:name "ohi" ;
+  doap:shortdesc "Open-source package manager for ontologies that makes published ontologies available as Apache Ossie files." ;
+  doap:license "Apache-2.0" ;
+  doap:programming-language "Scala" ;
+  doap:homepage <https://ohi.dev/> ;
+  doap:implements <https://ossie.apache.org/spec/> ,
+    <https://www.w3.org/TR/owl2-syntax/> ,
+    <https://www.w3.org/TR/rdf-schema/> ,
+    <https://www.w3.org/TR/shacl/> ;
+  ex:vendor "NeverBlink" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+<urn:uuid:118b2637-cbce-5e07-b215-70d35930d582> a doap:Project ;
+  doap:name "ohi LinkML" ;
+  doap:shortdesc "LinkML implementation that exports LinkML schemas as Apache Ossie ontologies and imports Ossie ontologies as LinkML schemas." ;
+  doap:documentation <https://linkml.ohi.dev/docs/generators/ossie/> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "NeverBlink" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# NNumbers
+<urn:uuid:547d890f-3838-500d-93e7-c52da2e38432> a doap:Project ;
+  doap:name "Infinite Data" ;
+  doap:shortdesc "Governed data platform that reads Apache Ossie semantic models and answers questions about metrics and dimensions with SQL run under the caller's own identity." ;
+  doap:documentation <https://docs.nnumbers.com.br/en/infinite-data/apache-ossie> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "NNumbers" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Produktiv
+<urn:uuid:e041f4ea-ceaf-5920-aee6-2476f9cb8409> a doap:Project ;
+  doap:name "Kynexa" ;
+  doap:shortdesc "Enterprise AI control plane that governs the data, context, tools, agents and memory enterprise AI relies on, with Apache Ossie business definitions kept open and portable." ;
+  doap:homepage <https://www.produktiv.ai> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Produktiv" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Saiku
+<urn:uuid:8a208182-0fa4-5e06-8b55-88afc8e7417e> a doap:Project ;
+  doap:name "Saiku" ;
+  doap:shortdesc "Open-source semantic layer that lets BI users, Excel and AI agents query Apache Ossie semantic models without writing SQL." ;
+  doap:documentation <https://github.com/spiculedata/saiku/blob/development/docs/AI-OSSIE-API.md> ;
+  doap:repository <https://github.com/spiculedata/saiku> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Saiku" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# semantido
+<urn:uuid:fd5d20b7-c5b3-5cc7-abe6-75d2a728808d> a doap:Project ;
+  doap:name "semantido" ;
+  doap:shortdesc "Open-source Python semantic layer for SQLAlchemy. Semantic metadata is authored next to the models it describes and exported to Apache Ossie YAML deterministically." ;
+  doap:programming-language "Python" ;
+  doap:documentation <https://docs.semantido.ai/guides/ossie/> ;
+  doap:repository <https://github.com/hikarilabs/semantido> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "semantido" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Snowflake
+<urn:uuid:0114503d-af3e-5619-bfec-6d7935e581d7> a doap:Project ;
+  doap:name "Snowflake Semantic Views" ;
+  doap:shortdesc "Semantic Views with system functions that read an Ossie YAML model from a semantic view and create a semantic view from Ossie YAML." ;
+  doap:documentation <https://docs.snowflake.com/en/sql-reference/functions/system_read_ossie_yaml_from_semantic_view> ;
+  doap:repository <https://github.com/apache/ossie-converters/tree/main/snowflake> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Snowflake" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# SqlDBM
+<urn:uuid:9f195254-e9bf-5f7d-8fbf-406db78b1342> a doap:Project ;
+  doap:name "SqlDBM" ;
+  doap:shortdesc "Data modeling tool with a built-in semantic layer and native Apache Ossie support; reverse and forward engineers Ossie YAML." ;
+  doap:documentation <https://support.sqldbm.com/hc/en-us/articles/46213087826573-Working-with-Semantic-Models> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "SqlDBM" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Starburst
+<urn:uuid:6081d5c8-48ac-5d5a-be6b-00e30e813db4> a doap:Project ;
+  doap:name "Starburst Context Studio" ;
+  doap:shortdesc "Gives AI agents shared business definitions, metrics, rules and join keys for Starburst Galaxy, including Apache Ossie context." ;
+  doap:documentation <https://docs.starburst.io/starburst-galaxy/context-studio/index.html> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Starburst" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Strategy
+<urn:uuid:15abe5c7-b8b5-56ed-87b3-d6651f8f6979> a doap:Project ;
+  doap:name "Strategy Mosaic" ;
+  doap:shortdesc "Semantic layer that imports and exports Apache Ossie YAML so semantic models stay portable across Ossie-compatible tools." ;
+  doap:documentation <https://www2.strategy.com/producthelp/Current/Mosaic/en-us/Content/mosaic_osi_import.htm> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Strategy" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Upsolve AI
+<urn:uuid:6a09c5d7-2366-5431-a735-6b8660beb528> a doap:Project ;
+  doap:name "Upsolve" ;
+  doap:shortdesc "AI analytics agents that read a team's semantic layer from git and support Apache Ossie alongside dbt MetricFlow." ;
+  doap:homepage <https://upsolve.ai> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Upsolve AI" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Veezoo
+<urn:uuid:5025a947-e4a2-5875-90e5-c567ce73775d> a doap:Project ;
+  doap:name "Veezoo" ;
+  doap:shortdesc "Agentic analytics with a knowledge graph semantic layer that supports Apache Ossie natively as a source." ;
+  doap:documentation <https://www.veezoo.com/apache-ossie> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Veezoo" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# Witboost
+<urn:uuid:cf34281d-ca13-553f-8260-b0fad56cfe03> a doap:Project ;
+  doap:name "Witboost Ossie template" ;
+  doap:shortdesc "Witboost template for Apache Ossie semantic models; the platform is technology-agnostic and extensible through data product templates." ;
+  doap:repository <https://github.com/agile-lab-dev/OSI-Semantic-Model-Template> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "Witboost" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .
+
+# XSOLCORP KOREA
+<urn:uuid:46289553-577c-50ad-87e7-83d5f57941b5> a doap:Project ;
+  doap:name "ElastiCORE" ;
+  doap:shortdesc "Back-end framework that generates Spring Boot services from a YAML model of entities, business rules and measures and writes the same build as an Apache Ossie document." ;
+  doap:documentation <https://www.elasticore.io/docs/integrations/apache-ossie> ;
+  doap:repository <https://github.com/xsko/ElastiCORE> ;
+  doap:implements <https://ossie.apache.org/spec/> ;
+  ex:vendor "XSOLCORP KOREA" ;
+  ex:source <https://ossie.apache.org/ecosystem/> .

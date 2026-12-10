@@ -116,6 +116,8 @@ const STATIC_SEED_FILES = [
   'data/matrix/events.ttl',
   'data/matrix/software.ttl',
   'data/matrix/deployments.ttl',
+  'data/apache/events.ttl',
+  'data/apache/software.ttl',
   ...SOLID_SEED_FILES,
   PUBLICATION_SEED_FILE,
 ]
