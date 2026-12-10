@@ -1,0 +1,40 @@
+# Virtual LinkML Symposium 2026.
+#
+# Open online symposium of the LinkML community over two afternoons: schemas and
+# domain modelling, public-sector/library/geo schemas, tools, generators,
+# workflows and AI. The page publishes exact times in UTC, so the event uses
+# them instead of the catalog's calendar-day boundaries, and both afternoons are
+# one event because the page presents them as one symposium.
+#
+# Source: https://linkml.io/linkml/get-involved/symposium-2026.html
+# Schedule:
+#   https://linkml.io/linkml/get-involved/symposium-2026-schedule.html
+# Abstracts:
+#   https://linkml.io/linkml/get-involved/symposium-2026-abstracts.html
+# Snapshot: 2026-12-10.
+#
+# The symposium ran 2026-12-02/03, so it is recorded as a recent past event;
+# the page says the recordings are posted on the LinkML YouTube channel.
+# Talks were held on Zoom, the link was shared after registration, and
+# registration closed on 2026-12-01. Online events carry no ex:atLocation
+# (same as FediForum in data/events.ttl).
+#
+# `ex:organizer` points at the LinkML `ex:Organization` in
+# data/linkml/organizations.ttl, which is also the ex:sdo.
+#
+# Subject is a UUIDv5 value (URL namespace) derived from
+# `linkml:event:symposium-2026`.
+#
+# Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
+
+@prefix ex: <http://example.org#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:uuid:19053877-7c66-549a-a00e-4bcea481aca5> a ex:Event ;
+  ex:sdo <https://linkml.io/> ;
+  ex:organizer <https://linkml.io/> ;
+  ex:name "Virtual LinkML Symposium 2026" ;
+  ex:startDate "2026-12-02T15:00:00Z"^^xsd:dateTime ;
+  ex:endDate "2026-12-03T19:00:00Z"^^xsd:dateTime ;
+  ex:location "Online" ;
+  ex:source <https://linkml.io/linkml/get-involved/symposium-2026.html> .

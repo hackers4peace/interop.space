@@ -45,10 +45,10 @@ const LEGACY_IDS: Record<string, string> = {
   apache: 'https://www.apache.org/',
   ogc: 'https://www.ogc.org/',
   nlnet: 'https://nlnet.nl/',
-  sta: 'https://www.sovereign.tech/',
   localfirst: 'https://www.localfirst.fm/',
   'local-first': 'https://www.localfirst.fm/',
   localfirstconf: 'https://www.localfirst.fm/',
+  linkml: 'https://linkml.io/',
 }
 
 export const normalizeSdoId = (id: string | undefined): string | undefined =>

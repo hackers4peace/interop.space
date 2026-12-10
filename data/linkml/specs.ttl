@@ -1,0 +1,51 @@
+# LinkML specifications.
+#
+# Curated snapshots of the two public LinkML specifications. There is no
+# LinkML dump; both documents are hand-checked and seeded with the other
+# curated files.
+#
+# Sources:
+#   https://linkml.io/linkml-model/latest/docs/specification/
+#   https://linkml.io/linkml-map/
+#   https://github.com/linkml/linkml-model (releases)
+#   https://github.com/linkml/linkml-map (releases)
+# Snapshot: 2026-12-10.
+#
+# The LinkML specification is generated from the linkml-model repository. The
+# versionless `latest` docs URL is the stable public rendering, so it is the
+# subject; the release printed in bibo:status is the linkml-model package
+# version cut on the date in dcterms:date (1.12.0, 2026-10-08).
+#
+# LinkML-Map is published as a single-page site. The fragment form used in the
+# ecosystem pages (https://linkml.io/linkml-map/#) resolves to this document,
+# so the spec subject is the fragment-less URL. bibo:status is the linkml-map
+# package release (0.6.2, 2026-12-04), not a separate version of the mapping
+# language.
+#
+# Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
+
+@prefix ex: <http://example.org#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+
+<https://linkml.io/linkml-model/latest/docs/specification/> a ex:Specification ;
+  ex:sdo <https://linkml.io/> ;
+  ex:name "LinkML Specification" ;
+  ex:shortname "linkml" ;
+  ex:landingPage <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  dcterms:publisher "LinkML" ;
+  bibo:status "LinkML 1.12.0" ;
+  dcterms:date "8 October 2026" ;
+  dcterms:source <https://github.com/linkml/linkml-model> ;
+  ex:source <https://linkml.io/linkml-model/latest/docs/specification/> .
+
+<https://linkml.io/linkml-map/> a ex:Specification ;
+  ex:sdo <https://linkml.io/> ;
+  ex:name "LinkML-Map" ;
+  ex:shortname "linkml-map" ;
+  ex:landingPage <https://linkml.io/linkml-map/> ;
+  dcterms:publisher "LinkML" ;
+  bibo:status "LinkML-Map 0.6.2" ;
+  dcterms:date "4 December 2026" ;
+  dcterms:source <https://github.com/linkml/linkml-map> ;
+  ex:source <https://linkml.io/linkml-map/> .

@@ -1,0 +1,179 @@
+# LinkML ecosystem software.
+#
+# One-time manual scrape, not a Temporal stage: the ecosystem page is static
+# docs HTML, so the records are committed and seeded with `seed -- static`.
+#
+# Source: https://linkml.io/linkml/ecosystem.html
+# Snapshot: 2026-12-10.
+#
+# The page has one section per tool (or per pair) under “Tools that build off
+# or enhance LinkML”; this file has one record per linked tool. The docs'
+# generator list (JSON Schema, ProtoBuf, GraphQL, OpenAPI, Ossie, JSON-LD,
+# SHACL, OWL, YARRRML, …) is part of the `linkml` reference package and is not
+# imported as separate software; only the ecosystem tools are.
+#
+# Every record declares doap:implements on the LinkML specification, the same
+# binary shortcut used for the Ossie ecosystem in data/apache/software.ttl: it
+# says the tool builds on the specification, not that it is conformant. None of
+# these records implements LinkML-Map.
+#
+# Tools published by the LinkML project itself (`github.com/linkml/…`) carry
+# ex:sdo <https://linkml.io/>, the way official ASF projects carry the Apache
+# SDO. Third-party tools carry no ex:sdo: the catalog does not claim a vendor
+# relation it cannot point at an ex:Organization node.
+#
+# Subjects are UUIDv5 values (URL namespace) derived from
+# `linkml:software:<tool slug>`.
+
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ex: <http://example.org#> .
+
+# Data Harmonizer
+<urn:uuid:bbba33bb-4576-591d-82c3-dec55a75d451> a doap:Project ;
+  doap:name "DataHarmonizer" ;
+  doap:shortdesc "Ontology-based curation tool being adapted to LinkML." ;
+  doap:repository <https://github.com/Public-Health-Bioinformatics/DataHarmonizer> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Koza
+<urn:uuid:65211942-7043-5171-8f34-2d54f65e8285> a doap:Project ;
+  doap:name "Koza" ;
+  doap:shortdesc "Data transformation framework for LinkML models." ;
+  doap:repository <https://github.com/monarch-initiative/koza> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Schemasheets
+<urn:uuid:b42df1e3-42bd-58c5-b9a8-172ca7510e0c> a doap:Project ;
+  doap:name "Schemasheets" ;
+  doap:shortdesc "Specifies schemas in Excel and Google Sheets." ;
+  doap:repository <https://github.com/linkml/schemasheets> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Bootstrapping Models
+<urn:uuid:46c3a767-634c-54fc-89ab-500a83bc3b25> a doap:Project ;
+  doap:name "schema-automator" ;
+  doap:shortdesc "Bootstraps schemas from existing structured and semi-structured sources." ;
+  doap:repository <https://github.com/linkml/schema-automator> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Templated OWL generation
+<urn:uuid:0dc742af-e510-5deb-8084-077e7399be8e> a doap:Project ;
+  doap:name "linkml-owl" ;
+  doap:shortdesc "Uses schemas as templates for generating OWL ontologies from LinkML data." ;
+  doap:repository <https://github.com/linkml/linkml-owl> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Large Language Models
+<urn:uuid:cd52efa0-3a42-5aca-8269-96e964a65356> a doap:Project ;
+  doap:name "OntoGPT" ;
+  doap:shortdesc "Extracts LinkML-compliant data from unstructured text." ;
+  doap:repository <https://github.com/monarch-initiative/ontogpt> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Valve and Nanobot
+<urn:uuid:2bebb37a-ca8b-53ac-a4a0-8ed7c4be6dbf> a doap:Project ;
+  doap:name "Valve" ;
+  doap:shortdesc "Rust-based tool for validating and editing data." ;
+  doap:repository <https://github.com/ontodev/valve.rs> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+<urn:uuid:f5af73b6-93ff-55a6-85b3-14dc6454d98e> a doap:Project ;
+  doap:name "Nanobot" ;
+  doap:shortdesc "Rust-based tool for validating and editing data." ;
+  doap:repository <https://github.com/ontodev/nanobot.rs> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+<urn:uuid:895d9854-153c-50d4-a063-4a60a1293f63> a doap:Project ;
+  doap:name "valve2linkml" ;
+  doap:shortdesc "Interoperability layer between Valve/Nanobot data and LinkML." ;
+  doap:repository <https://github.com/tmprd/valve-linkml> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Datalog reasoning
+<urn:uuid:24d77124-d47f-518a-816e-e8cedc71aec8> a doap:Project ;
+  doap:name "linkml-datalog" ;
+  doap:shortdesc "Rule-based reasoning over LinkML data." ;
+  doap:repository <https://github.com/linkml/linkml-datalog> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Data Transformation
+<urn:uuid:12a31edb-c519-560d-9a58-9b63f5fe7383> a doap:Project ;
+  doap:name "linkml-transformer" ;
+  doap:shortdesc "Transforms data between LinkML models." ;
+  doap:repository <https://github.com/linkml/linkml-transformer> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Data Rendering
+<urn:uuid:8e3ced78-edb5-50c5-af48-d7e65c42c413> a doap:Project ;
+  doap:name "linkml-renderer" ;
+  doap:shortdesc "Renders LinkML data as Markdown or HTML." ;
+  doap:repository <https://github.com/linkml/linkml-renderer> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+<urn:uuid:1a30c048-dd38-5f1e-93c7-def686c5376b> a doap:Project ;
+  doap:name "plugin-link" ;
+  doap:shortdesc "Views LinkML interactively using Svelte Flow." ;
+  doap:repository <https://github.com/plugin-healthcare/plugin-link> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Semantic DSL
+<urn:uuid:66eb50bf-009b-5f68-ab3b-5f97f7241181> a doap:Project ;
+  doap:name "semdsl" ;
+  doap:shortdesc "Embeds grammars in LinkML models." ;
+  doap:repository <https://github.com/linkml/semantic-dsl> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# SOLR
+<urn:uuid:76cc3d8d-38ce-55cc-a232-3fe4c00eafb5> a doap:Project ;
+  doap:name "linkml-solr" ;
+  doap:shortdesc "Indexes and queries LinkML data from SOLR." ;
+  doap:repository <https://github.com/linkml/linkml-solr> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# SPARQL templates
+<urn:uuid:12f479ea-12b0-51e6-8d89-d9655cb1b387> a doap:Project ;
+  doap:name "sparqlfun" ;
+  doap:shortdesc "Framework for generating and executing queries against SPARQL endpoints." ;
+  doap:repository <https://github.com/linkml/sparqlfun> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:sdo <https://linkml.io/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# Ontology Access Kit
+<urn:uuid:70b8a12a-26e5-5c09-87c8-efcf508065f9> a doap:Project ;
+  doap:name "OAK" ;
+  doap:shortdesc "Python library for accessing ontologies and vocabularies." ;
+  doap:homepage <https://incatools.github.io/ontology-access-kit/> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .
+
+# SSSOM-py
+<urn:uuid:e043dbb3-3bfb-56b4-a8b3-1b4b5ea0873f> a doap:Project ;
+  doap:name "sssom-py" ;
+  doap:shortdesc "Toolkit for managing mappings, driven by a LinkML schema." ;
+  doap:repository <https://github.com/mapping-commons/sssom-py> ;
+  doap:implements <https://linkml.io/linkml-model/latest/docs/specification/> ;
+  ex:source <https://linkml.io/linkml/ecosystem.html> .

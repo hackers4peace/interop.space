@@ -63,17 +63,21 @@ group can be seeded without touching the rest:
 devbox run seed -- production w3c          # only data/dump/w3c/*.nq
 devbox run seed -- fedidb                  # only data/fedidb/*.nq
 devbox run seed -- localfirst              # only data/localfirst/*.nq
+devbox run seed -- linkml                  # only the curated data/linkml/*.ttl
+devbox run seed -- apache                  # curated data/apache/*.ttl + data/locations.ttl + data/dump/apache/*.nq
 devbox run seed -- publications            # data/publications.ttl + data/solid
 devbox run seed -- ietf data/nlnet.ttl     # a stage group plus one curated file
 devbox run seed -- data/nlnet.ttl          # one file, local development Fuseki
 devbox run seed -- static                  # every curated data/**/*.ttl
 ```
 
-The targets are `all` (default), `static`, `fedidb`, `localfirst`, a stage
-group under `data/dump/` (`w3c`, `ietf`, `cross`, …), or a `.ttl`/`.nq` file or
-directory path. `all` includes the generated exports and the curated files.
-`seed` only inserts, so a selective run leaves the other graphs alone; `wipe`
-still clears everything.
+The targets are `all` (default), `static`, `fedidb`, `localfirst`, `linkml`,
+`apache`, `publications`, a stage group under `data/dump/` (`w3c`, `ietf`,
+`cross`, …), or a `.ttl`/`.nq` file or directory path. `apache` keeps its
+stage-group meaning and adds the curated `data/apache` files plus the shared
+`data/locations.ttl` their events reference. `all` includes the generated
+exports and the curated files. `seed` only inserts, so a selective run leaves
+the other graphs alone; `wipe` still clears everything.
 
 ### Curated files vs generated stage dumps
 
@@ -188,6 +192,23 @@ directory is named after SEMIC, the first collection added; it covers both
 sub-bodies. See `data/semic/README.md` for sources, event dates and the RDF
 mapping. The files are part of `seed -- static` and `seed -- all`.
 
+## LinkML data
+
+`data/linkml/` adds **LinkML** (<https://linkml.io/>) as a standards body plus
+its two public specifications: the **LinkML Specification**
+(<https://linkml.io/linkml-model/latest/docs/specification/>, linkml-model
+1.12.0) and **LinkML-Map** (<https://linkml.io/linkml-map/>, linkml-map 0.6.2).
+The files are curated — there is no LinkML dump — and seeded with
+`seed -- static`; the SDO entry and logo are in `ui/src/data/sdos.json` and
+`ui/public/logos/linkml.png`. The directory also carries the **Virtual LinkML
+Symposium 2026** (2–3 December, online, 15:00–19:00 UTC) and the 18 ecosystem
+tools from <https://linkml.io/linkml/ecosystem.html> (`software.ttl`); the nine
+published by the LinkML project itself carry `ex:sdo <https://linkml.io/>`, so
+`/software?sdo=https://linkml.io/` lists them. `ohi` in
+`data/apache/software.ttl` declares `doap:implements` on the LinkML spec (not
+LinkML-Map). See `data/linkml/README.md` for sources, versions and refresh
+steps.
+
 ## Matrix data
 
 `data/matrix/` holds Matrix.org Foundation, the Matrix Specification, the
@@ -299,8 +320,8 @@ records from the Ossie ecosystem page
 (<https://ossie.apache.org/ecosystem/>). They are not ASF projects, so they
 carry no `ex:sdo`; each one `doap:implements <https://ossie.apache.org/spec/>`,
 which is what lists them as implementations on the Ossie specification page.
-`ohi` additionally implements OWL 2, RDFS 1.1 and SHACL, so it also appears on
-those W3C specification pages.
+`ohi` additionally implements LinkML, OWL 2, RDFS 1.1 and SHACL, so it also
+appears on those specification pages.
 
 See `data/apache/README.md` for the selection rules of both files, the URI
 keys, the refresh steps and how curated files differ from stage dumps.

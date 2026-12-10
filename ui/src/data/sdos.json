@@ -316,10 +316,21 @@
     ]
   },
   {
-    "id": "https://www.sovereign.tech/",
-    "name": "Sovereign Tech Agency",
-    "website": "https://www.sovereign.tech/",
-    "logo": "/logos/sovereign-tech-agency.svg",
-    "sections": []
+    "id": "https://linkml.io/",
+    "name": "LinkML",
+    "website": "https://linkml.io/",
+    "logo": "/logos/linkml.png",
+    "sections": [
+      {
+        "kind": "chips",
+        "title": "Focus",
+        "items": [
+          { "label": "Data modeling" },
+          { "label": "Linked data" },
+          { "label": "Validation" },
+          { "label": "Code generation" }
+        ]
+      }
+    ]
   }
 ]

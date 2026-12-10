@@ -233,8 +233,10 @@ Refresh by hand:
    date and which events are new or changed.
 2. Add or edit the event record, reusing an existing city node when there is
    one and adding a new `ex:Location` in `data/locations.ttl` otherwise.
-3. `devbox run seed -- data/apache/events.ttl data/locations.ttl` (or
-   `seed -- static` for every curated file) and check `/events` in the UI.
+3. `devbox run seed -- apache` (curated Apache files, the shared
+   `data/locations.ttl`, and the dump when present) or
+   `seed -- data/apache/events.ttl data/locations.ttl` for just these files;
+   check `/events` in the UI.
    Seeding only the events file is not enough: the events render, but their
    `ex:atLocation` targets stay missing from `/locations` (and the “View …
    location” link on the event page goes nowhere). The `/locations` listing
@@ -265,12 +267,15 @@ the implementations list of the Ossie specification page:
 `specificationDetail` selects `?sw doap:implements <spec>` for every
 `doap:Project` or `ex:Software`. They also show up on `/software` with no SDO.
 
-One record also declares the W3C specs it supports: `ohi` implements OWL 2
+One record also declares the other specs it supports: `ohi` implements the
+LinkML specification
+(`https://linkml.io/linkml-model/latest/docs/specification/`) and the W3C OWL 2
 (`https://www.w3.org/TR/owl2-syntax/`), RDFS 1.1
 (`https://www.w3.org/TR/rdf-schema/`) and SHACL (`https://www.w3.org/TR/shacl/`)
-in addition to Ossie, so it also appears as an implementation on those three
-specification pages. The OWL 2 and RDFS records come from the Apache dump, the
-SHACL record from the W3C dump; the software page falls back to the spec URI
+specifications in addition to Ossie, so it also appears as an implementation on
+those four specification pages. It implements LinkML, not LinkML-Map. The
+LinkML spec comes from `data/linkml/specs.ttl`, OWL 2 and RDFS from the Apache
+dump, and SHACL from the W3C dump; the software page falls back to the spec URI
 tail when no `ex:Specification` is seeded.
 
 Selection rules:
@@ -747,9 +752,10 @@ claim is JSON-LD 1.1 (`https://www.w3.org/TR/json-ld11/`) before adding it.
    ```sh
    STAGES_DIR=data/dump/apache devbox run identities:write
    ```
-4. **Seed** normally; `data/dump/*/*.nq` is picked up automatically, and
-   `seed -- static` also loads the curated `data/apache/events.ttl` and
-   `data/apache/software.ttl`.
+4. **Seed** with `devbox run seed -- apache`: the curated
+   `data/apache/events.ttl` and `data/apache/software.ttl`, the shared
+   `data/locations.ttl` their events reference, and `data/dump/apache/*.nq`
+   when the dump exists. `seed -- static` loads the curated files only.
 
 ## Releases
 

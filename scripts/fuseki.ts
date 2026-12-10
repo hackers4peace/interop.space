@@ -23,6 +23,8 @@
 // whole catalog; with targets it only seeds those files:
 //   devbox run seed -- development w3c
 //   devbox run seed -- fedidb
+//   devbox run seed -- linkml
+//   devbox run seed -- apache
 //   devbox run seed -- data/nlnet.ttl
 //   devbox run seed -- production ietf data/nlnet.ttl
 //   devbox run seed -- publications
@@ -91,6 +93,22 @@ const PUBLICATION_SEED_FILE = 'data/publications.ttl'
 // of the Solid data, so the publications target seeds them together.
 const SOLID_SEED_FILES = ['data/solid/groups.ttl', 'data/solid/specs.ttl']
 const PUBLICATION_SEED_FILES = [PUBLICATION_SEED_FILE, ...SOLID_SEED_FILES]
+// LinkML is curated-only: the directory has no .nq stage files, so it cannot be
+// selected by a stage group. Listing the files gives `seed -- linkml`.
+const LINKML_SEED_FILES = [
+  'data/linkml/organizations.ttl',
+  'data/linkml/specs.ttl',
+  'data/linkml/events.ttl',
+  'data/linkml/software.ttl',
+]
+// Apache is both a stage group (`data/dump/apache/*.nq`) and a curated
+// directory. The curated events point at the shared city nodes in
+// data/locations.ttl, so the `apache` target adds that file too; it stays out
+// of this list to avoid listing it twice in STATIC_SEED_FILES.
+const APACHE_SEED_FILES = [
+  'data/apache/events.ttl',
+  'data/apache/software.ttl',
+]
 
 const STATIC_SEED_FILES = [
   'data/software.ttl',
@@ -116,8 +134,8 @@ const STATIC_SEED_FILES = [
   'data/matrix/events.ttl',
   'data/matrix/software.ttl',
   'data/matrix/deployments.ttl',
-  'data/apache/events.ttl',
-  'data/apache/software.ttl',
+  ...LINKML_SEED_FILES,
+  ...APACHE_SEED_FILES,
   ...SOLID_SEED_FILES,
   PUBLICATION_SEED_FILE,
 ]
@@ -132,6 +150,8 @@ seed targets (default: all):
   static   only the curated data/**/*.ttl files
   fedidb   only the generated data/fedidb/*.nq files
   localfirst  only the generated data/localfirst/*.nq files
+  linkml   only the curated data/linkml/*.ttl files
+  apache   the curated data/apache/*.ttl, data/locations.ttl and data/dump/apache/*.nq
   publications  data/publications.ttl plus its Solid specification records
   <group>  one stage group under data/dump (w3c, ietf, cross, ...)
   <path>   one .ttl/.nq file, or a directory of .nq files`
@@ -227,6 +247,21 @@ function resolveTargets(targets: string[]): string[] {
       STATIC_SEED_FILES.forEach(add)
     } else if (target === 'publications') {
       PUBLICATION_SEED_FILES.forEach(add)
+    } else if (target === 'linkml') {
+      LINKML_SEED_FILES.forEach(add)
+    } else if (target === 'apache') {
+      // Keep the stage-group meaning of `apache` and add the curated files.
+      // The dump is optional here, so a curated-only checkout still works.
+      const dump = stageDumpFiles('apache')
+      if (dump.length > 0) {
+        dump.forEach(add)
+      } else {
+        console.error(
+          'data/dump/apache: no stage files; run `devbox run dump:apache` for the generated ASF data',
+        )
+      }
+      APACHE_SEED_FILES.forEach(add)
+      add('data/locations.ttl')
     } else if (target === 'fedidb') {
       const files = fedidbSeedFiles()
       if (files.length === 0) {
@@ -254,7 +289,7 @@ function resolveTargets(targets: string[]): string[] {
     } else {
       const path = isAbsolute(target) ? target : join(ROOT, target)
       if (!existsSync(path)) {
-        const known = [...groups, 'fedidb', 'localfirst', 'publications', 'static', 'all'].join(', ')
+        const known = [...groups, 'apache', 'fedidb', 'localfirst', 'linkml', 'publications', 'static', 'all'].join(', ')
         throw new UsageError(
           `unknown seed target "${target}"; use ${known}, a stage group or a data/**/*.ttl / data/dump/*/*.nq / data/fedidb/*.nq / data/localfirst/*.nq path (environments are development and production)`,
         )

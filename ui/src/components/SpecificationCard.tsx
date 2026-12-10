@@ -3,7 +3,7 @@ import { For, Show } from 'solid-js'
 import { A } from '@solidjs/router'
 import { ContributorChips } from './ContributorChips'
 import { SdoLogo } from './SdoLogo'
-import { useSdoNav } from '../lib/sdoNav'
+import { useSdoNav, withSdo } from '../lib/sdoNav'
 import type { Specification } from '../worker/protocol'
 
 type SpecificationCardProps = {
@@ -19,14 +19,23 @@ const metaLink =
 // Shared spec card: the title opens the spec page, the TR/ED links point at the
 // published version and the editor's draft.
 export const SpecificationCard: Component<SpecificationCardProps> = (props) => {
-  const { href } = useSdoNav()
+  const { href, sdo } = useSdoNav()
+
+  // Some specification URLs end in the same path segment (…/specification/),
+  // so the short id alone cannot identify the record. Scope the detail lookup
+  // by the spec's own SDO when no SDO is pinned; a pinned SDO keeps the
+  // page-level filter so the card does not change the current scope.
+  const specHref = () =>
+    sdo()
+      ? href(`/specifications/${props.spec.id}`)
+      : withSdo(`/specifications/${props.spec.id}`, props.spec.sdo)
 
   return (
     <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0 space-y-1">
           <A
-            href={href(`/specifications/${props.spec.id}`)}
+            href={specHref()}
             class="text-lg font-semibold hover:underline"
           >
             {props.spec.name}

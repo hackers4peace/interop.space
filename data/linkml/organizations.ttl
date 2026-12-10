@@ -1,0 +1,20 @@
+# LinkML (Linked Data Modeling Language).
+#
+# LinkML is an open modeling framework rather than a formal standards body.
+# The catalog treats its project site as the `ex:sdo` of the LinkML
+# specifications and of the software that implements them (ohi, ohi LinkML,
+# the LinkML generators, …), the same way it treats the Solid Project or
+# Local-First.
+#
+# Source: https://linkml.io/
+# Snapshot: 2026-12-10.
+#
+# Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
+
+@prefix ex: <http://example.org#> .
+
+<https://linkml.io/> a ex:Organization ;
+  ex:name "LinkML" ;
+  ex:homepage <https://linkml.io/> ;
+  ex:logo "/logos/linkml.png" ;
+  ex:source <https://linkml.io/> .

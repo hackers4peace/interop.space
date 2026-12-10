@@ -34,10 +34,11 @@
 # `ossie:software:<vendor slug>/<product slug>`, using the page's own modal id
 # as the vendor slug. Keep the keys stable across refreshes.
 #
-# Each record implements the Ossie specification. ohi additionally declares
-# the W3C specs it supports (OWL 2, RDFS 1.1 and SHACL); those spec records
-# come from the generated W3C and Apache dumps, so the ohi software page links
-# to the same nodes as the W3C spec pages.
+# Each record implements the Ossie specification. ohi additionally declares the
+# LinkML specification and the W3C specs it supports (OWL 2, RDFS 1.1 and
+# SHACL); the LinkML spec comes from the curated data/linkml/specs.ttl and the
+# W3C specs from the generated dumps, so the ohi software page links to the same
+# nodes as the specification pages. ohi implements LinkML, not LinkML-Map.
 
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix ex: <http://example.org#> .
@@ -177,6 +178,7 @@
   doap:programming-language "Scala" ;
   doap:homepage <https://ohi.dev/> ;
   doap:implements <https://ossie.apache.org/spec/> ,
+    <https://linkml.io/linkml-model/latest/docs/specification/> ,
     <https://www.w3.org/TR/owl2-syntax/> ,
     <https://www.w3.org/TR/rdf-schema/> ,
     <https://www.w3.org/TR/shacl/> ;
