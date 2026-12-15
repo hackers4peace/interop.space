@@ -10,7 +10,9 @@
 # Snapshot: 2026-11-19.
 #
 # The specification URI is the project's current web rendering (main branch).
-# The latest tagged release is 2025-1-err2.
+# The latest tagged release is 2025-1-err2. Editors and authors are from the
+# ReSpec configuration in the 2025-1-err2 rendering
+# (https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1-err2).
 #
 # Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
 
@@ -26,6 +28,15 @@
   dcterms:publisher "Eclipse Dataspace Working Group" ;
   dcterms:date "11 September 2026" ;
   bibo:status "Final Draft International Standard" ;
+  bibo:editor <urn:uuid:956d2aac-81f5-4fb9-b49f-b9bc629964b5> ; # Sebastian Steinbuss
+  dcterms:creator
+    "Peter Koen" ,
+    "Maarten Kollenstart" ,
+    "James Marino" ,
+    "Julia Pampus" ,
+    "Anil Turkmayali" ,
+    <urn:uuid:956d2aac-81f5-4fb9-b49f-b9bc629964b5> , # Sebastian Steinbuss
+    "Arno Weiß" ;
   dcterms:source <https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol> .
 
 <https://dataspace.eclipse.org/> ex:specification

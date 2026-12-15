@@ -63,7 +63,11 @@ https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/
 
 It carries `ex:landingPage` to that rendering, `dcterms:publisher` to the
 Eclipse Dataspace Working Group and the latest release date (2025-1-err2,
-published 11 September 2026). The group is linked back to the specification
+published 11 September 2026). The editor (Sebastian Steinbuss) and authors
+(Peter Koen, Maarten Kollenstart, James Marino, Julia Pampus, Anil Turkmayali,
+Sebastian Steinbuss, Arno Weiß) come from the ReSpec configuration in the
+`2025-1-err2` rendering; Sebastian Steinbuss is linked to his catalog person,
+the other names stay literals. The group is linked back to the specification
 with `ex:specification`, so the group page and specification card show the
 relationship in both directions.
 

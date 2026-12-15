@@ -475,6 +475,8 @@ no UUIDs: the dump derives them from stable keys.
       "publisher": "Apache Parquet PMC",
       "status": "parquet-format 2.14.0",
       "source": "https://github.com/apache/parquet-format",
+      "editors": ["Editor Name"],   // optional, from the spec front matter
+      "authors": ["Author Name"],   // optional, literals; no person UUIDs here
       "note": "release version is not FileMetadata.version"
     }
   ],
@@ -513,6 +515,9 @@ Rules:
   “GeoSPARQL conformance class 1”. It is not RDF in v1.
 - `specs[].status` is different: it is the published specification status and
   is emitted as `bibo:status`.
+- `specs[].editors` / `specs[].authors` are optional name lists emitted as
+  `bibo:editor` / `dcterms:creator` literals. Use them only when the
+  specification itself publishes those names; never invent an author list.
 - Do not include an `implements` entry when the evidence is only a generic link
   to the spec or a name coincidence.
 

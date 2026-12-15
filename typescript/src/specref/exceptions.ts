@@ -1,6 +1,6 @@
-// Explicit Specref resolutions for the three W3C API specification pairs that
-// share one public shortlink. Specref has a single canonical entry for that
-// document, so every API record in the pair is pointed at the same Specref ID.
+// Explicit Specref resolutions for W3C API records that share a public
+// shortlink or whose Specref id differs from the API shortname. Specref has a
+// single canonical entry for the document, so the API record points at it.
 //
 // Key: W3C API self URL (ex:w3cApiUrl)
 // Value: canonical Specref ID
@@ -26,6 +26,11 @@ const KNOWN_SPECREF_EXCEPTIONS = new Map<string, string>([
     'https://api.w3.org/specifications/performance-timeline-1',
     'performance-timeline',
   ],
+
+  // HTML: the W3C API record serves the WHATWG HTML Living Standard. Specref
+  // keeps the canonical entry under "HTML" ("html" is an alias); the API
+  // version has no editors list, so authors come from that entry.
+  ['https://api.w3.org/specifications/html', 'HTML'],
 ])
 
 /**

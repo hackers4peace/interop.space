@@ -11,10 +11,10 @@
 # ORCID record is used as the stable person URI.
 #
 # The bibliography points at W3C, Solid and Eclipse specifications. DCAT 3,
-# Architecture of the World Wide Web and SHACL already come from the W3C
-# crawl; the older W3C Recommendations (LDP, RDF Schema, SKOS, WebID) are
-# added here because they are not part of the W3C API dump. The living Solid
-# Community Group documents now live in data/solid/specs.ttl, and the Eclipse
+# Architecture of the World Wide Web, SHACL, LDP, RDF Schema and SKOS come from
+# the W3C crawl (including the historical specifications in the global W3C API
+# list). WebID predates that API set and is added here. The living Solid
+# Community Group documents live in data/solid/specs.ttl, and the Eclipse
 # Dataspace Protocol comes from data/eclipse/specs.ttl. The paper's formal
 # Solid references and the three Solid work items linked in footnotes (Type
 # Indexes, SAI, Shape Trees) all target the canonical nodes in data/solid,
@@ -29,6 +29,7 @@
 @prefix ex: <http://example.org#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 
 <https://drive.google.com/file/d/1-PfRwyZwbStpAq5HCWVeoIHdYInHtMMk> a ex:Publication ;
   ex:name "DCAT-based Data Discovery in Solid-based Dataspaces" ;
@@ -60,7 +61,7 @@
     <https://solid.github.io/type-indexes/> ,
     <https://solidproject.org/TR/sai> ,
     <https://shapetrees.github.io/specification/> ,
-    <https://www.w3.org/TR/rdf11-schema/> ,
+    <https://www.w3.org/TR/rdf-schema/> ,
     <https://www.w3.org/TR/skos-reference/> ,
     <https://www.w3.org/TR/shacl/> ,
     <https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/> ,
@@ -71,33 +72,10 @@
   ex:name "Tobias Meisen" .
 
 # ---------------------------------------------------------------------------
-# W3C Recommendations that predate the current W3C API group/specification set
-# and therefore do not appear in data/dump/w3c/specs.nq.
+# W3C Incubator report that predates the current W3C API specification set and
+# therefore does not appear in data/dump/w3c/specs.nq. Editors and authors are
+# from the report header at that URL.
 # ---------------------------------------------------------------------------
-
-<https://www.w3.org/TR/ldp/> a ex:Specification ;
-  ex:sdo <https://www.w3.org/> ;
-  ex:name "Linked Data Platform 1.0" ;
-  ex:shortname "ldp" ;
-  ex:landingPage <https://www.w3.org/TR/ldp/> ;
-  dcterms:publisher "W3C" ;
-  dcterms:date "26 February 2015" .
-
-<https://www.w3.org/TR/rdf11-schema/> a ex:Specification ;
-  ex:sdo <https://www.w3.org/> ;
-  ex:name "RDF Schema 1.1" ;
-  ex:shortname "rdf11-schema" ;
-  ex:landingPage <https://www.w3.org/TR/rdf11-schema/> ;
-  dcterms:publisher "W3C" ;
-  dcterms:date "25 February 2014" .
-
-<https://www.w3.org/TR/skos-reference/> a ex:Specification ;
-  ex:sdo <https://www.w3.org/> ;
-  ex:name "SKOS Simple Knowledge Organization System Reference" ;
-  ex:shortname "skos-reference" ;
-  ex:landingPage <https://www.w3.org/TR/skos-reference/> ;
-  dcterms:publisher "W3C" ;
-  dcterms:date "18 August 2009" .
 
 <https://www.w3.org/2005/Incubator/webid/spec/identity/> a ex:Specification ;
   ex:sdo <https://www.w3.org/> ;
@@ -105,7 +83,14 @@
   ex:shortname "webid" ;
   ex:editorDraft <https://www.w3.org/2005/Incubator/webid/spec/identity/> ;
   dcterms:publisher "W3C" ;
-  dcterms:date "5 March 2014" .
+  dcterms:date "5 March 2014" ;
+  bibo:editor
+    <urn:uuid:74b4a34a-f1f0-4609-a5ff-79fda22c079c> , # Andrei Sambra
+    <urn:uuid:9df29680-5cd7-483b-a64b-f41ea54d9a73> ; # Stéphane Corlosquet
+  dcterms:creator
+    <urn:uuid:74b4a34a-f1f0-4609-a5ff-79fda22c079c> , # Andrei Sambra
+    "Henry Story" ,
+    <urn:uuid:6d0a8a6d-4873-4645-ab56-d0b1ec976ce9> . # Tim Berners-Lee
 
 # ---------------------------------------------------------------------------
 # Software referenced by the publication.

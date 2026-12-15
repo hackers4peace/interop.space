@@ -144,6 +144,7 @@
   dcterms:publisher "W3C Solid Community Group" ;
   dcterms:date "13 March 2023" ;
   bibo:status "v1.0.0, Editor's Draft" ;
+  bibo:editor "Timea Turdean" ; # no W3C account in the catalog
   dcterms:source <https://github.com/solid/type-indexes> ;
   ex:source <https://solidproject.org/TR/> .
 
@@ -334,6 +335,7 @@
   dcterms:publisher "W3C Solid Community Group" ;
   dcterms:date "20 October 2023" ;
   bibo:status "Editor's Draft" ;
+  bibo:editor "Solid Editorial Team" ; # collective editor named by the page
   dcterms:source <https://github.com/solid/authorization-panel> ;
   ex:source <https://solidproject.org/TR/> .
 

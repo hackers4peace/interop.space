@@ -649,51 +649,57 @@ export function buildW3cQuads(
 }
 
 /**
- * RDF for the specifications delivered by each group. A group gets one
- * ex:specification link per spec, which is also the "specs fetched" check for
- * later runs; a group without specs produces no link and is retried.
+ * RDF for the specifications delivered by each group plus the global W3C API
+ * specification list. The group crawl supplies ex:specification links and
+ * current deliverables; the global list adds historical specs that retired
+ * groups no longer expose. Group records win when both contain one shortlink.
  */
 export function buildSpecificationQuads(
   groups: W3cGroupSpecifications[],
+  standaloneSpecifications: W3cSpecification[] = [],
 ): Quad[] {
   const quads: Quad[] = []
   const seenSpecs = new Set<string>()
+  const addSpecification = (spec: W3cSpecification): void => {
+    if (seenSpecs.has(spec.uri)) return
+    seenSpecs.add(spec.uri)
+    const specNode = namedNode(spec.uri)
+    quads.push(
+      quad(specNode, namedNode(RDF_TYPE), namedNode(SPECIFICATION_TYPE)),
+    )
+    quads.push(quad(specNode, namedNode(SDO), namedNode(W3C_SDO)))
+    quads.push(quad(specNode, namedNode(W3C_API_URL), namedNode(spec.apiUrl)))
+    if (spec.latestVersionUrl) {
+      quads.push(
+        quad(
+          specNode,
+          namedNode(W3C_LATEST_VERSION_URL),
+          namedNode(spec.latestVersionUrl),
+        ),
+      )
+    }
+    quads.push(quad(specNode, namedNode(NAME), literal(spec.title)))
+    if (spec.shortname) {
+      quads.push(
+        quad(specNode, namedNode(SHORTNAME), literal(spec.shortname)),
+      )
+    }
+    quads.push(quad(specNode, namedNode(LANDING_PAGE), namedNode(spec.uri)))
+    if (spec.editorDraft) {
+      quads.push(
+        quad(specNode, namedNode(EDITOR_DRAFT), namedNode(spec.editorDraft)),
+      )
+    }
+  }
   for (const { group, specifications } of groups) {
     const groupNode = namedNode(group.uri)
     for (const spec of specifications) {
-      const specNode = namedNode(spec.uri)
-      quads.push(quad(groupNode, namedNode(SPECIFICATION), specNode))
-      if (seenSpecs.has(spec.uri)) continue
-      seenSpecs.add(spec.uri)
-      quads.push(
-        quad(specNode, namedNode(RDF_TYPE), namedNode(SPECIFICATION_TYPE)),
-      )
-      quads.push(quad(specNode, namedNode(SDO), namedNode(W3C_SDO)))
-      quads.push(quad(specNode, namedNode(W3C_API_URL), namedNode(spec.apiUrl)))
-      if (spec.latestVersionUrl) {
-        quads.push(
-          quad(
-            specNode,
-            namedNode(W3C_LATEST_VERSION_URL),
-            namedNode(spec.latestVersionUrl),
-          ),
-        )
-      }
-      quads.push(quad(specNode, namedNode(NAME), literal(spec.title)))
-      if (spec.shortname) {
-        quads.push(
-          quad(specNode, namedNode(SHORTNAME), literal(spec.shortname)),
-        )
-      }
-      quads.push(
-        quad(specNode, namedNode(LANDING_PAGE), namedNode(spec.uri)),
-      )
-      if (spec.editorDraft) {
-        quads.push(
-          quad(specNode, namedNode(EDITOR_DRAFT), namedNode(spec.editorDraft)),
-        )
-      }
+      quads.push(quad(groupNode, namedNode(SPECIFICATION), namedNode(spec.uri)))
+      addSpecification(spec)
     }
+  }
+  for (const spec of standaloneSpecifications) {
+    addSpecification(spec)
   }
   return quads
 }

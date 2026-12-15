@@ -94,7 +94,11 @@
       "publisher": "Open Geospatial Consortium",
       "status": "OGC GeoSPARQL 1.0 (11-052r4)",
       "source": "https://docs.ogc.org/is/11-052r4/11-052r4/pdf",
-      "note": "The OGC standard page covers the series and now lists both 1.1 (22-047r1) and 1.0 (11-052r4); the version documented by Jena is 1.0, document 11-052r4 \"OGC GeoSPARQL - A Geographic Query Language for RDF Data\"."
+      "note": "The OGC standard page covers the series and now lists both 1.1 (22-047r1) and 1.0 (11-052r4); the version documented by Jena is 1.0, document 11-052r4 \"OGC GeoSPARQL - A Geographic Query Language for RDF Data\".",
+      "editors": [
+        "Matthew Perry",
+        "John Herring"
+      ]
     },
     {
       "id": "shex-semantics",
@@ -106,7 +110,13 @@
       "publisher": "W3C Shape Expressions Community Group",
       "status": "Final Community Group Report 2.1",
       "source": "https://shexspec.github.io/spec/",
-      "note": "Final Community Group Report dated 8 October 2019, published by the Shape Expressions Community Group. It is a CG report rather than a W3C Recommendation, which is why the W3C API dump has no record for it."
+      "note": "Final Community Group Report dated 8 October 2019, published by the Shape Expressions Community Group. It is a CG report rather than a W3C Recommendation, which is why the W3C API dump has no record for it.",
+      "editors": [
+        "Eric Prud'hommeaux",
+        "Iovka Boneva",
+        "Jose Emilio Labra Gayo",
+        "Gregg Kellogg"
+      ]
     },
     {
       "id": "sparql11-query",

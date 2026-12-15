@@ -71,6 +71,9 @@ describe('resolveKnownSpecrefException', () => {
         'https://api.w3.org/specifications/performance-timeline-1',
       ),
     ).toBe('performance-timeline')
+    expect(
+      resolveKnownSpecrefException('https://api.w3.org/specifications/html'),
+    ).toBe('HTML')
   })
 
   test('does not affect unrelated API records', () => {

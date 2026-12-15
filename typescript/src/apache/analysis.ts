@@ -48,6 +48,8 @@ export const SPEC_PROJECT = `${EX}specProject`
 export const SPECIFICATION = `${EX}specification`
 export const LANDING_PAGE = `${EX}landingPage`
 export const EDITOR_DRAFT = `${EX}editorDraft`
+export const BIBO_EDITOR = `${BIBO}editor`
+export const DCTERMS_CREATOR = `${DCTERMS}creator`
 
 export const W3C_SDO = 'https://www.w3.org/'
 export const OGC_SDO = 'https://www.ogc.org/'
@@ -173,6 +175,8 @@ export interface OverlaySpec {
   publisher?: string
   status?: string
   source?: string
+  editors?: string[]
+  authors?: string[]
   note?: string
 }
 
@@ -557,6 +561,12 @@ export function buildSpecQuads(
     if (source) {
       quads.push(quad(node, namedNode(`${DCTERMS}source`), namedNode(source)))
     }
+    for (const editor of spec.editors ?? []) {
+      quads.push(quad(node, namedNode(BIBO_EDITOR), literal(editor)))
+    }
+    for (const author of spec.authors ?? []) {
+      quads.push(quad(node, namedNode(DCTERMS_CREATOR), literal(author)))
+    }
     if (spec.group) {
       if (!groupIds.has(spec.group)) {
         throw new Error(`spec "${uri}" references unknown group "${spec.group}"`)
@@ -781,6 +791,15 @@ export function validateOverlayShape(overlay: unknown): asserts overlay is AsfOv
     const sdo = absoluteUrl(spec.sdo)
     if (!sdo || !ALLOWED_SDOS.has(sdo)) {
       throw new Error(`overlay spec "${uri}" has unsupported sdo "${spec.sdo}"`)
+    }
+    for (const field of ['editors', 'authors'] as const) {
+      const names = spec[field]
+      if (names === undefined) continue
+      if (!Array.isArray(names) || names.some((name) => !text(name))) {
+        throw new Error(
+          `overlay spec "${uri}" ${field} must be an array of non-empty names`,
+        )
+      }
     }
   }
   for (const claim of candidate.implements) {

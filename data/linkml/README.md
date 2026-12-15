@@ -46,6 +46,11 @@ devbox run seed -- data/linkml/organizations.ttl data/linkml/specs.ttl data/link
   repository, `ex:source` the rendered page.
 - `dcterms:publisher` is “LinkML”: the project publishes both documents and
   there is no separate standards body to name.
+- The LinkML Specification preamble names Chris Mungall (Lawrence Berkeley
+  National Laboratory) and Harold Solbrig (Johns Hopkins University) as
+  authors. The LinkML-Map specification pages carry no author list; its
+  `dcterms:creator` is Chris Mungall from the `linkml-map` package metadata.
+  Chris Mungall links to his catalog person, Harold Solbrig stays a literal.
 - LinkML is an open modeling framework rather than a formal standards body.
   The catalog treats its project site as the `ex:sdo`, as it does for the Solid
   Project and Local-First.

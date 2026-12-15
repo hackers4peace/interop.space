@@ -121,6 +121,12 @@ data/dump/w3c/
   identities.json   # identity entries touched by this crawl (merge below)
 ```
 
+The `specs` stage unions the specifications delivered by each group with the
+global `GET /specifications` list, so retired and historical W3C specs (for
+example `sparql11-query` and `rdf-schema`) are catalogued with their latest
+version editors and Specref authors. The global list carries no group links;
+the per-group crawl still supplies `ex:specification` edges.
+
 A stage writes its `.nq` only after every fetch and store write succeeded. A
 failure writes `<stage>.log` instead, and the next run retries that stage. To
 rerun a completed stage, delete its `.nq` file.
@@ -250,13 +256,15 @@ references. Every cited specification page shows the publication in a
 citation backlinks. The citation predicate is `dcterms:references`, so the
 same file can hold papers, reports and other documents without new predicates.
 
-Older W3C Recommendations (LDP, RDF Schema, SKOS, WebID) are included in the
-same file because the W3C API crawl does not return them. The living Solid
-Community Group documents live in `data/solid/specs.ttl`; the publication
-cites their canonical TR URLs (`/TR/protocol`, `/TR/oidc`, `/TR/wac`,
-`/TR/acp`). The file is part of `seed -- static` and `seed -- all`; seed the
-publication data together with its Solid specification records in either
-environment with:
+The W3C crawl fetches both the per-group specifications and the global
+`/specifications` list, so current and historical W3C Recommendations (DCAT 3,
+Architecture of the World Wide Web, SHACL, LDP, RDF Schema, SKOS) come from the
+dump. WebID is an older W3C Incubator report that predates the API set and is
+added in the same file. The living Solid Community Group documents live in
+`data/solid/specs.ttl`; the publication cites their canonical TR URLs
+(`/TR/protocol`, `/TR/oidc`, `/TR/wac`, `/TR/acp`). The file is part of
+`seed -- static` and `seed -- all`; seed the publication data together with its
+Solid specification records in either environment with:
 
 ```sh
 devbox run seed:publications
@@ -425,9 +433,10 @@ funder/software pair, for consumers that do not want to traverse the relation
 node.
 
 The software side is a `doap:Project` with
-`doap:implements <https://www.w3.org/TR/activitypub/>`. The ActivityPub
-Recommendation itself comes from the W3C dump, so the UI joins the two without
-a local copy.
+`doap:implements <https://www.w3.org/TR/activitypub/>`. The canonical
+ActivityPub Recommendation record is curated in `data/specs.ttl` (the W3C API
+now carries the `activitypub10`/`activitypub11` series shortlinks), so the UI
+joins the two.
 
 The UI reads the relation in both directions: a software page has a Funding
 section grouped by funder, and the funder's organization page

@@ -56,12 +56,13 @@ rather than duplicated or invented. Two names need a manual match:
 - **Maxime Lecoq-Gaillard** is recorded by W3C as **Maxime Lecoq**. The GitHub
   identity `github:4130370` (`lecoqlibre`) confirms it is the same person.
 
-The following editors have no W3C person record and are left off the
-specification: Timea Turdean (Type Indexes), Henry Story (HTTPSig former
-editor) and the collective "Solid Editorial Team" (Authorization Use Cases and
-Requirements). Shape Trees uses its current GitHub Pages draft; the
-`shapetrees.org` link on the TR page now serves unrelated content, so it is not
-used as the published URL.
+The following editors have no W3C person record, so they are emitted as
+`bibo:editor` literals rather than linked to a person subject: Timea Turdean
+(Type Indexes) and the collective "Solid Editorial Team" (Authorization Use
+Cases and Requirements). Henry Story (HTTPSig former editor) is not in the
+TR page's current editor list and stays omitted. Shape Trees uses its current
+GitHub Pages draft; the `shapetrees.org` link on the TR page now serves
+unrelated content, so it is not used as the published URL.
 
 ### Published reports and drafts
 

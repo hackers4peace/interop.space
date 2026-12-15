@@ -8,6 +8,7 @@ import {
   projectUri,
   selectedProjects,
   buildGroupQuads,
+  buildSpecQuads,
   buildSoftwareQuads,
   validateOverlayShape,
   type AsfCommittee,
@@ -147,6 +148,31 @@ describe('Apache RDF', () => {
     expect(objects(quads, `${EX}siloId`)).toEqual([
       'urn:apache:project:example',
     ])
+  })
+
+  test('emits reviewed spec editors and authors', () => {
+    const quads = buildSpecQuads(
+      overlay({
+        specs: [
+          {
+            uri: 'https://example.apache.org/spec/',
+            name: 'Example Specification',
+            sdo: 'https://www.apache.org/',
+            editors: ['Editor One'],
+            authors: ['Author One', 'Author Two'],
+          },
+        ],
+        implements: [],
+      }),
+      new Set(['example']),
+      new Set(['example']),
+    )
+    expect(objects(quads, 'http://purl.org/ontology/bibo/editor')).toEqual([
+      'Editor One',
+    ])
+    expect(
+      objects(quads, 'http://purl.org/dc/terms/creator'),
+    ).toEqual(['Author One', 'Author Two'])
   })
 
   test('applies overlay project overrides', () => {

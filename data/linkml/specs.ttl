@@ -20,7 +20,12 @@
 # ecosystem pages (https://linkml.io/linkml-map/#) resolves to this document,
 # so the spec subject is the fragment-less URL. bibo:status is the linkml-map
 # package release (0.6.2, 2026-12-04), not a separate version of the mapping
-# language.
+# language. The specification docs do not carry an author list; the package
+# metadata names Chris Mungall as the author.
+#
+# The LinkML Specification preamble names Chris Mungall (Lawrence Berkeley
+# National Laboratory) and Harold Solbrig (Johns Hopkins University) as authors:
+# https://linkml.io/linkml-model/latest/docs/specification/00preamble/
 #
 # Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
 
@@ -36,6 +41,9 @@
   dcterms:publisher "LinkML" ;
   bibo:status "LinkML 1.12.0" ;
   dcterms:date "8 October 2026" ;
+  dcterms:creator
+    <urn:uuid:d8f8bf34-a6fe-447b-8803-7a0b99b28016> , # Chris Mungall
+    "Harold Solbrig" ;
   dcterms:source <https://github.com/linkml/linkml-model> ;
   ex:source <https://linkml.io/linkml-model/latest/docs/specification/> .
 
@@ -47,5 +55,6 @@
   dcterms:publisher "LinkML" ;
   bibo:status "LinkML-Map 0.6.2" ;
   dcterms:date "4 December 2026" ;
+  dcterms:creator <urn:uuid:d8f8bf34-a6fe-447b-8803-7a0b99b28016> ; # Chris Mungall
   dcterms:source <https://github.com/linkml/linkml-map> ;
   ex:source <https://linkml.io/linkml-map/> .

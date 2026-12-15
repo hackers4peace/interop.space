@@ -278,8 +278,9 @@
 # id, are in data/nlnet.ttl (ex:Funding); this section only holds the software.
 #
 # doap:implements names https://www.w3.org/TR/activitypub/, the W3C
-# Recommendation already in the catalog (data/dump/w3c/specs.nq), so the UI
-# joins these records to the specification without a second local copy.
+# Recommendation record curated in data/specs.ttl (the W3C API now lists the
+# activitypub10/activitypub11 series shortlinks), so the UI joins these records
+# to that specification.
 #
 # The 60 grants in data/nlnet.ttl map to the 45 codebases below: several
 # projects were funded more than once, and each ex:Funding keeps its own grant

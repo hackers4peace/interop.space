@@ -5,6 +5,12 @@
 # crawl; this file adds the document and the ex:specification link that puts it
 # on both the group page and the specification list.
 #
+# ActivityPub: the W3C API renamed the series records to activitypub10 (the
+# 2018 Recommendation) and activitypub11 (the 2026 Working Draft) on
+# 2026-12-15, while https://www.w3.org/TR/activitypub/ remains the published
+# 2018 Recommendation URL used by data/software.ttl. Keep that canonical record
+# here; editors and authors are from the Recommendation header at that URL.
+#
 # Source: https://w3c-cg.github.io/rsp/spec/messages
 #
 # Data spaces batch — from the Gaia-X TechX26 talk "An ODRL Profile to join
@@ -16,8 +22,14 @@
 # The talk links https://w3c.github.io/odrl/profile-bigdata/; that document now
 # says it is superseded by https://w3c.github.io/odrl/profile-dataspaces/. Both
 # stay in the catalog because the linked URL is still live. ODRL 2.2 is the
-# Recommendation the profiles extend; it is not in the W3C API dump, so it is
-# added here.
+# Recommendation the profiles extend; the W3C global specification list also
+# carries it, and the curated record here keeps the profiles and group links.
+#
+# The Big Data profile acknowledgments name Andrés Muñoz-Arcentales, Joaquín
+# Salvachúa, Sonsoles López-Pernas, Gabriel Huecas, Alejandro Pozo and Álvaro
+# Alonso as its developers/maintainers. Three match existing W3C identities;
+# the other names stay literals:
+# https://w3c.github.io/odrl/profile-bigdata/
 #
 # Seeded with `devbox run seed` (see devbox.json).
 
@@ -37,6 +49,26 @@
 
 <https://www.w3.org/community/rsp/> ex:specification
   <https://w3c-cg.github.io/rsp/spec/messages> .
+
+<https://www.w3.org/TR/activitypub/> a ex:Specification ;
+  ex:sdo <https://www.w3.org/> ;
+  ex:name "ActivityPub" ;
+  ex:shortname "activitypub" ;
+  ex:landingPage <https://www.w3.org/TR/activitypub/> ;
+  ex:editorDraft <https://w3c.github.io/activitypub/> ;
+  dcterms:publisher "W3C" ;
+  dcterms:date "23 January 2018" ;
+  bibo:status "REC" ;
+  dcterms:source <https://www.w3.org/TR/2018/REC-activitypub-20180123/> ;
+  bibo:editor
+    <urn:uuid:59f58641-acbe-4d2b-9ce7-10ba35b329af> , # Christine Lemmer-Webber
+    <urn:uuid:1d275f3e-b968-4487-ad5d-466981af22e4> ; # Jessica Tallon
+  dcterms:creator
+    <urn:uuid:59f58641-acbe-4d2b-9ce7-10ba35b329af> , # Christine Lemmer-Webber
+    <urn:uuid:1d275f3e-b968-4487-ad5d-466981af22e4> , # Jessica Tallon
+    <urn:uuid:cf6e5d62-1f0d-4246-a7fd-03ce774702d8> , # Erin Shepherd
+    <urn:uuid:d14f7c46-8df1-4827-8f49-0e167ba846a4> , # Amy Guy
+    <urn:uuid:f42f567f-4c6e-4c46-aa7f-cb9f4e832c08> . # Evan Prodromou
 
 <https://www.w3.org/TR/odrl-model/> a ex:Specification ;
   ex:sdo <https://www.w3.org/> ;
@@ -63,6 +95,13 @@
   ex:shortname "odrl-profile-bigdata" ;
   ex:editorDraft <https://w3c.github.io/odrl/profile-bigdata/> ;
   dcterms:publisher "W3C ODRL Community Group" ;
+  dcterms:creator
+    <urn:uuid:8ba9d985-5895-4ba7-afdd-d50d7a9e6562> , # Andrés Muñoz-Arcentales
+    <urn:uuid:a5a90db9-7621-4137-9c76-fc0f5c4eb649> , # Joaquín Salvachúa
+    "Sonsoles López-Pernas" ,
+    <urn:uuid:e8360bc5-0bc4-4b8c-a40a-55b9d8779699> , # Gabriel Huecas
+    "Alejandro Pozo" ,
+    "Álvaro Alonso" ;
   bibo:obsoletedBy <https://w3c.github.io/odrl/profile-dataspaces/> .
 
 # The Data Spaces profile names Joaquín Salvachúa, Andrés Muñoz, Gabriel

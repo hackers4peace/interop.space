@@ -379,6 +379,25 @@ export async function seedBase(seed: SeedRef): Promise<string> {
   return 'Seed graph loaded successfully'
 }
 
+function toW3cSpecification(spec: W3cApiSpecification): W3cSpecification | undefined {
+  const apiUrl = spec._links?.self?.href
+  const uri = spec.shortlink
+  if (!apiUrl || !uri || !spec.title) return undefined
+  return {
+    uri,
+    apiUrl,
+    title: spec.title,
+    shortname: spec.shortname,
+    editorDraft: spec['editor-draft'],
+    latestVersionUrl: spec._links?.['latest-version']?.href,
+  }
+}
+
+const sortSpecifications = (specs: W3cSpecification[]) =>
+  specs.sort((a, b) =>
+    (a.shortname ?? a.title).localeCompare(b.shortname ?? b.title),
+  )
+
 /** The specifications delivered by one W3C group. */
 export async function fetchW3cSpecifications(
   group: W3cGroupRef,
@@ -389,21 +408,28 @@ export async function fetchW3cSpecifications(
   )
   const specifications: W3cSpecification[] = []
   for (const spec of specs) {
-    const apiUrl = spec._links?.self?.href
-    const uri = spec.shortlink
-    if (!apiUrl || !uri || !spec.title) continue
-    specifications.push({
-      uri,
-      apiUrl,
-      title: spec.title,
-      shortname: spec.shortname,
-      editorDraft: spec['editor-draft'],
-      latestVersionUrl: spec._links?.['latest-version']?.href,
-    })
+    const mapped = toW3cSpecification(spec)
+    if (mapped) specifications.push(mapped)
   }
-  return specifications.sort((a, b) =>
-    (a.shortname ?? a.title).localeCompare(b.shortname ?? b.title),
+  return sortSpecifications(specifications)
+}
+
+/**
+ * Every W3C specification series known to the API, including historical specs
+ * whose delivering groups are no longer listed by `/groups`. The global list
+ * has no group links; the per-group crawl still supplies those.
+ */
+export async function fetchW3cAllSpecifications(): Promise<W3cSpecification[]> {
+  const specs = await fetchW3cList<W3cApiSpecification>(
+    '/specifications',
+    'specifications',
   )
+  const specifications: W3cSpecification[] = []
+  for (const spec of specs) {
+    const mapped = toW3cSpecification(spec)
+    if (mapped) specifications.push(mapped)
+  }
+  return sortSpecifications(specifications)
 }
 
 const fetchEditorList = (url: string) =>
@@ -697,7 +723,11 @@ export async function storeW3cGroupPeople(): Promise<W3cStepResult> {
   }
 }
 
-/** Step 3: specifications delivered by every group already in the store. */
+/**
+ * Step 3: specifications delivered by every group plus the global W3C API
+ * specification list. The global list covers retired/legacy specs that no
+ * currently listed group delivers.
+ */
 export async function storeW3cGroupSpecifications(): Promise<W3cStepResult> {
   if (hasStage('specs')) {
     return skippedStep('specs', 'specs.nq already exists')
@@ -705,42 +735,52 @@ export async function storeW3cGroupSpecifications(): Promise<W3cStepResult> {
   try {
     const groups = await fetchCatalogGroups()
     const problems: string[] = []
-    const fetched: W3cGroupSpecifications[] = await Promise.all(
-      groups.map(async (group) => {
-        try {
-          return {
-            group,
-            specifications: await fetchW3cSpecifications(group),
+    const [fetched, allSpecifications] = await Promise.all([
+      Promise.all(
+        groups.map(async (group) => {
+          try {
+            return {
+              group,
+              specifications: await fetchW3cSpecifications(group),
+            }
+          } catch (error) {
+            if (!isNotFound(error)) {
+              problems.push(
+                `${group.name} (${group.apiUrl}): ${errorMessage(error)}`,
+              )
+            }
+            return { group, specifications: [] }
           }
-        } catch (error) {
-          if (!isNotFound(error)) {
-            problems.push(
-              `${group.name} (${group.apiUrl}): ${errorMessage(error)}`,
-            )
-          }
-          return { group, specifications: [] }
-        }
-      }),
-    )
+        }),
+      ),
+      fetchW3cAllSpecifications(),
+    ])
     if (problems.length > 0) {
       throw new Error(`group specifications failed:\n${problems.join('\n')}`)
     }
 
-    const quads = buildSpecificationQuads(fetched)
+    const quads = buildSpecificationQuads(fetched, allSpecifications)
     if (quads.length === 0) throw new Error('specs stage produced zero quads')
     await storeQuads('W3C specifications', quads)
     const file = await writeStage('specs', quads)
-    const specs = new Set(
+    const groupSpecs = new Set(
       fetched.flatMap((entry) =>
         entry.specifications.map((specification) => specification.uri),
       ),
     ).size
+    const allSpecs = new Set(allSpecifications.map((spec) => spec.uri)).size
+    const totalSpecs = new Set([
+      ...fetched.flatMap((entry) =>
+        entry.specifications.map((specification) => specification.uri),
+      ),
+      ...allSpecifications.map((spec) => spec.uri),
+    ]).size
     return {
       step: 'specs',
       skipped: false,
       stored: quads.length,
       file,
-      detail: `${specs} specifications in ${groups.length} groups`,
+      detail: `${totalSpecs} specifications (${groupSpecs} from ${groups.length} groups, ${allSpecs} in the global API list)`,
     }
   } catch (error) {
     failStage('specs', error)

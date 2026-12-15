@@ -3,6 +3,7 @@ import {
   buildEditorQuads,
   buildGroupQuads,
   buildParticipantQuads,
+  buildSpecificationQuads,
   buildStartPersonQuads,
   type W3cGroupRef,
   type W3cSpecification,
@@ -149,6 +150,58 @@ describe('known seed people', () => {
           item.predicate.value === `${EX}name`,
       ),
     ).toBe(false)
+  })
+})
+
+describe('buildSpecificationQuads', () => {
+  test('unions group specifications with the global W3C API list', () => {
+    const globalSpec: W3cSpecification = {
+      uri: 'https://www.w3.org/TR/sparql11-query/',
+      apiUrl: 'https://api.w3.org/specifications/sparql11-query',
+      title: 'SPARQL 1.1 Query Language',
+      shortname: 'sparql11-query',
+      editorDraft: 'https://w3c.github.io/sparql-query/spec/',
+      latestVersionUrl:
+        'https://api.w3.org/specifications/sparql11-query/versions/20130321',
+    }
+    const quads = buildSpecificationQuads(
+      [{ group, specifications: [specification] }],
+      [specification, globalSpec],
+    )
+    const specSubjects = new Set(
+      quads
+        .filter(
+          (item) =>
+            item.predicate.value === RDF_TYPE &&
+            item.object.value === `${EX}Specification`,
+        )
+        .map((item) => item.subject.value),
+    )
+    expect(specSubjects).toEqual(
+      new Set([specification.uri, globalSpec.uri]),
+    )
+    expect(
+      quads.some(
+        (item) =>
+          item.subject.value === group.uri &&
+          item.predicate.value === `${EX}specification` &&
+          item.object.value === globalSpec.uri,
+      ),
+    ).toBe(false)
+    expect(
+      quads.find(
+        (item) =>
+          item.subject.value === globalSpec.uri &&
+          item.predicate.value === `${EX}w3cLatestVersionUrl`,
+      )?.object.value,
+    ).toBe(globalSpec.latestVersionUrl!)
+    expect(
+      quads.find(
+        (item) =>
+          item.subject.value === globalSpec.uri &&
+          item.predicate.value === `${EX}landingPage`,
+      )?.object.value,
+    ).toBe(globalSpec.uri)
   })
 })
 
