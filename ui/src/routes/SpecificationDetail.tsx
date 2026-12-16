@@ -126,15 +126,14 @@ const SpecificationDetail: Component = () => {
               </div>
 
               <ContributorSection
-                title="Editors"
-                people={data().spec.editors}
-                empty="No editors recorded in the catalog."
-              />
-
-              <ContributorSection
-                title="Authors"
-                people={data().spec.authors}
-                empty="No authors recorded in the catalog."
+                title="Contributors"
+                entries={data().contributors.map((entry) => ({
+                  contributor: entry.contributor,
+                  badges: entry.roles.map(
+                    (role) => role.charAt(0).toUpperCase() + role.slice(1),
+                  ),
+                }))}
+                empty="No authors or editors recorded in the catalog."
               />
 
               <SpecReferenceSection

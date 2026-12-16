@@ -10,6 +10,7 @@ import type {
   Org,
   OrgFunding,
   Person,
+  PersonSpecification,
   Project,
   Publication,
   PublicationRef,
@@ -18,7 +19,9 @@ import type {
   SoftwareFunding,
   SoftwareRef,
   SpecContributor,
+  SpecContributorEntry,
   SpecReference,
+  SpecRole,
   Specification,
   UseCase,
   W3cGroup,
@@ -1816,16 +1819,14 @@ async function personDetail(id: string) {
   const person = people.get(uri)
   if (!person) return undefined
 
-  const authored: string[] = []
-  const edited: string[] = []
+  const rolesBySpec = new Map<string, { author: boolean; editor: boolean }>()
   for (const b of specLinks) {
     const spec = value(b, 'spec')
     if (!spec) continue
-    if (value(b, 'predicate') === `${DCTERMS}creator`) {
-      if (!authored.includes(spec)) authored.push(spec)
-    } else if (!edited.includes(spec)) {
-      edited.push(spec)
-    }
+    const roles = rolesBySpec.get(spec) ?? { author: false, editor: false }
+    if (value(b, 'predicate') === `${DCTERMS}creator`) roles.author = true
+    else roles.editor = true
+    rolesBySpec.set(spec, roles)
   }
 
   const maintained = softwareUris
@@ -1833,22 +1834,27 @@ async function personDetail(id: string) {
     .filter((sw): sw is string => Boolean(sw))
 
   const [specs, software] = await Promise.all([
-    specificationsByUris([...new Set([...authored, ...edited])]),
+    specificationsByUris([...rolesBySpec.keys()]),
     softwareByUris(maintained),
   ])
+
+  const specifications = [...rolesBySpec.entries()]
+    .map(([uri, roles]): PersonSpecification | undefined => {
+      const spec = specs.get(uri)
+      if (!spec) return undefined
+      const labels: SpecRole[] = []
+      if (roles.author) labels.push('author')
+      if (roles.editor) labels.push('editor')
+      return { spec, roles: labels }
+    })
+    .filter((entry): entry is PersonSpecification => entry !== undefined)
+    .sort((a, b) => a.spec.name.localeCompare(b.spec.name))
 
   return {
     kind: 'person' as const,
     person,
     groups: groupRows,
-    authored: authored
-      .map((spec) => specs.get(spec))
-      .filter((spec): spec is Specification => spec !== undefined)
-      .sort((a, b) => a.name.localeCompare(b.name)),
-    edited: edited
-      .map((spec) => specs.get(spec))
-      .filter((spec): spec is Specification => spec !== undefined)
-      .sort((a, b) => a.name.localeCompare(b.name)),
+    specifications,
     software: maintained
       .map((sw) => software.get(sw))
       .filter((entry): entry is Software => entry !== undefined)
@@ -1910,9 +1916,29 @@ async function specificationDetail(id: string, sdo?: string) {
       ? groups
       : spec.groups.map((name) => ({ name }))
 
+  const rolesByContributor = new Map<
+    string,
+    { contributor: SpecContributor; roles: SpecRole[] }
+  >()
+  const addContributors = (people: SpecContributor[], role: SpecRole) => {
+    for (const contributor of people) {
+      const key = contributor.uri ?? contributor.name
+      const entry =
+        rolesByContributor.get(key) ?? { contributor, roles: [] }
+      if (!entry.roles.includes(role)) entry.roles.push(role)
+      rolesByContributor.set(key, entry)
+    }
+  }
+  addContributors(spec.authors, 'author')
+  addContributors(spec.editors, 'editor')
+  const contributors: SpecContributorEntry[] = [
+    ...rolesByContributor.values(),
+  ].sort((a, b) => a.contributor.name.localeCompare(b.contributor.name))
+
   return {
     kind: 'specification' as const,
     spec,
+    contributors,
     groups: publishedBy,
     software: softwareUrisList
       .map((sw) => software.get(sw))

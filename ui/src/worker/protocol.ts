@@ -276,12 +276,23 @@ export type ListingState<T> = {
 // Detail views: each route gets exactly the data it renders, composed by the
 // worker with targeted SPARQL queries.
 // ---------------------------------------------------------------------------
+export type SpecRole = 'author' | 'editor'
+
+export type PersonSpecification = {
+  spec: Specification
+  roles: SpecRole[]
+}
+
+export type SpecContributorEntry = {
+  contributor: SpecContributor
+  roles: SpecRole[]
+}
+
 export type PersonView = {
   kind: 'person'
   person: Person
   groups: GroupSummary[]
-  authored: Specification[]
-  edited: Specification[]
+  specifications: PersonSpecification[]
   software: Software[]
 }
 
@@ -293,6 +304,7 @@ export type ProjectView = {
 export type SpecificationView = {
   kind: 'specification'
   spec: Specification
+  contributors: SpecContributorEntry[]
   groups: GroupSummary[]
   software: Software[]
   useCases: UseCase[]

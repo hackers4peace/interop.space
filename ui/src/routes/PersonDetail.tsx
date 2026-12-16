@@ -67,9 +67,7 @@ const PersonDetail: Component = () => {
               <div class="space-y-3">
                 <h2 class={sectionTitle}>Specifications</h2>
                 <Show
-                  when={
-                    data().edited.length > 0 || data().authored.length > 0
-                  }
+                  when={data().specifications.length > 0}
                   fallback={
                     <p class="text-slate-500 dark:text-slate-400">
                       Not an author or editor of any specification in the
@@ -77,36 +75,21 @@ const PersonDetail: Component = () => {
                     </p>
                   }
                 >
-                  <div class="space-y-6">
-                    <Show when={data().edited.length > 0}>
-                      <div class="space-y-3">
-                        <h3 class={sectionTitle}>Editor of</h3>
-                        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <For each={data().edited}>
-                            {(spec) => (
-                              <li>
-                                <SpecificationCard spec={spec} />
-                              </li>
+                  <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <For each={data().specifications}>
+                      {(entry) => (
+                        <li>
+                          <SpecificationCard
+                            spec={entry.spec}
+                            badges={entry.roles.map(
+                              (role) =>
+                                role.charAt(0).toUpperCase() + role.slice(1),
                             )}
-                          </For>
-                        </ul>
-                      </div>
-                    </Show>
-                    <Show when={data().authored.length > 0}>
-                      <div class="space-y-3">
-                        <h3 class={sectionTitle}>Author of</h3>
-                        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <For each={data().authored}>
-                            {(spec) => (
-                              <li>
-                                <SpecificationCard spec={spec} />
-                              </li>
-                            )}
-                          </For>
-                        </ul>
-                      </div>
-                    </Show>
-                  </div>
+                          />
+                        </li>
+                      )}
+                    </For>
+                  </ul>
                 </Show>
               </div>
 

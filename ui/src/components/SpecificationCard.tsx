@@ -2,6 +2,7 @@ import type { Component } from 'solid-js'
 import { For, Show } from 'solid-js'
 import { A } from '@solidjs/router'
 import { ContributorChips } from './ContributorChips'
+import { Badge } from './ui/badge'
 import { SdoLogo } from './SdoLogo'
 import { useSdoNav, withSdo } from '../lib/sdoNav'
 import type { Specification } from '../worker/protocol'
@@ -11,6 +12,8 @@ type SpecificationCardProps = {
   // The Specifications page lists the delivering groups; on a group's own page
   // they would only repeat the heading.
   showGroups?: boolean
+  // Context-specific labels shown beside the title (e.g. a person's roles).
+  badges?: string[]
 }
 
 const metaLink =
@@ -40,6 +43,11 @@ export const SpecificationCard: Component<SpecificationCardProps> = (props) => {
           >
             {props.spec.name}
           </A>
+          <Show when={props.badges?.length}>
+            <div class="flex flex-wrap gap-1.5">
+              <For each={props.badges}>{(label) => <Badge>{label}</Badge>}</For>
+            </div>
+          </Show>
           <Show when={props.spec.shortname}>
             <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
               {props.spec.shortname}
