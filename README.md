@@ -624,10 +624,15 @@ cd ui
 bun install
 bun run dev     # local Fuseki through the Vite proxy, http://localhost:5173
 bun run prod    # production endpoint, http://localhost:5173
-bun run build   # Vercel/build default: production
+bun run build   # production/build default: production
 bun run preview
 ```
 
 `bun run dev` uses `/catalog/sparql` and Vite proxies it to
 `127.0.0.1:3031`. `bun run prod` uses the public production query endpoint. The
 fallback for builds is production; override it with `VITE_SPARQL_ENDPOINT`.
+
+Pushes to `main` that touch `ui/` deploy the build to GitHub Pages via
+`.github/workflows/deploy-ui.yml`, serving the custom domain `interop.space`
+(`ui/public/CNAME`). The build emits `404.html` as an SPA fallback for deep
+links.

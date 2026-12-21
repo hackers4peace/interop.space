@@ -33,7 +33,7 @@ import type {
 // ---------------------------------------------------------------------------
 // The catalog is served by Apache Fuseki. `bun run dev` uses `/catalog/sparql`
 // and Vite proxies that path to the local Fuseki (`devbox run fuseki:dev`).
-// `bun run prod` points at production; Vercel builds keep the production
+// `bun run prod` points at production; production builds keep the production
 // default below. VITE_SPARQL_ENDPOINT overrides it for any other build/runtime.
 const SPARQL_ENDPOINT =
   import.meta.env.VITE_SPARQL_ENDPOINT ??
