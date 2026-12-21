@@ -9,6 +9,7 @@ import * as ietfActivities from './ietf-api/activities'
 import * as fedidbActivities from './fedidb/activities'
 import * as localfirstActivities from './localfirst/activities'
 import * as apacheActivities from './apache/activities'
+import * as wikidataActivities from './wikidata/activities'
 
 async function connectWithRetry(address: string) {
   while (true) {
@@ -92,6 +93,15 @@ async function run() {
       activities: apacheActivities,
     })
 
+    // Wikidata descriptions for every location identifier in the catalog.
+    const wikidataWorker = await Worker.create({
+      connection,
+      namespace: 'default',
+      taskQueue: 'wikidata',
+      workflowsPath: new URL('./wikidata/workflows.ts', import.meta.url).pathname,
+      activities: wikidataActivities,
+    })
+
     const readyPath = process.env.WORKER_READY_PATH
     if (readyPath) await writeFile(readyPath, 'ready\n', 'utf8')
 
@@ -103,6 +113,7 @@ async function run() {
       fedidbWorker.run(),
       localfirstWorker.run(),
       apacheWorker.run(),
+      wikidataWorker.run(),
     ])
   } finally {
     await connection.close()

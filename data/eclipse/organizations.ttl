@@ -21,7 +21,7 @@
   ex:shortname "IDSA" ;
   ex:homepage <https://internationaldataspaces.org> ;
   ex:logo <https://gaia-x-company-logos.s3.eu-west-1.amazonaws.com/MemberLogos/internationaldataspaces.org.png?v=1794586100> ;
-  ex:location <urn:uuid:2b43e388-6efd-5b56-b782-6c91c669f4bb> ;
+  ex:location <https://www.wikidata.org/entity/Q1295> ;
   ex:gaiaXMemberCategory "Founding Members" ;
   ex:gxdch false ;
   ex:source <https://internationaldataspaces.org/> , <https://gaia-x.eu/community/members-directory/#/members-directory> .

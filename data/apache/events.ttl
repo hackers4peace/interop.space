@@ -30,8 +30,8 @@
 # would dangle.
 #
 # Event subjects are UUIDv5 values (URL namespace) derived from
-# `apache:event:<detail-page slug>`; the matching location nodes in
-# `data/locations.ttl` use `apache:location:<country>:<city>`.
+# `apache:event:<detail-page slug>`. Cities are Wikidata entity IRIs; their
+# English labels, countries and coordinates come from `dump:wikidata`.
 
 @prefix ex: <http://example.org#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -45,7 +45,7 @@
   ex:startDate "2026-11-18T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-11-19T23:59:59Z"^^xsd:dateTime ;
   ex:location "Stone & Chalk Tech Central Sydney, Level 1/477 Pitt St, Haymarket, NSW 2000, Australia" ;
-  ex:atLocation <urn:uuid:bff8d37a-67fe-5731-b0f7-3fe887ef7a6d> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q3130> ;
   ex:source <https://communityovercode.apache.org/events/sydney-2026/> .
 
 <urn:uuid:304f048b-ce48-5b91-bab8-23e5bbeec256> a ex:Event ;
@@ -54,7 +54,7 @@
   ex:startDate "2026-10-11T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-10-14T23:59:59Z"^^xsd:dateTime ;
   ex:location "Hilton Glasgow, 1 William St, Glasgow G3 8HT, United Kingdom" ;
-  ex:atLocation <urn:uuid:ea0f0193-3605-56c5-962e-57ec552e8ffb> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q4093> ;
   ex:source <https://communityovercode.apache.org/events/glasgow-2026/> .
 
 <urn:uuid:b89cd191-a5fa-5c0b-b74d-550a635e4541> a ex:Event ;
@@ -63,5 +63,5 @@
   ex:startDate "2026-08-07T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-08-09T23:59:59Z"^^xsd:dateTime ;
   ex:location "Convention Center of Zhongguancun National Independent Innovation Demonstration Zone, No. 2 Xinjian Gongmen Road, Haidian District, Beijing, China" ;
-  ex:atLocation <urn:uuid:1fa8551d-15e2-5d95-be93-e77f15dce850> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q956> ;
   ex:source <https://communityovercode.apache.org/events/asia-2026/> .

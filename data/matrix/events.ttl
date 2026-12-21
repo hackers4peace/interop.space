@@ -17,6 +17,6 @@
   ex:startDate "2026-10-20T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-10-23T23:59:59Z"^^xsd:dateTime ;
   ex:location "Scandic Triangeln, Malmö, Sweden (23 October hackathon at Aalborg University, Copenhagen)" ;
-  ex:atLocation <urn:uuid:547338ac-a60f-53c3-921d-a1e672a16836> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q2211> ;
   ex:organizer <https://matrix.org/> ;
   ex:source <https://conference.matrix.org/> .

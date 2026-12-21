@@ -102,9 +102,8 @@ const LINKML_SEED_FILES = [
   'data/linkml/software.ttl',
 ]
 // Apache is both a stage group (`data/dump/apache/*.nq`) and a curated
-// directory. The curated events point at the shared city nodes in
-// data/locations.ttl, so the `apache` target adds that file too; it stays out
-// of this list to avoid listing it twice in STATIC_SEED_FILES.
+// directory. The curated events identify cities by Wikidata entity IRIs; the
+// `apache` target also adds the Wikidata location descriptions when dumped.
 const APACHE_SEED_FILES = [
   'data/apache/events.ttl',
   'data/apache/software.ttl',
@@ -118,17 +117,14 @@ const STATIC_SEED_FILES = [
   'data/events.ttl',
   'data/locations.ttl',
   'data/nlnet.ttl',
-  'data/gaia-x/locations.ttl',
   'data/gaia-x/organizations.ttl',
   'data/gaia-x/events.ttl',
   'data/eclipse/organizations.ttl',
   'data/eclipse/groups.ttl',
   'data/eclipse/specs.ttl',
   'data/eclipse/events.ttl',
-  'data/semic/locations.ttl',
   'data/semic/organizations.ttl',
   'data/semic/events.ttl',
-  'data/matrix/locations.ttl',
   'data/matrix/organizations.ttl',
   'data/matrix/specs.ttl',
   'data/matrix/events.ttl',
@@ -151,7 +147,7 @@ seed targets (default: all):
   fedidb   only the generated data/fedidb/*.nq files
   localfirst  only the generated data/localfirst/*.nq files
   linkml   only the curated data/linkml/*.ttl files
-  apache   the curated data/apache/*.ttl, data/locations.ttl and data/dump/apache/*.nq
+  apache   curated data/apache/*.ttl, data/dump/apache/*.nq and Wikidata locations when dumped
   publications  data/publications.ttl plus its Solid specification records
   <group>  one stage group under data/dump (w3c, ietf, cross, ...)
   <path>   one .ttl/.nq file, or a directory of .nq files`
@@ -261,7 +257,14 @@ function resolveTargets(targets: string[]): string[] {
         )
       }
       APACHE_SEED_FILES.forEach(add)
-      add('data/locations.ttl')
+      const wikidata = stageDumpFiles('wikidata')
+      if (wikidata.length > 0) {
+        wikidata.forEach(add)
+      } else {
+        console.error(
+          'data/dump/wikidata: no stage files; run `devbox run dump:wikidata` for location labels',
+        )
+      }
     } else if (target === 'fedidb') {
       const files = fedidbSeedFiles()
       if (files.length === 0) {

@@ -37,15 +37,16 @@ export const SILO_ID_PREFIX = 'localfirst'
 export const SOFTWARE_SILO_PREFIX = 'urn:localfirst:software:'
 
 /**
- * Places the curated catalog already publishes, keyed by `<country>:<city>`.
- * Local-First reuses these nodes instead of creating a parallel city, so its
- * events land on the same location page as the existing groups and events.
+ * Wikidata entity IRI for the conference city, keyed by `<country>:<city>`.
+ * This mapping is semi-manual for now: no Temporal workflow harvests it. Add
+ * an entry here when the next edition moves to another city; the English
+ * label, country label and coordinates come from `devbox run dump:wikidata`.
  *
- * Berlin is from data/locations.ttl ("Berlin, DE", region "Europe"), the node
- * that carries the Atmosphere, Mozilla and IndieWeb local groups.
+ * Berlin is Q64 (https://www.wikidata.org/entity/Q64), the city shared with
+ * the Atmosphere, Mozilla and IndieWeb local groups.
  */
-export const REUSED_LOCATION_URIS: Record<string, string> = {
-  'Germany:Berlin': 'urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360',
+export const LOCATION_URIS: Record<string, string> = {
+  'Germany:Berlin': 'https://www.wikidata.org/entity/Q64',
 }
 
 export const DEFAULT_LOCALFIRST_DIR = new URL(
@@ -56,17 +57,15 @@ export const DEFAULT_LOCALFIRST_DIR = new URL(
 /** Output file base names. */
 export const STAGE_FILES = {
   organizations: 'organizations',
-  locations: 'locations',
   events: 'events',
   software: 'software',
 } as const
 
 export type StageName = keyof typeof STAGE_FILES
 
-/** Seed order. Locations are referenced by events, so they go first. */
+/** Seed order: the event references the organization by its SDO IRI. */
 export const STAGE_ORDER: StageName[] = [
   'organizations',
-  'locations',
   'events',
   'software',
 ]

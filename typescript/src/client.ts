@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import { Client, Connection } from '@temporalio/client'
 
-/** Which SDO workflow to run: `w3c` (default), `ietf`, `fedidb`, `localfirst` or `apache`. */
+/** Which workflow to run: `w3c` (default), `ietf`, `fedidb`, `localfirst`, `apache` or `wikidata`. */
 const SDO = (process.env.SDO ?? 'w3c').toLowerCase()
 
 interface StepSummary {
@@ -89,6 +89,18 @@ async function runApache(client: Client): Promise<void> {
   console.log('apache workflow result:', JSON.stringify(result))
 }
 
+async function runWikidata(client: Client): Promise<void> {
+  const result = (await client.workflow.execute('wikidataWorkflow', {
+    taskQueue: 'wikidata',
+    workflowId: `wikidata-${Date.now()}`,
+    // A few SPARQL batches for all catalog location identifiers.
+    workflowExecutionTimeout: '30 minutes',
+  })) as { steps?: StepSummary[] }
+
+  logSteps(result.steps)
+  console.log('wikidata workflow result:', JSON.stringify(result))
+}
+
 async function run() {
   const address = process.env.TEMPORAL_ADDRESS ?? 'temporal:7233'
   const connection = await Connection.connect({ address })
@@ -109,6 +121,10 @@ async function run() {
   }
   if (SDO === 'apache') {
     await runApache(client)
+    return
+  }
+  if (SDO === 'wikidata') {
+    await runWikidata(client)
     return
   }
   //   const handle = await client.workflow.execute('greetingWorkflow', {

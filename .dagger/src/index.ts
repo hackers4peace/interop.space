@@ -246,6 +246,7 @@ export class DcentQuest {
     stagesPath = `data/dump/${sdo}`,
     allDumpsPath: string | undefined = "data/dump",
     overlayPath?: string,
+    catalogDataPath?: string,
   ): Promise<Directory> {
     const runId = `run-${Date.now().toString(36)}`
     const temporal = await this.temporal(source, runId)
@@ -286,6 +287,16 @@ export class DcentQuest {
       container = container
         .withMountedFile("/overlay.json", source.file(overlayPath))
         .withEnvVariable("APACHE_OVERLAY_PATH", "/overlay.json")
+    }
+
+    if (catalogDataPath !== undefined) {
+      container = container
+        .withMountedDirectory(
+          "/catalog-data",
+          source.directory(catalogDataPath),
+          { readOnly: true },
+        )
+        .withEnvVariable("CATALOG_DATA_DIR", "/catalog-data")
     }
 
     // FediDB is a self-contained download and does not read the other SDO
@@ -391,6 +402,23 @@ export class DcentQuest {
       "data/dump/apache",
       undefined,
       "data/apache/overlay.json",
+    )
+  }
+
+  /**
+   * Wikidata labels, current countries and coordinates for every location
+   * identifier (Wikidata entity IRI) used by the catalog. Reads the curated
+   * data directory plus small generated exports such as data/localfirst.
+   */
+  @func({ cache: "never" })
+  async dumpWikidata(source: Directory): Promise<Directory> {
+    return this.stagedDump(
+      source,
+      "wikidata",
+      "data/dump/wikidata",
+      undefined,
+      undefined,
+      "data",
     )
   }
 

@@ -9,9 +9,9 @@
 # Source: https://internationaldataspaces.org/events/data-spaces-symposium-2027-value-at-scale-trust-by-design/
 # Snapshot: 2026-11-19.
 #
-# The venue is The EGG, Rue Bara 175, Brussels. ex:atLocation reuses the
-# existing Brussels city node from data/locations.ttl (the event page supplies
-# the street venue as ex:location).
+# The venue is The EGG, Rue Bara 175, Brussels. ex:atLocation points at the
+# Wikidata entity for Brussels, Q239; its label and country come from the
+# Wikidata dump (`devbox run dump:wikidata`).
 #
 # Seeded with `devbox run seed -- static` (see scripts/fuseki.ts).
 
@@ -24,6 +24,6 @@
   ex:startDate "2027-03-09T07:00:00Z"^^xsd:dateTime ;
   ex:endDate "2027-03-10T16:30:00Z"^^xsd:dateTime ;
   ex:location "The EGG, Rue Bara 175, 1070 Brussels, Belgium" ;
-  ex:atLocation <urn:uuid:7e3e99af-9fbb-58c9-adef-fc2bea6bd5a5> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q239> ;
   ex:organizer <https://internationaldataspaces.org/> ;
   ex:source <https://internationaldataspaces.org/events/data-spaces-symposium-2027-value-at-scale-trust-by-design/> .

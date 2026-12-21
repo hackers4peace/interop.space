@@ -27,6 +27,7 @@ Run from the repository root with `devbox run <script>`:
 | `dump:cross` | Links both reference files into `data/dump/cross/refs.nq` + `cross-report.json`; no network |
 | `dump:fedidb` | Downloads the weekly FediDB exports and FEP data into `data/fedidb/*.nq` |
 | `dump:localfirst` | Imports the Local-First Conf page and the landscape software into `data/localfirst/*.nq` |
+| `dump:wikidata` | Harvests English labels, current country labels and coordinates from Wikidata for every Wikidata location identifier in the catalog (`data/dump/wikidata/locations.nq`) |
 | `stages` | Checks completed stage files and prints any stage logs |
 | `identities` | Dry-runs the merge of `data/dump/<sdo>/identities.json` into `data/identities.json` and reports collisions (`STAGES_DIR` selects the SDO, default W3C) |
 | `identities:write` | Same merge, writing `data/identities.json` |
@@ -63,21 +64,24 @@ group can be seeded without touching the rest:
 devbox run seed -- production w3c          # only data/dump/w3c/*.nq
 devbox run seed -- fedidb                  # only data/fedidb/*.nq
 devbox run seed -- localfirst              # only data/localfirst/*.nq
+devbox run seed -- wikidata                # only data/dump/wikidata/locations.nq
 devbox run seed -- linkml                  # only the curated data/linkml/*.ttl
-devbox run seed -- apache                  # curated data/apache/*.ttl + data/locations.ttl + data/dump/apache/*.nq
+devbox run seed -- apache                  # curated data/apache/*.ttl + Apache dump + Wikidata locations when dumped
 devbox run seed -- publications            # data/publications.ttl + data/solid
 devbox run seed -- ietf data/nlnet.ttl     # a stage group plus one curated file
 devbox run seed -- data/nlnet.ttl          # one file, local development Fuseki
 devbox run seed -- static                  # every curated data/**/*.ttl
+devbox run seed -- static wikidata         # curated files + Wikidata location descriptions
 ```
 
-The targets are `all` (default), `static`, `fedidb`, `localfirst`, `linkml`,
-`apache`, `publications`, a stage group under `data/dump/` (`w3c`, `ietf`,
-`cross`, …), or a `.ttl`/`.nq` file or directory path. `apache` keeps its
-stage-group meaning and adds the curated `data/apache` files plus the shared
-`data/locations.ttl` their events reference. `all` includes the generated
-exports and the curated files. `seed` only inserts, so a selective run leaves
-the other graphs alone; `wipe` still clears everything.
+The targets are `all` (default), `static`, `fedidb`, `localfirst`, `wikidata`,
+`linkml`, `apache`, `publications`, a stage group under `data/dump/` (`w3c`,
+`ietf`, `cross`, …), or a `.ttl`/`.nq` file or directory path. `apache` keeps
+its stage-group meaning and adds the curated `data/apache` files and, when
+dumped, `data/dump/wikidata/locations.nq` (Wikidata labels for its locations).
+`all` includes the generated exports and the curated files. `seed` only
+inserts, so a selective run leaves the other graphs alone; `wipe` still clears
+everything.
 
 ### Curated files vs generated stage dumps
 
@@ -107,8 +111,9 @@ The local development Fuseki is writable without credentials and listens on
 `127.0.0.1` only. Production writes use the SSH tunnel and the existing writer
 credentials.
 
-`dump:w3c` (or another generated source such as `dump:fedidb` or
-`dump:localfirst`) must run before `seed` on a fresh checkout. The stage files
+`dump:w3c` (or another generated source such as `dump:fedidb`,
+`dump:localfirst` or `dump:wikidata`) must run before `seed` on a fresh
+checkout. The stage files
 live under `data/dump/` (gitignored) and are the resume seed:
 
 ```
@@ -170,13 +175,46 @@ the curated `data/software.ttl`).
 `seed` includes this directory in `all`, and `devbox run seed -- fedidb` seeds
 only these files. See `data/fedidb/README.md` for the RDF mapping.
 
+## Wikidata locations
+
+Locations use **Wikidata entity IRIs** as identifiers everywhere in the
+catalog (`https://www.wikidata.org/entity/Q64` for Berlin, for example).
+Curated event, organization and local-group records reference those IRIs with
+`ex:atLocation` / `ex:location`; there are no per-file `ex:Location` UUID
+nodes and shared cities collapse to the same identifier.
+
+`dump:wikidata` runs the `wikidata` Temporal workflow. The activity scans the
+curated `data/**/*.ttl` files and small generated exports such as
+`data/localfirst/*.nq`, collects every Wikidata entity IRI used as a location
+identifier, queries Wikidata Query Service in batches, and writes:
+
+```
+data/dump/wikidata/
+  locations.nq   # ex:Location + ex:name (English label) + ex:region (current
+                 # country label) + ex:latitude / ex:longitude (P625) + source
+```
+
+Those are the properties the UI reads on location cards and pages. A missing
+English label fails the stage instead of publishing an incomplete node; current
+countries are selected from the P17 statements (preferred rank first, historical
+end dates and historical-country types ignored, dependent territories resolved
+over their sovereign state). The stage file is skipped when already present;
+delete `data/dump/wikidata/locations.nq` to refresh it.
+
+Locations in `data/localfirst/` are semi-manual for now: the city/country pair
+from the conference page is resolved through `LOCATION_URIS` in
+`typescript/src/localfirst/stages.ts` (currently Berlin → Q64), with no location
+harvesting workflow. Its label, country and coordinates still come from
+`dump:wikidata`. Seed the dump with `devbox run seed -- wikidata` (or
+`seed -- all`; `seed -- static` alone only seeds the curated references).
+
 ## Gaia-X data
 
-`data/gaia-x/` holds the Gaia-X organization, its public member directory with
-city-level locations, and the upcoming events from the Gaia-X calendar. The
-files are curated from public endpoints; `data/gaia-x/README.md` records the
-sources, the snapshot date and the RDF mapping. They are part of
-`seed -- static` and `seed -- all`.
+`data/gaia-x/` holds the Gaia-X organization, its public member directory
+(organizations and events linked to Wikidata location entities), and the
+upcoming events from the Gaia-X calendar. The files are curated from public
+endpoints; `data/gaia-x/README.md` records the sources, the snapshot date and
+the RDF mapping. They are part of `seed -- static` and `seed -- all`.
 
 ## Eclipse data
 
@@ -193,10 +231,10 @@ mapping. The files are part of `seed -- static` and `seed -- all`.
 ## Interoperable Europe data
 
 `data/semic/` holds the Interoperable Europe SDO, its SEMIC Support Centre and
-OSOR sub-bodies, city-level locations and the 2026 SEMIC/OSOR events. The
-directory is named after SEMIC, the first collection added; it covers both
-sub-bodies. See `data/semic/README.md` for sources, event dates and the RDF
-mapping. The files are part of `seed -- static` and `seed -- all`.
+OSOR sub-bodies, and the 2026 SEMIC/OSOR events linked to Wikidata city
+entities. The directory is named after SEMIC, the first collection added; it
+covers both sub-bodies. See `data/semic/README.md` for sources, event dates
+and the RDF mapping. The files are part of `seed -- static` and `seed -- all`.
 
 ## LinkML data
 
@@ -218,11 +256,11 @@ steps.
 ## Matrix data
 
 `data/matrix/` holds Matrix.org Foundation, the Matrix Specification, the
-servers/clients/SDKs from the ecosystem directories, the 2026 conference, and
-the managed-hosting providers as deployments. See `data/matrix/README.md` for
-sources, counts and the deployment mapping. The files are part of
-`seed -- static` and `seed -- all`; the Deployments view combines these
-`ex:Server` records with the FediDB server exports.
+servers/clients/SDKs from the ecosystem directories, the 2026 conference (in
+Malmö, Wikidata Q2211), and the managed-hosting providers as deployments. See
+`data/matrix/README.md` for sources, counts and the deployment mapping. The
+files are part of `seed -- static` and `seed -- all`; the Deployments view
+combines these `ex:Server` records with the FediDB server exports.
 
 ## Solid data
 
@@ -279,22 +317,24 @@ publications`) and the source can be seeded as a single file (`devbox run seed
 
 `dump:localfirst` runs the `localfirst` Temporal workflow against the next
 Local-First Conf page and the local-first landscape. It writes the
-organization, the conference city, the event and the landscape software as
-stage files under `data/localfirst/`:
+organization, the event and the landscape software as stage files under
+`data/localfirst/`:
 
 ```
 data/localfirst/
   organizations.nq   # Local-First umbrella organization
-  locations.nq       # Berlin: reuses the curated data/locations.ttl node
-  events.nq          # Local-First Conf (next edition)
+  events.nq          # Local-First Conf (next edition), linked to Berlin Q64
   software.nq        # doap:Project records from the landscape
 ```
 
-The landscape stage reads `repos.ts` for the technology list and then one
-generated `data.json` per technology, so it follows the same snapshot the
-landscape site displays. A missing snapshot file fails the stage instead of
-publishing a partial list. `seed` includes this directory in `all`, and
-`devbox run seed -- localfirst` seeds only these files. See
+The conference city is mapped to its Wikidata entity IRI semi-manually in
+`typescript/src/localfirst/stages.ts`; the workflow no longer harvests or
+writes a location record. The landscape stage reads `repos.ts` for the
+technology list and then one generated `data.json` per technology, so it
+follows the same snapshot the landscape site displays. A missing snapshot file
+fails the stage instead of publishing a partial list. `seed` includes this
+directory in `all`, and `devbox run seed -- localfirst` seeds only these files
+(use `seed -- wikidata localfirst` for the location labels). See
 `data/localfirst/README.md` for sources, the RDF mapping and refresh steps.
 
 ## Apache data
@@ -321,7 +361,8 @@ Code 2026 events are a **one-time manual scrape** of
 upcoming events at the time), committed like the other curated `.ttl` files and
 seeded with `seed -- static`. The ASF calendar is a static HTML site that
 changes a few times a year, so it gets no workflow stage; the three event
-cities are in `data/locations.ttl`.
+cities are Wikidata entity IRIs (Sydney Q3130, Glasgow Q4093, Beijing Q956)
+whose labels come from `dump:wikidata`.
 
 `data/apache/software.ttl` is the second curated file: 28 third-party software
 records from the Ossie ecosystem page

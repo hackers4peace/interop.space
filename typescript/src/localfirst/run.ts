@@ -4,10 +4,9 @@
 // Usage (from typescript/):
 //   STAGES_DIR=../data/localfirst bun run src/localfirst/run.ts
 //   STAGES_DIR=../data/localfirst bun run src/localfirst/run.ts software
-//   STAGES_DIR=../data/localfirst bun run src/localfirst/run.ts locations events
+//   STAGES_DIR=../data/localfirst bun run src/localfirst/run.ts events
 import {
   storeLocalfirstEvents,
-  storeLocalfirstLocations,
   storeLocalfirstOrganizations,
   storeLocalfirstSoftware,
 } from './activities.ts'
@@ -15,7 +14,6 @@ import { STAGE_ORDER, type StageName } from './stages.ts'
 
 const runners: Record<StageName, () => Promise<unknown>> = {
   organizations: storeLocalfirstOrganizations,
-  locations: storeLocalfirstLocations,
   events: storeLocalfirstEvents,
   software: storeLocalfirstSoftware,
 }

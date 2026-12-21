@@ -48,6 +48,7 @@
       "dump:cross": "mkdir -p data/dump/cross && dagger call dump-cross --source=. -o ./data/dump/cross && bun run scripts/stage-status.ts cross",
       "dump:fedidb": "mkdir -p data/fedidb && dagger call dump-fedidb --source=. -o ./data/fedidb && bun run scripts/stage-status.ts fedidb",
       "dump:localfirst": "mkdir -p data/localfirst && dagger call dump-localfirst --source=. -o ./data/localfirst && bun run scripts/stage-status.ts localfirst",
+      "dump:wikidata": "mkdir -p data/dump/wikidata && dagger call dump-wikidata --source=. -o ./data/dump/wikidata && bun run scripts/stage-status.ts wikidata",
       "fuseki:dev": "bash scripts/fuseki-dev.sh \"$@\"",
       "tunnel": "bun run scripts/fuseki.ts tunnel",
       "wipe": "bun run scripts/fuseki.ts wipe \"$@\"",

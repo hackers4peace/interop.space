@@ -12,8 +12,7 @@ Snapshot: **2026-11-13**.
 | File | Contents |
 | --- | --- |
 | `organizations.ttl` | Interoperable Europe and its SEMIC/OSOR sub-bodies |
-| `locations.ttl` | City-level locations used by the 2026 events |
-| `events.ttl` | 2026 SEMIC and OSOR events |
+| `events.ttl` | 2026 SEMIC and OSOR events, linked to Wikidata city entities |
 
 ## Sources
 
@@ -72,9 +71,11 @@ collection URL. The parent carries `ex:logo "/logos/interoperable-europe.svg"`.
 
 ### Locations
 
-One `ex:Location` per event city, with `ex:name` as `City, Country`,
-`ex:region` as the country, and city-level coordinates. Subjects are UUIDv5
-values derived from `interoperable-europe:location:<country>:<city>`.
+There is no `locations.ttl` file: events reference Wikidata entity IRIs
+(`ex:atLocation`), including cities shared with Gaia-X and other catalog
+files. `ex:name`, `ex:region` (current country label) and coordinates are
+provided by `devbox run dump:wikidata` (`data/dump/wikidata/locations.nq`).
+Locations stay city-level unless the source gives a venue.
 
 ### Events
 
@@ -85,7 +86,8 @@ Every 2026 event is an `ex:Event` with:
   matching sub-body;
 - the published calendar date(s), using the catalog convention
   `00:00:00Z … 23:59:59Z` for the first/last day (no times are invented);
-- `ex:location` and `ex:atLocation` when a city/venue is published;
+- `ex:location` and `ex:atLocation` (Wikidata entity IRI) when a city/venue is
+  published;
 - `ex:source`, the collection or OSOR takeaway page the event was read from.
 
 Event subjects are UUIDv5 values derived from
@@ -105,7 +107,7 @@ Event subjects are UUIDv5 values derived from
 
 ## Seeding
 
-`scripts/fuseki.ts` lists the three files in `STATIC_SEED_FILES`, so:
+`scripts/fuseki.ts` lists the curated files in `STATIC_SEED_FILES`, so:
 
 ```sh
 devbox run seed -- static
@@ -115,8 +117,11 @@ includes them. To seed only this directory, pass the `.ttl` files explicitly
 (the directory target selects only `.nq` files):
 
 ```sh
-devbox run seed -- data/semic/locations.ttl data/semic/organizations.ttl data/semic/events.ttl
+devbox run seed -- data/semic/organizations.ttl data/semic/events.ttl
 ```
+
+Location labels and countries come from the Wikidata harvest; seed it too
+(`devbox run seed -- wikidata`, or `seed -- all`).
 
 ## Related records
 

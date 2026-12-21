@@ -6,13 +6,11 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import {
   buildEventQuads,
-  buildLocationQuads,
   buildOrganizationQuads,
   buildSoftwareQuads,
   parseConferencePage,
   parseTechnology,
   parseTechnologyIds,
-  reusedLocationUri,
   type ConferenceInfo,
   type LandscapeTechnology,
   type TechnologyRecord,
@@ -128,36 +126,7 @@ export async function storeLocalfirstOrganizations(): Promise<LocalfirstStepResu
   }
 }
 
-/**
- * Step 2: the conference city. Berlin reuses the curated data/locations.ttl
- * node, so this stage only adds the conference page as another source; a
- * future edition in a new city gets its own location record.
- */
-export async function storeLocalfirstLocations(): Promise<LocalfirstStepResult> {
-  if (hasStage('locations')) {
-    return skippedStep('locations', 'locations.nq already exists')
-  }
-  try {
-    const info = await fetchConference()
-    const quads = buildLocationQuads(info)
-    const file = await writeStage('locations', quads)
-    const reused = reusedLocationUri(info.country, info.city)
-    return {
-      step: 'locations',
-      skipped: false,
-      stored: quads.length,
-      detail: reused
-        ? `${info.city}, ${info.country} (reuses ${reused})`
-        : `${info.city}, ${info.country}`,
-      file,
-    }
-  } catch (error) {
-    failStage('locations', error)
-    throw error
-  }
-}
-
-/** Step 3: the next Local-First Conf edition from the conference page. */
+/** Step 2: the next Local-First Conf edition from the conference page. */
 export async function storeLocalfirstEvents(): Promise<LocalfirstStepResult> {
   if (hasStage('events')) {
     return skippedStep('events', 'events.nq already exists')
@@ -180,7 +149,7 @@ export async function storeLocalfirstEvents(): Promise<LocalfirstStepResult> {
 }
 
 /**
- * Step 4: the local-first landscape. `repos.ts` names every technology and the
+ * Step 3: the local-first landscape. `repos.ts` names every technology and the
  * generated snapshot holds one data.json per technology. One missing or
  * malformed file fails the stage instead of publishing a partial catalog.
  */

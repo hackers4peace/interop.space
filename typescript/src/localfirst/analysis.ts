@@ -17,7 +17,7 @@ import {
   LOCALFIRST_NAME,
   LOCALFIRST_SDO,
   LOCALFIRST_SNAPSHOT_BLOB_BASE,
-  REUSED_LOCATION_URIS,
+  LOCATION_URIS,
   SOFTWARE_SILO_PREFIX,
 } from './stages.ts'
 
@@ -30,7 +30,6 @@ export const DOAP = 'http://usefulinc.com/ns/doap#'
 export const DCTERMS = 'http://purl.org/dc/terms/'
 
 export const ORGANIZATION_CLASS = `${EX}Organization`
-export const LOCATION_CLASS = `${EX}Location`
 export const EVENT_CLASS = `${EX}Event`
 export const MATURITY = `${EX}maturity`
 export const PLATFORM = `${EX}platform`
@@ -59,17 +58,20 @@ export function uuidv5(name: string, namespace = NAMESPACE_URL): string {
 
 const urn = (key: string) => `urn:uuid:${uuidv5(key)}`
 
-/** Curated location node reused for this city, when the catalog already has one. */
-export const reusedLocationUri = (country: string, city: string) =>
-  REUSED_LOCATION_URIS[`${country}:${city}`]
-
 /**
- * Stable subject for a city. Reused curated nodes win; otherwise the node is
- * keyed like the other SDOs so a new conference city gets its own record.
+ * Wikidata entity IRI for the conference city. The map is deliberately
+ * semi-manual: a new city has to be added to LOCATION_URIS explicitly rather
+ * than getting a freshly invented local UUID.
  */
-export const locationUri = (country: string, city: string) =>
-  reusedLocationUri(country, city) ??
-  urn(`localfirst:location:${country}:${city}`)
+export function locationUri(country: string, city: string): string {
+  const iri = LOCATION_URIS[`${country}:${city}`]
+  if (!iri) {
+    throw new Error(
+      `no Wikidata location mapping for ${city}, ${country}; add it to LOCATION_URIS in stages.ts`,
+    )
+  }
+  return iri
+}
 
 /** Stable subject for an event, keyed by a slug derived from its name. */
 export const eventUri = (name: string) =>
@@ -356,25 +358,6 @@ export function buildOrganizationQuads(): Quad[] {
     quad(node, namedNode(`${EX}homepage`), namedNode(LOCALFIRST_SDO)),
     quad(node, namedNode(`${EX}logo`), literal(LOCALFIRST_LOGO)),
     quad(node, namedNode(SOURCE), namedNode(LOCALFIRST_SDO)),
-  ]
-}
-
-/**
- * Reused locations already carry their name, region and coordinates in the
- * curated base catalog; the stage only adds the conference as another source.
- * A future edition in a new city gets a full location record here.
- */
-export function buildLocationQuads(info: ConferenceInfo): Quad[] {
-  const node = namedNode(locationUri(info.country, info.city))
-  if (reusedLocationUri(info.country, info.city)) {
-    return [quad(node, namedNode(SOURCE), namedNode(LOCALFIRST_CONFERENCE_URL))]
-  }
-  // The conference page publishes no coordinates, so a new city node has none.
-  return [
-    quad(node, namedNode(RDF_TYPE), namedNode(LOCATION_CLASS)),
-    quad(node, namedNode(`${EX}name`), literal(`${info.city}, ${info.country}`)),
-    quad(node, namedNode(`${EX}region`), literal(info.country)),
-    quad(node, namedNode(SOURCE), namedNode(LOCALFIRST_CONFERENCE_URL)),
   ]
 }
 

@@ -1,12 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { Parser } from 'n3'
 import type { Quad } from 'n3'
 import {
   DOAP,
   EX,
   buildEventQuads,
-  buildLocationQuads,
   buildOrganizationQuads,
   buildSoftwareQuads,
   eventUri,
@@ -16,7 +13,6 @@ import {
   parseTechnologyIds,
   softwareUri,
   slugify,
-  uuidv5,
   type TechnologyRecord,
 } from './analysis.ts'
 
@@ -53,18 +49,20 @@ const CONFERENCE_HTML = `<!DOCTYPE html>
   <footer><div class="label">Berlin, Germany<br/>25th-26th May 2027</div></footer>
 </body></html>`
 
-describe('uuidv5', () => {
-  test('matches the URL-namespace convention used by the curated catalogs', () => {
-    // Subject of Berlin, Germany in data/semic/locations.ttl.
-    expect(uuidv5('interoperable-europe:location:Germany:Berlin')).toBe(
-      '5f70ff33-2acc-537f-96e4-b95741bb498c',
+describe('Local-First identifiers', () => {
+  test('maps Berlin to its Wikidata entity IRI', () => {
+    expect(locationUri('Germany', 'Berlin')).toBe(
+      'https://www.wikidata.org/entity/Q64',
+    )
+  })
+
+  test('requires a manual Wikidata mapping for a new city', () => {
+    expect(() => locationUri('Portugal', 'Lisbon')).toThrow(
+      'no Wikidata location mapping for Lisbon, Portugal',
     )
   })
 
   test('derives stable Local-First subjects', () => {
-    expect(locationUri('Germany', 'Berlin')).toBe(
-      'urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360',
-    )
     expect(eventUri('Local-First Conf 2027')).toBe(
       'urn:uuid:60142f92-a0fd-571e-908c-d2a741569c27',
     )
@@ -184,48 +182,10 @@ describe('Local-First RDF', () => {
     expect(objects(quads, `${EX}logo`)).toEqual(['/logos/localfirst.svg'])
   })
 
-  test('reuses the curated Berlin node instead of adding a fourth Berlin', () => {
-    const quads = buildLocationQuads(info)
-    expect(quads).toHaveLength(1)
-    expect(quads[0]?.subject.value).toBe(
-      'urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360',
-    )
-    // The curated node already carries name, region and coordinates.
-    expect(objects(quads, `${EX}name`)).toEqual([])
-    expect(objects(quads, `${EX}region`)).toEqual([])
-    expect(objects(quads, `${EX}source`)).toEqual([
-      'https://www.localfirstconf.com/',
-    ])
-  })
-
-  test('the reused Berlin subject exists in the base location catalog', () => {
-    const base = new Parser().parse(
-      readFileSync(
-        new URL('../../../data/locations.ttl', import.meta.url),
-        'utf8',
-      ),
-    )
-    const names = base
-      .filter(
-        (entry) =>
-          entry.predicate.value === `${EX}name` &&
-          entry.object.value.startsWith('Berlin,'),
-      )
-      .map((entry) => entry.subject.value)
-    expect(names).toContain('urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360')
-  })
-
-  test('a new conference city still gets its own location record', () => {
-    const quads = buildLocationQuads({
-      ...info,
-      city: 'Lisbon',
-      country: 'Portugal',
-    })
-    expect(objects(quads, `${EX}name`)).toEqual(['Lisbon, Portugal'])
-    expect(objects(quads, `${EX}region`)).toEqual(['Portugal'])
-    expect(quads[0]?.subject.value).not.toBe(
-      'urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360',
-    )
+  test('a new conference city requires a manual Wikidata mapping', () => {
+    expect(() =>
+      buildEventQuads({ ...info, city: 'Lisbon', country: 'Portugal' }),
+    ).toThrow('no Wikidata location mapping for Lisbon, Portugal')
   })
 
   test('event is linked to the SDO, the location and the conference page', () => {
@@ -241,7 +201,7 @@ describe('Local-First RDF', () => {
       'Festsaal Kreuzberg, Berlin, Germany',
     ])
     expect(objects(quads, `${EX}atLocation`)).toEqual([
-      'urn:uuid:ec0f30fc-cea2-4f7d-b80b-50be521fa360',
+      'https://www.wikidata.org/entity/Q64',
     ])
     expect(objects(quads, `${EX}source`)).toEqual([
       'https://www.localfirstconf.com/',

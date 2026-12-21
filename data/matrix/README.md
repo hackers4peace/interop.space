@@ -11,8 +11,7 @@ Snapshot: **2026-11-13**.
 | `organizations.ttl` | Matrix.org Foundation as an `ex:Organization` |
 | `specs.ttl` | The Matrix Specification |
 | `software.ttl` | Matrix servers, clients and SDKs as `doap:Project` records |
-| `events.ttl` | The Matrix Conference 2026 |
-| `locations.ttl` | Malmö, Sweden for the conference |
+| `events.ttl` | The Matrix Conference 2026, linked to Malmö's Wikidata entity |
 | `deployments.ttl` | Matrix managed-hosting providers as `ex:Server` records |
 
 ## Sources
@@ -72,8 +71,11 @@ wrong. Duplicated client/SDK cards are merged by case-insensitive name.
 The Matrix Conference 2026 runs 20-23 October 2026 in Malmö, Sweden, at
 Scandic Triangeln. The conference page also says the 23 October hackathon is
 at Aalborg University in Copenhagen; the event is imported once with that
-detail in its `ex:location` literal. Dates use the catalog convention
-`00:00:00Z … 23:59:59Z` for the first/last day.
+detail in its `ex:location` literal and `ex:atLocation` points at Malmö
+(`https://www.wikidata.org/entity/Q2211`). Dates use the catalog convention
+`00:00:00Z … 23:59:59Z` for the first/last day. The Malmö label, country and
+coordinates come from `devbox run dump:wikidata`; there is no
+`data/matrix/locations.ttl`.
 
 ### Deployments, not software
 
@@ -103,14 +105,15 @@ on the catalog's white logo tiles. The shape is unchanged.
 
 ## Seeding
 
-`scripts/fuseki.ts` lists the six files in `STATIC_SEED_FILES`, so:
+`scripts/fuseki.ts` lists the five curated files in `STATIC_SEED_FILES`, so:
 
 ```sh
 devbox run seed -- static
 ```
 
-includes them. To seed only Matrix, pass the files explicitly:
+includes them. To seed only Matrix, pass the files explicitly, together with the
+Wikidata location descriptions:
 
 ```sh
-devbox run seed -- data/matrix/locations.ttl data/matrix/organizations.ttl data/matrix/specs.ttl data/matrix/events.ttl data/matrix/software.ttl data/matrix/deployments.ttl
+devbox run seed -- wikidata data/matrix/organizations.ttl data/matrix/specs.ttl data/matrix/events.ttl data/matrix/software.ttl data/matrix/deployments.ttl
 ```

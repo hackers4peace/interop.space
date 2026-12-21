@@ -2,14 +2,15 @@
 // order and each one skips when its stage file already exists, so a rerun only
 // executes missing or failed stages.
 //
-// Stage order: organizations → locations → events → software.
+// Stage order: organizations → events → software. Locations are Wikidata
+// entity IRIs resolved by the semi-manual map in stages.ts; their labels come
+// from the separate Wikidata dump.
 import { proxyActivities } from '@temporalio/workflow'
 import type * as activities from './activities'
 import type { LocalfirstStepResult } from './activities'
 
 const {
   storeLocalfirstOrganizations,
-  storeLocalfirstLocations,
   storeLocalfirstEvents,
   storeLocalfirstSoftware,
 } = proxyActivities<typeof activities>({
@@ -28,7 +29,6 @@ export interface LocalfirstResult {
 export async function localfirstWorkflow(): Promise<LocalfirstResult> {
   const steps: LocalfirstStepResult[] = [
     await storeLocalfirstOrganizations(),
-    await storeLocalfirstLocations(),
     await storeLocalfirstEvents(),
     await storeLocalfirstSoftware(),
   ]

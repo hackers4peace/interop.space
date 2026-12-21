@@ -221,27 +221,29 @@ Notes:
   Hackathon on 10 October and Lakehouse Day / Airflow Contributor Day on 11
   October inside the 11-14 October range.
 - Event subjects are UUIDv5 (URL namespace) values of
-  `apache:event:<detail-page slug>`; the city nodes in `data/locations.ttl`
-  use `apache:location:<country>:<city>`. Keeping the keys lets a refresh keep
-  the same URIs.
-- `data/locations.ttl` holds the three event-only cities (no local group yet)
-  in a marked block at the end of the file, so they carry no SDO icons.
+  `apache:event:<detail-page slug>`. Cities are Wikidata entity IRIs
+  (`ex:atLocation`); their labels, countries and coordinates come from
+  `devbox run dump:wikidata`.
+- There is no `locations.ttl` for the three event-only cities: Sydney, Glasgow
+  and Beijing use existing Wikidata entities (`Q3130`, `Q4093`, `Q956`).
 
 Refresh by hand:
 
 1. Open <https://communityovercode.apache.org/events/> and note the snapshot
    date and which events are new or changed.
-2. Add or edit the event record, reusing an existing city node when there is
-   one and adding a new `ex:Location` in `data/locations.ttl` otherwise.
-3. `devbox run seed -- apache` (curated Apache files, the shared
-   `data/locations.ttl`, and the dump when present) or
-   `seed -- data/apache/events.ttl data/locations.ttl` for just these files;
-   check `/events` in the UI.
+2. Add or edit the event record, reusing an existing Wikidata entity IRI for
+   the city when there is one.
+3. `devbox run seed -- apache` (curated Apache files, the Apache dump when
+   present, and `data/dump/wikidata/locations.nq` when dumped) or
+   `seed -- static wikidata apache` for a curated-only checkout; check
+   `/events` in the UI.
    Seeding only the events file is not enough: the events render, but their
    `ex:atLocation` targets stay missing from `/locations` (and the “View …
-   location” link on the event page goes nowhere). The `/locations` listing
-   itself has no filter — it is `?id a ex:Location ; ex:name ?name` — so a
-   missing city means the file was not seeded.
+   location” link on the event page goes nowhere) because the Wikidata
+   location dump supplies `ex:Location`, `ex:name` and `ex:region`. The
+   `/locations` listing itself has no filter — it is
+   `?id a ex:Location ; ex:name ?name` — so a missing city means the Wikidata
+   stage was not seeded.
 
 ### Curated data vs workflow dumps
 
@@ -758,9 +760,11 @@ claim is JSON-LD 1.1 (`https://www.w3.org/TR/json-ld11/`) before adding it.
    STAGES_DIR=data/dump/apache devbox run identities:write
    ```
 4. **Seed** with `devbox run seed -- apache`: the curated
-   `data/apache/events.ttl` and `data/apache/software.ttl`, the shared
-   `data/locations.ttl` their events reference, and `data/dump/apache/*.nq`
-   when the dump exists. `seed -- static` loads the curated files only.
+   `data/apache/events.ttl` and `data/apache/software.ttl`,
+   `data/dump/apache/*.nq` when the dump exists, and
+   `data/dump/wikidata/locations.nq` when the Wikidata dump exists.
+   `seed -- static` loads the curated files only; add `wikidata` for the
+   location labels.
 
 ## Releases
 

@@ -12,6 +12,8 @@ const STAGES_BY_SDO: Record<string, string[]> = {
   apache: ['groups', 'people', 'specs', 'software'],
   // Written by `dump:cross` from both reference files; no Temporal stages.
   cross: ['refs'],
+  // Wikidata descriptions for every location identifier in the catalog.
+  wikidata: ['locations'],
   w3c: ['groups', 'people', 'specs', 'spec-people', 'citations'],
   // FediDB weekly exports live outside data/dump/.
   fedidb: [
@@ -26,8 +28,8 @@ const STAGES_BY_SDO: Record<string, string[]> = {
     'countries',
     'feature-support',
   ],
-  // Local-First imports live outside data/dump/ too.
-  localfirst: ['organizations', 'locations', 'events', 'software'],
+  // Local-First imports live outside data/dump/ too; locations are Wikidata.
+  localfirst: ['organizations', 'events', 'software'],
 }
 
 const DUMP_ROOT = 'data/dump'

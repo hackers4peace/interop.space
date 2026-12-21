@@ -30,7 +30,7 @@
   ex:startDate "2026-03-16T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-03-17T23:59:59Z"^^xsd:dateTime ;
   ex:location "Berlin, Germany" ;
-  ex:atLocation <urn:uuid:5f70ff33-2acc-537f-96e4-b95741bb498c> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q64> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:fc7928fd-f55b-5866-a2fc-84dce4413afa> a ex:Event ;
@@ -39,7 +39,7 @@
   ex:startDate "2026-04-24T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-04-25T23:59:59Z"^^xsd:dateTime ;
   ex:location "Zagreb, Croatia" ;
-  ex:atLocation <urn:uuid:6ef6d9f8-5f4d-5890-aae6-320514657fba> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q1435> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:e7658722-cd00-57cc-8f4f-2e0c67bd1d49> a ex:Event ;
@@ -56,7 +56,7 @@
   ex:startDate "2026-08-30T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-09-03T23:59:59Z"^^xsd:dateTime ;
   ex:location "Athens, Greece" ;
-  ex:atLocation <urn:uuid:4de779ea-363c-5764-b273-8a2ededee6c8> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q1524> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:f1d0d744-38a1-540b-bd11-a3b4f65801d4> a ex:Event ;
@@ -65,7 +65,7 @@
   ex:startDate "2026-09-15T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-09-17T23:59:59Z"^^xsd:dateTime ;
   ex:location "Munich, Germany" ;
-  ex:atLocation <urn:uuid:e6f23745-af9d-527e-bf61-c5ac39185853> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q1726> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:f8654177-d625-5ffe-8add-22e9903451d9> a ex:Event ;
@@ -90,7 +90,7 @@
   ex:startDate "2026-10-06T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-10-06T23:59:59Z"^^xsd:dateTime ;
   ex:location "Finnkino Cine Atlas (Koskikeskus), Tampere, Finland" ;
-  ex:atLocation <urn:uuid:b8aaba65-1a76-534b-bbfa-044ede39202f> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q40840> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:24dbdc72-86db-540b-ab8b-5b835a080359> a ex:Event ;
@@ -99,7 +99,7 @@
   ex:startDate "2026-10-07T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-10-09T23:59:59Z"^^xsd:dateTime ;
   ex:location "Prague, Czechia" ;
-  ex:atLocation <urn:uuid:bb36a10b-95be-5552-a354-2837cf64a732> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q1085> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/open-source-observatory-osor/osor-events> .
 
 <urn:uuid:91b789af-a62d-55f2-9e44-eef1441694ea> a ex:Event ;
@@ -108,6 +108,6 @@
   ex:startDate "2026-11-30T00:00:00Z"^^xsd:dateTime ;
   ex:endDate "2026-11-30T23:59:59Z"^^xsd:dateTime ;
   ex:location "Royal Dublin Society (RDS), Merrion Road, Ballsbridge, Dublin 4 D04 AK83, Ireland" ;
-  ex:atLocation <urn:uuid:b95adfdf-ab89-54c8-bdc9-3810d9c80d5a> ;
+  ex:atLocation <https://www.wikidata.org/entity/Q1761> ;
   ex:organizer <https://interoperable-europe.ec.europa.eu/collection/semic-support-centre> ;
   ex:source <https://interoperable-europe.ec.europa.eu/collection/semic-conference> .

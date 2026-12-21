@@ -28,7 +28,8 @@ IDSA (legal name **INTERNATIONAL DATA SPACES e.V.**, `ex:shortname "IDSA"`).
 IDSA developed the Dataspace Protocol up to version 2024-1 and contributed that
 release to the Eclipse project. The record was moved here from
 `data/gaia-x/organizations.ttl` because of that handover; it keeps the Gaia-X
-membership fields and Brussels location, and its `ex:parent` is not Eclipse.
+membership fields and Dortmund location (`https://www.wikidata.org/entity/Q1295`),
+and its `ex:parent` is not Eclipse.
 
 ## Event
 
@@ -37,8 +38,9 @@ Source:
 
 The **Data Spaces Symposium 2027 | Value at Scale, Trust by Design** runs
 9-10 March 2027 at The EGG in Brussels. IDSA is both the event's `ex:sdo` and
-its `ex:organizer`; `ex:atLocation` reuses the existing Brussels city node from
-`data/locations.ttl`.
+its `ex:organizer`; `ex:atLocation` points at Brussels
+(`https://www.wikidata.org/entity/Q239`). Its label and country come from
+`devbox run dump:wikidata`.
 
 ## Working group
 
