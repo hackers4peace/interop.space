@@ -1,0 +1,111 @@
+# EU Digital Identity Wallet (EUDI) organizations.
+#
+# The SDO subject is the official EU Digital Identity Wallet home page on the
+# European Commission's Digital Building Blocks Confluence space. It is also
+# the ex:sdo used by the EUDI specifications, group and software records.
+#
+# Sources:
+#   https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home
+#   https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/About+the+initiative
+#   https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/What+are+the+Large+Scale+Pilot+Projects
+#   https://eudi.dev/latest/about/
+#   https://docs.eudi.dev/latest/reference-implementation/repositories-list/
+# Snapshot: 2026-12-28.
+#
+# The six Large Scale Pilot consortia and the European institutions named on
+# the initiative pages are ex:Organization records. Pilot logos are hotlinked
+# from the Commission's page attachments. The European Commission and the EUDI
+# GitHub organisation are kept separate: the former is the policy institution,
+# the latter hosts the Reference Implementation repositories.
+#
+# Seeded with `devbox run seed -- static` or `devbox run seed -- eudi`.
+
+@prefix ex: <http://example.org#> .
+
+<https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> a ex:Organization ;
+  ex:name "EU Digital Identity Wallet" ;
+  ex:shortname "EUDI" ;
+  ex:homepage <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:logo "/logos/eudi.svg" ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> .
+
+<https://commission.europa.eu/> a ex:Organization ;
+  ex:name "European Commission" ;
+  ex:shortname "EC" ;
+  ex:homepage <https://commission.europa.eu/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487759/logo-european-commission.svg> ;
+  ex:description "Proposed the European Digital Identity Regulation and develops the EUDI Wallet Reference Implementation with the Member States and the European Digital Identity Cooperation Group." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/About+the+initiative> .
+
+<https://www.europarl.europa.eu/> a ex:Organization ;
+  ex:name "European Parliament" ;
+  ex:shortname "EP" ;
+  ex:homepage <https://www.europarl.europa.eu/> ;
+  ex:description "Adopted the European Digital Identity Regulation (Regulation (EU) 2024/1183) on 29 February 2024." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/About+the+initiative> .
+
+# The About page labels this legislative actor "The European Council"; the
+# trilogue role it describes is the Council of the European Union.
+<https://www.consilium.europa.eu/> a ex:Organization ;
+  ex:name "Council of the European Union" ;
+  ex:shortname "Council" ;
+  ex:homepage <https://www.consilium.europa.eu/> ;
+  ex:description "Represents the Member States and negotiates the European Digital Identity Regulation with the European Parliament." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/About+the+initiative> .
+
+<https://github.com/eu-digital-identity-wallet> a ex:Organization ;
+  ex:name "EUDI Wallet Reference Implementation (GitHub)" ;
+  ex:shortname "EUDI GitHub" ;
+  ex:homepage <https://github.com/eu-digital-identity-wallet> ;
+  ex:logo <https://avatars.githubusercontent.com/u/123750850?v=4> ;
+  ex:description "GitHub organisation that hosts the EUDI Wallet Architecture and Reference Framework, the standards tracker and the Reference Implementation repositories." ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+<https://aptitude.digital-identity-wallet.eu/> a ex:Organization ;
+  ex:name "APTITUDE" ;
+  ex:shortname "APTITUDE" ;
+  ex:homepage <https://aptitude.digital-identity-wallet.eu/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-aptitude.svg> ;
+  ex:description "One of the two Large Scale Pilots launched in 2025; tests EUDI Wallets for travel and mobile vehicle registration certificate use cases." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/What+are+the+Large+Scale+Pilot+Projects> .
+
+<https://www.webuildconsortium.eu/> a ex:Organization ;
+  ex:name "WE BUILD Consortium" ;
+  ex:shortname "WE BUILD" ;
+  ex:homepage <https://www.webuildconsortium.eu/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-webuild.svg> ;
+  ex:description "One of the two Large Scale Pilots launched in 2025; focuses on business and payment use cases across B2B, B2G and B2C interactions." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/What+are+the+Large+Scale+Pilot+Projects> .
+
+<https://www.digital-identity-wallet.eu/> a ex:Organization ;
+  ex:name "POTENTIAL" ;
+  ex:shortname "POTENTIAL" ;
+  ex:homepage <https://www.digital-identity-wallet.eu/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-potential.svg> ;
+  ex:description "Initial Large Scale Pilot (2023-2025) that piloted six EUDI Wallet use cases and worked on interoperability, security and privacy." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/924976339/LSP-POTENTIAL> .
+
+<https://www.dc4eu.eu/> a ex:Organization ;
+  ex:name "Digital Credentials for Europe (DC4EU)" ;
+  ex:shortname "DC4EU" ;
+  ex:homepage <https://www.dc4eu.eu/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-dc4eu.svg> ;
+  ex:description "Initial Large Scale Pilot (2023-2025) focused on education and social security use cases across 22 European countries." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064520/LSP-DC4EU> .
+
+<https://www.nobidconsortium.com/> a ex:Organization ;
+  ex:name "NOBID Consortium" ;
+  ex:shortname "NOBID" ;
+  ex:homepage <https://www.nobidconsortium.com/> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-nobid.svg> ;
+  ex:description "Initial Large Scale Pilot (2023-2025) that piloted payments, digital signatures and cross-border identification with Denmark, Germany, Iceland, Italy, Latvia and Norway." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/924975315/LSP-NOBID> .
+
+# EWC did not link a consortium website from its Commission page at the snapshot.
+<https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064565/LSP-EWC> a ex:Organization ;
+  ex:name "EU Digital Wallet Consortium (EWC)" ;
+  ex:shortname "EWC" ;
+  ex:homepage <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064565/LSP-EWC> ;
+  ex:logo <https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-ewc.svg> ;
+  ex:description "Initial Large Scale Pilot (2023-2025) that piloted Digital Travel Credentials, payments and organisational digital identities. It publishes the EWC EUDI Wallet RFCs and the EWC ITB conformance profile." ;
+  ex:source <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064565/LSP-EWC> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/> .

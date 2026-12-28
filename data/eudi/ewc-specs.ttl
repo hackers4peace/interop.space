@@ -1,0 +1,239 @@
+# EWC EUDI Wallet Request for Comments (RFCs) and their references.
+#
+# Catalog records for the approved EWC RFCs listed on the EWC RFC site:
+#   https://ewc-consortium.github.io/eudi-wallet-rfcs/
+# Sources: the rendered HTML pages and the Markdown files in
+#   https://github.com/EWC-consortium/eudi-wallet-rfcs
+# Snapshot: 2026-12-28.
+#
+# The EWC RFCs are the EWC Large Scale Pilot's interoperability
+# specifications for wallet providers, issuers and verifiers. They are
+# published by the EU Digital Wallet Consortium (EWC) and scoped to the EUDI
+# SDO in this catalog, like the ARF and the European Commission technical
+# specifications in specs.ttl. They are not W3C or IETF records.
+#
+# Subject URIs are the public renderings on the EWC RFC site (RFC100 is only
+# published as Markdown in the repository). dcterms:source points at the
+# Markdown source, ex:source at the rendered page. bibo:status carries the
+# document version and approval state from the RFC header; the documents do
+# not publish a date.
+#
+# References: EWC RFCs use a single References section and cross-link each
+# other in the workflows. Every EWC-to-EWC reference is recorded as
+# ex:normativeRef so the specification pages and the reference backlinks
+# resolve. Each RFC whose reference list cites the EUDI Architecture and
+# Reference Framework also links ex:normativeRef to the ARF; RFC003's TS02
+# mention links to the corresponding European Commission technical
+# specification. The data schemas published in the EWC rulebooks repository
+# are recorded with dcterms:references (the vReceipt schema for RFC011 is
+# ds007-vReceipt.json).
+#
+# Authors are dcterms:creator literals (names as printed in each RFC, with
+# honorifics removed) and reviewers are dcterms:contributor literals, matching
+# the literal-name practice used for names without local person identities.
+# RFCs 007, 008 and 013 state CC BY 4.0 in their document footer; the other
+# RFCs follow the repository's Apache-2.0 license.
+#
+# Seeded with `devbox run seed -- static` or `devbox run seed -- eudi`.
+
+@prefix ex: <http://example.org#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+
+# EWC RFC001: Issue Verifiable Credential
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC001: Issue Verifiable Credential" ;
+  ex:shortname "ewc-rfc001" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v3.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc001-issue-verifiable-credential.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "George Padaytti" , "Lal Chandran" , "Andreas Abraham" ;
+  dcterms:contributor "Nikos Triantafyllou" , "Florin Coptil" , "Matteo Mirabelli" , "Mikael Linden" , "Renaud Murat" , "Sebastian Bickerle" , "Quentin Drouot" , "Edward Curran" , "Björn Astrom" , "Björn Molin" , "Pär W" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://eudi.dev/latest/> .
+
+# EWC RFC002: Present Verifiable Credentials
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC002: Present Verifiable Credentials" ;
+  ex:shortname "ewc-rfc002" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v3.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc002-present-verifiable-credentials.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "George Padaytti" , "Lal Chandran" , "Andreas Abraham" , "Edward Curran" ;
+  dcterms:contributor "Nikos Triantafyllou" , "Florin Coptil" , "Matteo Mirabelli" , "Mikael Linden" , "Renaud Murat" , "Sebastian Bickerle" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://eudi.dev/latest/> .
+
+# EWC RFC003: Issue Person Identification Data (PID)
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC003: Issue Person Identification Data (PID)" ;
+  ex:shortname "ewc-rfc003" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v2.1 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc003-issue-person-identification-data.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Leone Riello" , "Matteo Mirabelli" , "Lal Chandran" ;
+  dcterms:contributor "George Padayatti" , "Jaromir Talir" , "Roger Fagerud" , "Antti Laine" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://eudi.dev/latest/> , <https://eudi.dev/latest/technical-specifications/ts2-notification-publication-provider-information/> ;
+  dcterms:references <https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas/blob/main/data-schemas/ds012-person-identification-data.json> .
+
+# EWC RFC004: Individual Wallet Unit Attestation
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC004: Individual Wallet Unit Attestation" ;
+  ex:shortname "ewc-rfc004" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc004-individual-wallet-attestation.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Sebastian Bickerle" , "Edward Curran" , "George Padayatti" ;
+  dcterms:contributor "Lal Chandran" , "Andreas Abraham" , "Nikos Triantafyllou" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://eudi.dev/latest/> .
+
+# EWC RFC005: Issue Legal Person Identification Data (LPID)
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC005: Issue Legal Person Identification Data (LPID)" ;
+  ex:shortname "ewc-rfc005" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc005-issue-legal-person-identification-data.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Malin Norlander" , "Lars Stenlund" , "Björn Ström" ;
+  dcterms:contributor "Lal Chandran" ;
+  ex:normativeRef <https://eudi.dev/latest/> .
+
+# EWC RFC006: Organisational Wallet Unit Attestation
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc006-organisational-wallet-unit-attestation.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC006: Organisational Wallet Unit Attestation" ;
+  ex:shortname "ewc-rfc006" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc006-organisational-wallet-unit-attestation.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved, but not mandatory)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc006-organisational-wallet-unit-attestation.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Lal Chandran" , "George Padayatti" , "Andreas Abraham" , "Martin Westerkamp" , "Ronald Koening" ;
+  dcterms:contributor "Malin Norlander" , "Nikos Triantafyllou" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://eudi.dev/latest/> .
+
+# EWC RFC007: Payment Wallet Attestation
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC007: Payment Wallet Attestation" ;
+  ex:shortname "ewc-rfc007" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.1 (Approved v1.1 for release)" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/payment-rfcs/ewc-rfc007-payment-wallet-attestation.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Lal Chandran" , "George Padayatti" , "Sebastian Bickerle" , "Edward Curran" , "Ranjiva Prasad" , "Stefan Kauhaus" ;
+  dcterms:contributor "Marie Austenaa" , "Laurent Bailly" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> .
+
+# EWC RFC008: Payment Data Confirmation
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC008: Payment Data Confirmation" ;
+  ex:shortname "ewc-rfc008" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved v1.0 for release)" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/payment-rfcs/ewc-rfc008-payment-data-confirmation.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Lal Chandran" , "George Padayatti" , "Edward Curran" , "Ranjiva Prasad" , "Stefan Kauhaus" ;
+  dcterms:contributor "Marie Austenaa" , "Laurent Bailly" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> .
+
+# EWC RFC010: Document Signing on a Remote Signing Service Provider using Long-Term Certificates
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC010: Document Signing on a Remote Signing Service Provider using Long-Term Certificates" ;
+  ex:shortname "ewc-rfc010" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.1 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc010-long-term-certifice-qes-creation.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Kyriakos Giannakis" , "Leone Riello" ;
+  dcterms:contributor "Andreas Abraham" , "Luigi Rizzo" , "Nikos Triantafyllou" , "Jon Ølnes" , "Viky Manaila" , "Daniele Ribaudo" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://eudi.dev/latest/> .
+
+# EWC RFC011: Payments With Verifiable Receipts
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc011-payments-with-verifiable-receipts.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC011: Payments With Verifiable Receipts" ;
+  ex:shortname "ewc-rfc011" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc011-payments-with-verifiable-receipts.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc011-payments-with-verifiable-receipts.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Triantafyllou Nikos" , "Lal Chandran" , "Kavassalis Petros" , "Mikael Linden" , "Antti Kettunen" , "Mikael Hallstrom" ;
+  dcterms:contributor "Andreas Abraham" , "Sebastian Bickerle" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> ;
+  dcterms:references <https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas/blob/wp2-schemas/data-schemas/ds007-vReceipt.json> .
+
+# EWC RFC012: Trust Mechanism
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC012: Trust Mechanism" ;
+  ex:shortname "ewc-rfc012" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v1.0 (Approved)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc012-trust-mechanism.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Antti Kettunen" , "Lal Chandran" ;
+  dcterms:contributor "Viky Manaila" , "George J Padayatti" , "Malin Norlander" , "Werner Folkendt" , "Quentin Drouot" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> .
+
+# EWC RFC013: Issue Photo ID
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC013: Issue Photo ID" ;
+  ex:shortname "ewc-rfc013" ;
+  ex:landingPage <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v2.0 (Approved)" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc013-issue-photoid.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Matteo Marangoni" , "Xavi Vila" , "Dimitroglo, Veaceslav" ;
+  dcterms:contributor "Lal Chandran" , "Viky Manaila" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> ;
+  dcterms:references <https://github.com/EWC-consortium/eudi-wallet-rulebooks-and-schemas/blob/main/data-schemas/ds013-photo-id.json> .
+
+# EWC RFC100: Interoperability Profile Towards ITB
+<https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC RFC100: Interoperability Profile Towards ITB" ;
+  ex:shortname "ewc-rfc100" ;
+  ex:landingPage <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  dcterms:publisher "EU Digital Wallet Consortium (EWC)" ;
+  bibo:status "v2.0 (Ready for review)" ;
+  dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:creator "Nikos Triantafyllou" , "George Padaytti" , "Lal Chandran" ;
+  dcterms:contributor "Florin Coptil" , "Matteo Mirabelli" , "Mikael Linden" , "Andreas Abraham" , "Renaud Murat" , "Sebastian Bickerle" ;
+  ex:normativeRef <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> .

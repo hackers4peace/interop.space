@@ -96341,7 +96341,10 @@
       "name": "Nikos Fotiou",
       "identifiers": [
         "urn:w3c:person:121917",
-        "url:https://api.w3.org/users/i514h3v3m6o8ocsgco8ws0s8k44w4k0"
+        "url:https://api.w3.org/users/i514h3v3m6o8ocsgco8ws0s8k44w4k0",
+        "github:2550499",
+        "github-user:nikosft",
+        "homepage:https://www.fotiou.gr"
       ],
       "reviewed": false
     },
@@ -225417,6 +225420,323 @@
       "identifiers": [
         "urn:w3c:person:38150",
         "url:https://api.w3.org/users/cl7pfaoeanwc0wcc4c0wgkogcs4sc8s"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:0767bedc-e6e9-5445-844e-93cf83937476",
+      "name": "Julian Dreissig",
+      "identifiers": [
+        "github:818580",
+        "github-user:thirtified",
+        "url:https://github.com/thirtified"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:11c4d6ef-8575-5c98-aec7-f5abf6fbc426",
+      "name": "Dimitrios Georgiou",
+      "identifiers": [
+        "github:6976918",
+        "github-user:digeorgi",
+        "url:https://github.com/digeorgi"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:1d6ace6d-a2e4-538f-a5ef-6244b3731700",
+      "name": "Paul Hin",
+      "identifiers": [
+        "github:169948328",
+        "github-user:phin10",
+        "url:https://github.com/phin10"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:1e29e3c8-219d-5eb6-af42-b282f12cd969",
+      "name": "Francesco Persico",
+      "identifiers": [
+        "github:15610456",
+        "github-user:francescopersico",
+        "url:https://github.com/francescopersico"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:2341136f-ed60-5975-a0fb-b5365ba5e8b3",
+      "name": "Emmanuel Ferdman",
+      "identifiers": [
+        "github:35470921",
+        "github-user:emmanuel-ferdman",
+        "url:https://github.com/emmanuel-ferdman"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:27f166ea-a470-5d10-a2c0-3b8b715e2908",
+      "name": "Daniel Fett",
+      "identifiers": [
+        "github:89476",
+        "github-user:danielfett",
+        "url:https://github.com/danielfett",
+        "homepage:https://danielfett.de/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:2d926eec-22ee-56e2-bb0e-f25314256998",
+      "name": "Michalis Giakkoupis",
+      "identifiers": [
+        "github:128035176",
+        "github-user:mgiakkou",
+        "url:https://github.com/mgiakkou"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:2df7284b-51e0-5f7a-9c7e-af7c50efcbb4",
+      "name": "Joel Posti",
+      "identifiers": [
+        "github:2562206",
+        "github-user:joelposti",
+        "url:https://github.com/joelposti"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:35af4259-aee4-58e9-ac33-eeceb8e45e77",
+      "name": "Stefan More",
+      "identifiers": [
+        "github:15078652",
+        "github-user:stefanmore",
+        "url:https://github.com/stefanmore",
+        "homepage:https://more.systems/ac"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:3bf1d8be-41b9-5263-ae74-6d0fbdf0b44e",
+      "name": "Paul van Brouwershaven",
+      "identifiers": [
+        "github:722070",
+        "github-user:vanbroup",
+        "url:https://github.com/vanbroup",
+        "homepage:https://paul.vanbrouwershaven.com"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:416798c5-734f-578d-ab83-d25ab9bccd6e",
+      "name": "Erwin Nieuwlaar",
+      "identifiers": [
+        "github:34306523",
+        "github-user:Nieuwlaar",
+        "url:https://github.com/Nieuwlaar"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:50f3b18e-ae28-5dfc-bc11-ef0c650a1cdf",
+      "name": "thodoris",
+      "identifiers": [
+        "github:1535619",
+        "github-user:thodoris",
+        "url:https://github.com/thodoris"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:56284628-f444-559a-8bcd-cbcc86e064b3",
+      "name": "toonn",
+      "identifiers": [
+        "github:1486805",
+        "github-user:toonn",
+        "url:https://github.com/toonn"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:67d89ad5-86a8-58c6-847a-2571e06f7a1e",
+      "name": "Tomasz Mielnicki",
+      "identifiers": [
+        "github:69679731",
+        "github-user:tmielnicki",
+        "url:https://github.com/tmielnicki"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:6d3f4e1c-b770-5100-b811-17116885d3be",
+      "name": "Tim Bouma",
+      "identifiers": [
+        "github:12282252",
+        "github-user:trbouma",
+        "url:https://github.com/trbouma"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:6fba3505-1595-57ed-99a3-2e41701c9b95",
+      "name": "Jan Tiedemann",
+      "identifiers": [
+        "github:1919233",
+        "github-user:jantdm",
+        "url:https://github.com/jantdm"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:7515ac7d-4a38-5bde-a871-cf0365689ad6",
+      "name": "John Paul Otim",
+      "identifiers": [
+        "github:3297681",
+        "github-user:jhnplotim",
+        "url:https://github.com/jhnplotim"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:7d956335-d96c-50e3-ae5d-72f263e57322",
+      "name": "madisehastu",
+      "identifiers": [
+        "github:66207049",
+        "github-user:madisehastu",
+        "url:https://github.com/madisehastu"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:89ea28ae-9aaa-5b64-8d27-2d8a82030fed",
+      "name": "David Bakker",
+      "identifiers": [
+        "github:75264147",
+        "github-user:david-bakker",
+        "url:https://github.com/david-bakker"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:8abc13db-c0ec-5fad-92fb-706eb9847567",
+      "name": "Mat Ford",
+      "identifiers": [
+        "github:3695437",
+        "github-user:madofo",
+        "url:https://github.com/madofo"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:914b94bd-8e26-5de2-ba4a-0cd06269a176",
+      "name": "vkanellopoulos",
+      "identifiers": [
+        "github:128711815",
+        "github-user:vkanellopoulos",
+        "url:https://github.com/vkanellopoulos"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:97247084-443e-5899-a4ff-d809c84dc729",
+      "name": "Este250",
+      "identifiers": [
+        "github:93292665",
+        "github-user:Este250",
+        "url:https://github.com/Este250"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:9d8b7224-a323-53ec-9fca-1ab4a4d1803f",
+      "name": "Stavros Kounis",
+      "identifiers": [
+        "github:690575",
+        "github-user:skounis",
+        "url:https://github.com/skounis",
+        "homepage:https://shell.koun.is/"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:9ee6fe43-9bbc-5a46-a69b-9408cee01d77",
+      "name": "ktam9975",
+      "identifiers": [
+        "github:94120470",
+        "github-user:ktam9975",
+        "url:https://github.com/ktam9975"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:acb9c198-a206-5b74-97e4-977ea839e69c",
+      "name": "Martin Juell",
+      "identifiers": [
+        "github:185810",
+        "github-user:mjuell",
+        "url:https://github.com/mjuell"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:b40c7345-5750-5f35-97b6-88e30f3eeea1",
+      "name": "Sascha Block",
+      "identifiers": [
+        "github:58812591",
+        "github-user:Sascha-Block",
+        "url:https://github.com/Sascha-Block",
+        "homepage:https://rock-the-prototype.com"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:d1673ee9-8772-51d7-bb26-c3d687db410c",
+      "name": "Tobias Heinze",
+      "identifiers": [
+        "github:22603015",
+        "github-user:Tobix99",
+        "url:https://github.com/Tobix99"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:d2336ec4-9b34-5ddd-b22c-21db3c71744a",
+      "name": "Leo",
+      "identifiers": [
+        "github:25111463",
+        "github-user:libremente",
+        "url:https://github.com/libremente"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:edb2e6cc-2b67-5754-aa1e-ad7622cb2aa4",
+      "name": "José Pina Miranda",
+      "identifiers": [
+        "github:10962820",
+        "github-user:pinamiranda",
+        "url:https://github.com/pinamiranda",
+        "homepage:https://www.devisefutures.com"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:f0a6f1f7-9c81-5aea-b513-840e524a8bb9",
+      "name": "Gatis",
+      "identifiers": [
+        "github:111489184",
+        "github-user:unknovs",
+        "url:https://github.com/unknovs"
+      ],
+      "reviewed": false
+    },
+    {
+      "id": "urn:uuid:feddc067-5403-549b-aed2-4cee617a1d7b",
+      "name": "Harri Honko",
+      "identifiers": [
+        "github:11028697",
+        "github-user:HarriHonko",
+        "url:https://github.com/HarriHonko",
+        "homepage:https://recceid.com"
       ],
       "reviewed": false
     }

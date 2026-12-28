@@ -1,0 +1,537 @@
+# EUDI Wallet Reference Implementation repositories.
+#
+# One-time manual snapshot of the key repositories listed in the EUDI Wallet
+# Reference Implementation documentation. There is no Temporal stage; the page
+# and repository metadata are curated here and seeded with the static data.
+#
+# Sources:
+#   https://docs.eudi.dev/latest/reference-implementation/repositories-list/
+#   https://github.com/eu-digital-identity-wallet
+#   https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/Technical+Specifications
+# Snapshot: 2026-12-28.
+#
+# Each record is a doap:Project for one repository in the Reference
+# Implementation repositories list (42 repositories across Libraries, Wallet
+# apps, Verifier, Issuer, Signing and demo apps). doap:shortdesc is the
+# published description (light copy-editing), doap:programming-language and
+# doap:license come from the GitHub repository metadata, and doap:repository
+# is the GitHub URL. The repository list still points one link at the former
+# eudi-srv-web-verifier-endpoint-23220-4-kt name; GitHub redirects it to the
+# active eudi-srv-verifier-endpoint repository, which is the URL recorded here.
+# Five listed repositories are archived upstream and carry ex:state "archived".
+# Demo homepages are the URLs published in the repositories list; the iOS
+# Wallet Kit documentation link is recorded as doap:documentation.
+#
+# Every repository is under ex:sdo <EUDI> and declares doap:implements on the
+# ARF: the Reference Implementation is built on the Architecture and Reference
+# Framework. doap:implements is the binary catalog relation (implements/builds
+# on), not a conformance claim. No maintainers are recorded: the repositories
+# list names repositories and organisations, not individual people.
+#
+# Subjects are UUIDv5 values (URL namespace) derived from
+# `eudi:software:<repository name>`.
+
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix ex: <http://example.org#> .
+
+
+# ---------------------------------------------------------------------------
+# Libraries
+# ---------------------------------------------------------------------------
+
+# Wallet Core (Android) — eudi-lib-android-wallet-core
+<urn:uuid:1e6453de-d786-587d-8827-e95d7f7f1986> a doap:Project ;
+  doap:name "Wallet Core (Android)" ;
+  doap:shortdesc "Implementation of the EUDI Wallet Core library for Android that serves as a coordinator layer between the Wallet UI App and the Wallet libraries. Currently, it coordinates issuing, proximity and remote presentation libraries." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Wallet Kit (iOS) — eudi-lib-ios-wallet-kit
+<urn:uuid:7e2e39f3-45e1-543f-a540-c0c2c3400f00> a doap:Project ;
+  doap:name "Wallet Kit (iOS)" ;
+  doap:shortdesc "Implementation of the EUDI Wallet Kit library for iOS that serves as a coordinator layer between the Wallet UI App and the Wallet libraries. Currently it coordinates issuing, proximity and remote presentation libraries." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:documentation <https://eu-digital-identity-wallet.github.io/eudi-lib-ios-wallet-kit/documentation/eudiwalletkit/> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-wallet-kit> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Security (iOS) — eudi-lib-ios-iso18013-security
+<urn:uuid:72270307-5b05-5783-807f-384c6c7e322e> a doap:Project ;
+  doap:name "mDoc Security (iOS)" ;
+  doap:shortdesc "Implementation of mDoc security mechanisms according to ISO/IEC 18013-5." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-security> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Data Transfer (iOS) — eudi-lib-ios-iso18013-data-transfer
+<urn:uuid:d1635822-c7f3-5720-ae30-772445cb275f> a doap:Project ;
+  doap:name "mDoc Data Transfer (iOS)" ;
+  doap:shortdesc "Implementation of the mDoc data-transfer library according to ISO/IEC 18013-5." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-transfer> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Data Model (iOS) — eudi-lib-ios-iso18013-data-model
+<urn:uuid:d6f29e88-5de9-5292-8c5e-d12b13003995> a doap:Project ;
+  doap:name "mDoc Data Model (iOS)" ;
+  doap:shortdesc "Implementation of the mDoc data model according to ISO/IEC 18013-5." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Data Transfer (Android) — eudi-lib-android-iso18013-data-transfer
+<urn:uuid:36c001c7-af92-502e-9e0a-1aa2392a8777> a doap:Project ;
+  doap:name "mDoc Data Transfer (Android)" ;
+  doap:shortdesc "This library provides a set of classes to manage the transfer of documents in a EUDI ISO/IEC 18013-5 Android Wallet." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-iso18013-data-transfer> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:state "archived" ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Trust Manager (Android) — eudi-lib-jvm-trust-manager-kt
+<urn:uuid:889c938c-0ee9-5982-8c74-19e8b2079e4a> a doap:Project ;
+  doap:name "mDoc Trust Manager (Android)" ;
+  doap:shortdesc "This is a Kotlin library, targeting JVM, that performs trust validations according to the ISO/IEC 18013-5 (cert path, digest, signature, mso doctype matching." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-trust-manager-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:state "archived" ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Presentation Exchange (iOS) — eudi-lib-ios-presentation-exchange-swift
+<urn:uuid:f50c4fac-2c79-5da6-aef5-45d4c4691614> a doap:Project ;
+  doap:name "Presentation Exchange (iOS)" ;
+  doap:shortdesc "Implementation of DIF Presentation Exchange v2 specification in Swift." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-presentation-exchange-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:state "archived" ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VP protocols (iOS) — eudi-lib-ios-openid4vp-swift
+<urn:uuid:ea8d08c2-8405-51d0-afde-257fac052dce> a doap:Project ;
+  doap:name "OpenID4VP protocols (iOS)" ;
+  doap:shortdesc "Implementation of OpenID4VP protocols (wallet's role) in Swift." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-openid4vp-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# SD-JWT (iOS) — eudi-lib-sdjwt-swift
+<urn:uuid:50d95092-75cf-58f0-8d9f-b94f932c5374> a doap:Project ;
+  doap:name "SD-JWT (iOS)" ;
+  doap:shortdesc "SD-JWT library for creating and verifying SD-JWT in Swift." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-sdjwt-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Presentation Exchange (Android) — eudi-lib-jvm-presentation-exchange-kt
+<urn:uuid:b18a7465-e89a-555e-b213-77d95341faf5> a doap:Project ;
+  doap:name "Presentation Exchange (Android)" ;
+  doap:shortdesc "Implementation of DIF Presentation Exchange v2 specification in Kotlin." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-presentation-exchange-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:state "archived" ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VP protocols (Android) — eudi-lib-jvm-openid4vp-kt
+<urn:uuid:0dd68466-bc40-5c00-b165-0ccfee7ff13e> a doap:Project ;
+  doap:name "OpenID4VP protocols (Android)" ;
+  doap:shortdesc "Implementation of OpenID4VP protocols (wallet's role) in Kotlin." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# SD-JWT (Android) — eudi-lib-jvm-sdjwt-kt
+<urn:uuid:393b94b6-c8c6-5982-8b23-4445f71bb356> a doap:Project ;
+  doap:name "SD-JWT (Android)" ;
+  doap:shortdesc "SD-JWT library for creating and verifying SD-JWT in Kotlin." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VCI (iOS) — eudi-lib-ios-openid4vci-swift
+<urn:uuid:077f8162-087b-56d5-bbcd-61a82972aa7a> a doap:Project ;
+  doap:name "OpenID4VCI (iOS)" ;
+  doap:shortdesc "Implementation of credential management supporting the OpenID4VCI protocol." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-openid4vci-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VCI (Android) — eudi-lib-jvm-openid4vci-kt
+<urn:uuid:65951ae5-edf6-5926-b94d-22a9ea734589> a doap:Project ;
+  doap:name "OpenID4VCI (Android)" ;
+  doap:shortdesc "Implementation of credential management supporting the OpenID4VCI protocol." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vci-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Document Storage (iOS) — eudi-lib-ios-wallet-storage
+<urn:uuid:e3773ef3-e791-538b-ad41-c811a23de4f5> a doap:Project ;
+  doap:name "mDoc Document Storage (iOS)" ;
+  doap:shortdesc "Storage for keys and wallet documents." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-wallet-storage> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# mDoc Document Storage (Android) — eudi-lib-android-wallet-document-manager
+<urn:uuid:495251ef-b06c-5487-9f57-414fb940e6d6> a doap:Project ;
+  doap:name "mDoc Document Storage (Android)" ;
+  doap:shortdesc "This library provides a set of classes to manage documents and their cryptographic keys in a EUDI Android Wallet." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-document-manager> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:state "archived" ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Token Status List (Kotlin) — eudi-lib-kmp-statium
+<urn:uuid:5c94bcaa-9ef2-53ee-8369-e6a216015453> a doap:Project ;
+  doap:name "Token Status List (Kotlin)" ;
+  doap:shortdesc "Statium is a Kotlin multiplatform library supporting JVM and Android platforms. It implements the Token Status List Specification and allows callers to check the status of a \"Referenced Token\" as defined in the specification, effectively enabling applications to verify if tokens are valid, revoked or in other states." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-kmp-statium> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Token Status List (Swift) — eudi-lib-ios-statium-swift
+<urn:uuid:44923b2a-03e0-5f6a-9ec8-6dc308e09955> a doap:Project ;
+  doap:name "Token Status List (Swift)" ;
+  doap:shortdesc "Statium is a Swift library for iOS and macOS. It implements the Token Status List Specification and allows callers to check the status of a \"Referenced Token\" as defined in the specification, effectively enabling applications to verify if tokens are valid, revoked or in other states." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-statium-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI rQES CSC library (Kotlin) — eudi-lib-jvm-rqes-csc-kt
+<urn:uuid:edb88268-fc22-5534-80c4-ccb3b5e83933> a doap:Project ;
+  doap:name "EUDI rQES CSC library (Kotlin)" ;
+  doap:shortdesc "This is a Kotlin library targeting Android that supports the Cloud Signature Consortium API (version 2) protocol." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-rqes-csc-kt> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI rQES CSC library (Swift) — eudi-lib-ios-rqes-csc-swift
+<urn:uuid:227a50e2-6d34-559a-b6a2-c9e5d9f16c20> a doap:Project ;
+  doap:name "EUDI rQES CSC library (Swift)" ;
+  doap:shortdesc "This is a Swift library targeting iOS that supports the Cloud Signature Consortium API (version 2) protocol." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-rqes-csc-swift> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Remote Qualified Electronic Signature (RQES) Core library for Android — eudi-lib-android-rqes-core
+<urn:uuid:d98441b8-b459-50de-b670-95f66a57c201> a doap:Project ;
+  doap:name "EUDI Remote Qualified Electronic Signature (RQES) Core library for Android" ;
+  doap:shortdesc "This module provides the core functionality for the EUDI Wallet for Android, focusing on the Remote Qualified Electronic Signature (RQES) service." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-rqes-core> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Remote Qualified Electronic Signature (RQES) Core library for iOS — eudi-lib-ios-rqes-kit
+<urn:uuid:b1b2e989-ec0a-5735-9acc-62a43161ead3> a doap:Project ;
+  doap:name "EUDI Remote Qualified Electronic Signature (RQES) Core library for iOS" ;
+  doap:shortdesc "This module provides the core functionality for the EUDI Wallet for iOS, focusing on the Remote Qualified Electronic Signature (RQES) service." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-rqes-kit> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Remote Qualified Electronic Signature (RQES) UI library for Android — eudi-lib-android-rqes-ui
+<urn:uuid:005b5dbd-41f1-5b43-a9da-54f84b572a97> a doap:Project ;
+  doap:name "EUDI Remote Qualified Electronic Signature (RQES) UI library for Android" ;
+  doap:shortdesc "This module provides the core and UI functionality for the EUDI Wallet for Android implementation, focusing on the Remote Qualified Electronic Signature (RQES) service." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-rqes-ui> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Remote Qualified Electronic Signature (RQES) UI library for iOS — eudi-lib-ios-rqes-ui
+<urn:uuid:5d1a86f0-fcba-5d24-b211-f7b058a61331> a doap:Project ;
+  doap:name "EUDI Remote Qualified Electronic Signature (RQES) UI library for iOS" ;
+  doap:shortdesc "This package provides the core and UI functionality for the EUDI Wallet for iOS implementation, focusing on the Remote Qualified Electronic Signature (RQES) service." ;
+  doap:programming-language "Swift" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-ios-rqes-ui> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+
+# ---------------------------------------------------------------------------
+# EUDI Wallet mobile native applications
+# ---------------------------------------------------------------------------
+
+# Wallet UI App (Android) — eudi-app-android-wallet-ui
+<urn:uuid:84f7a784-13a3-5eac-8862-b65221a4103a> a doap:Project ;
+  doap:name "Wallet UI App (Android)" ;
+  doap:shortdesc "Implementation of Wallet UI App for Android. Currently, it includes a demo App, demonstrating the following capabilities: Proximity presentation, Same-device Online Presentation and Issuance of PID and mDL." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "EUPL-1.2" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Wallet UI App (iOS) — eudi-app-ios-wallet-ui
+<urn:uuid:ec9b66db-602d-5e33-b829-9abbac4c6dfd> a doap:Project ;
+  doap:name "Wallet UI App (iOS)" ;
+  doap:shortdesc "Implementation of Wallet UI App for iOS. Currently, it includes a demo App, demonstrating the following capabilities: Proximity presentation, Same-device Online Presentation and Issuance of PID and mDL." ;
+  doap:programming-language "Swift" ;
+  doap:license "EUPL-1.2" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-app-ios-wallet-ui> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+
+# ---------------------------------------------------------------------------
+# Verifier Apps and Services
+# ---------------------------------------------------------------------------
+
+# Web Verifier — eudi-web-verifier
+<urn:uuid:0ed33819-4b3a-5361-870d-66dd7ffdd525> a doap:Project ;
+  doap:name "Web Verifier" ;
+  doap:shortdesc "Demo Web Verifier UI application (Frontend) that acts as a Verifier/RP trusted endpoint." ;
+  doap:programming-language "TypeScript" ;
+  doap:license "Apache-2.0" ;
+  doap:homepage <https://verifier.eudiw.dev> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-web-verifier> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# RESTful API (web-services) — eudi-srv-verifier-endpoint
+<urn:uuid:33a7a8ea-a1a6-5b81-a25c-5cb6dd8ce774> a doap:Project ;
+  doap:name "RESTful API (web-services)" ;
+  doap:shortdesc "Demo Web Verifier application (Backend RESTful service) that acts as a Verifier/RP trusted endpoint." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-verifier-endpoint> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Relying Party Registration — eudi-srv-web-relyingparty-registration-py
+<urn:uuid:3e33e555-ae60-5c4d-a92e-552cd5f6d945> a doap:Project ;
+  doap:name "Relying Party Registration" ;
+  doap:shortdesc "Demo Registration Site for a Relying Party under a specific IACA, providing demo certificates for OpenID4VP flow." ;
+  doap:programming-language "Python" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-relyingparty-registration-py> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Proximity Verifier UI App — eudi-app-multiplatform-verifier-ui
+<urn:uuid:485d524e-e45d-53c0-98a0-725b7c87c12d> a doap:Project ;
+  doap:name "Proximity Verifier UI App" ;
+  doap:shortdesc "Demo Proximity Verifier application." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "EUPL-1.2" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-app-multiplatform-verifier-ui> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Proximity Verifier Core — eudi-lib-android-verifier-core
+<urn:uuid:b58cbf91-9cc9-510d-86d7-8e3bc10fcdf6> a doap:Project ;
+  doap:name "Proximity Verifier Core" ;
+  doap:shortdesc "Proximity Verifier core libraries." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-android-verifier-core> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+
+# ---------------------------------------------------------------------------
+# Issuing Apps and Services
+# ---------------------------------------------------------------------------
+
+# OpenID4VCI issuer (Python) — eudi-srv-web-issuing-eudiw-py
+<urn:uuid:9df38137-8c68-58c0-bafe-11a70889195d> a doap:Project ;
+  doap:name "OpenID4VCI issuer (Python)" ;
+  doap:shortdesc "An implementation of a credential issuing service, according to OpenID4VCI, in Python." ;
+  doap:programming-language "Python" ;
+  doap:license "Apache-2.0" ;
+  doap:homepage <https://issuer.eudiw.dev/> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-issuing-eudiw-py> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VCI issuer (Kotlin) — eudi-srv-pid-issuer
+<urn:uuid:c175b6f1-a9fc-528f-8bd9-6c719f2f4d2b> a doap:Project ;
+  doap:name "OpenID4VCI issuer (Kotlin)" ;
+  doap:shortdesc "An implementation of a credential issuing service, according to OpenID4VCI, in Kotlin." ;
+  doap:programming-language "Kotlin" ;
+  doap:license "Apache-2.0" ;
+  doap:homepage <https://issuer-backend.eudiw.dev/> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-pid-issuer> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# OpenID4VCI issuer frontend (Python) — eudi-srv-web-issuing-frontend-eudiw-py
+<urn:uuid:21b6b6a4-8762-5433-8cb1-f5d7aa41d95a> a doap:Project ;
+  doap:name "OpenID4VCI issuer frontend (Python)" ;
+  doap:shortdesc "An implementation of frontend for the credential issuing service, according to OpenID4VCI 1.0, in Python." ;
+  doap:programming-language "Python" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-issuing-frontend-eudiw-py> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# Status List API of Issuer — eudi-srv-statuslist-py
+<urn:uuid:4f782484-7343-507c-a012-b5fa564da987> a doap:Project ;
+  doap:name "Status List API of Issuer" ;
+  doap:shortdesc "An implementation of a Python library designed to issue and manage revocation status using Attestation Status Lists and Attestation Revocation Lists." ;
+  doap:programming-language "Python" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-statuslist-py> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+
+# ---------------------------------------------------------------------------
+# Signing Apps and Services
+# ---------------------------------------------------------------------------
+
+# TrustProvider Signer — eudi-srv-web-trustprovider-signer-java
+<urn:uuid:79ebff75-3f9e-5470-a0f6-9471618a61f7> a doap:Project ;
+  doap:name "TrustProvider Signer" ;
+  doap:shortdesc "The TrustProvider Signer is a remote signing service provider and client. It can be accessed using the EUDI Wallet through OpenID4VP presentation of the PID." ;
+  doap:programming-language "Java" ;
+  doap:license "Apache-2.0" ;
+  doap:homepage <https://trustprovider.signer.eudiw.dev/tester> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-trustprovider-signer-java> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Wallet-driven signer QTSP — eudi-srv-web-walletdriven-rpcentric-signer-qtsp-java
+<urn:uuid:524bf519-2bac-5b8e-a4b8-060ff27d1cd1> a doap:Project ;
+  doap:name "EUDI Wallet-driven signer QTSP" ;
+  doap:shortdesc "Implementation of a wallet-driven QTSP for the remote Qualified Electronic Signature component of the EUDI Wallet. The QTSP provides endpoints based on the CSC API v2.0 specification and supports authentication via OpenID4VP." ;
+  doap:programming-language "Java" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-walletdriven-rpcentric-signer-qtsp-java> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# EUDI Wallet-driven external SCA — eudi-srv-web-walletdriven-signer-external-sca-java
+<urn:uuid:0232c771-db51-5ef8-b1b5-a1f938da8fd6> a doap:Project ;
+  doap:name "EUDI Wallet-driven external SCA" ;
+  doap:shortdesc "Implementation of a wallet-driven SCA for the remote Qualified Electronic Signature component of the EUDI Wallet. The SCA provides endpoints that allow the calculation of the hash value of a document and obtain the signed document given the signature value." ;
+  doap:programming-language "Java" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-walletdriven-signer-external-sca-java> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# RP Centric rQES SCA — eudi-srv-web-rpcentric-signer-sca-java
+<urn:uuid:71b44b81-aee2-51a3-a1c7-cf7b0d8672d5> a doap:Project ;
+  doap:name "RP Centric rQES SCA" ;
+  doap:shortdesc "This is a REST API server implementing the RP-centric SCA for the remote Qualified Electronic Signature (rQES) component of the EUDI Wallet." ;
+  doap:programming-language "Java" ;
+  doap:license "Apache-2.0" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-srv-web-rpcentric-signer-sca-java> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+# A library for PDF manipulation — eudi-lib-podofo
+<urn:uuid:b6afcd5b-799c-5e22-9ea2-9116968d979c> a doap:Project ;
+  doap:name "A library for PDF manipulation" ;
+  doap:shortdesc "A library for PDF manipulation based on PoDoFo (C++ 17 library) targeting iOS and Android platforms." ;
+  doap:programming-language "C++" ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-lib-podofo> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .
+
+
+# ---------------------------------------------------------------------------
+# Other Demo Apps
+# ---------------------------------------------------------------------------
+
+# Recruitment Service Demo — eudi-web-recruitment-service-demo
+<urn:uuid:95f472a5-1369-510a-867b-cbe3424e414c> a doap:Project ;
+  doap:name "Recruitment Service Demo" ;
+  doap:shortdesc "A demo recruitment service to showcase the utilisation of the EUDI Wallet in a ‘Cross-Border Recruitment’ business scenario." ;
+  doap:programming-language "TypeScript" ;
+  doap:license "Apache-2.0" ;
+  doap:homepage <https://dev.recruitment.demo.eudiw.dev> ;
+  doap:repository <https://github.com/eu-digital-identity-wallet/eudi-web-recruitment-service-demo> ;
+  doap:implements <https://eudi.dev/latest/> ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:source <https://docs.eudi.dev/latest/reference-implementation/repositories-list/> .

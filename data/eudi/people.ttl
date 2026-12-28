@@ -1,0 +1,282 @@
+# Contributors to the EU Digital Identity Wallet Architecture and Reference
+# Framework (ARF).
+#
+# Source: the GitHub contributors graph linked from the ARF README as its
+# authors list — https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/graphs/contributors
+# (API snapshot 2026-12-28; 35 accounts, the github-actions bot excluded).
+# Names, GitHub handles, numeric account ids, avatars and personal sites are
+# from the public GitHub profiles at the snapshot.
+#
+# Four accounts already have a catalog person identity in data/identities.json
+# and keep that urn:uuid:
+#   - Paolo De Rosa (github:paolo-de-rosa, W3C person 144124)
+#   - Emil Lundberg (github:emlun, W3C person 102508)
+#   - Oliver Terbu (github:awoie, W3C person 110059)
+#   - Nikos Fotiou (github:nikosft): matched manually by the exact name, the
+#     AUEB affiliation in his W3C record and the same AUEB role in his GitHub
+#     bio; his W3C entry did not list the GitHub account yet.
+# New people use UUIDv5 (URL namespace) of `eudi:person:<login lowercased>`.
+# Where a GitHub profile names an organisation that exists in
+# organizations.ttl, ex:affiliation links to it.
+#
+# The ARF links every person here as dcterms:creator; this credits the
+# contributors listed by the ARF project, not an editorial byline.
+#
+# Seeded with `devbox run seed -- static` or `devbox run seed -- eudi`.
+
+@prefix ex: <http://example.org#> .
+
+# Daniel Fett (@danielfett)
+<urn:uuid:27f166ea-a470-5d10-a2c0-3b8b715e2908> a ex:Person ;
+  ex:name "Daniel Fett" ;
+  ex:siloId "github:89476" ;
+  ex:siloUsername "github:danielfett" ;
+  ex:logo <https://avatars.githubusercontent.com/u/89476?v=4> ;
+  ex:landingPage <https://danielfett.de/> .
+
+# David Bakker (@david-bakker)
+<urn:uuid:89ea28ae-9aaa-5b64-8d27-2d8a82030fed> a ex:Person ;
+  ex:name "David Bakker" ;
+  ex:siloId "github:75264147" ;
+  ex:siloUsername "github:david-bakker" ;
+  ex:logo <https://avatars.githubusercontent.com/u/75264147?v=4> .
+
+# Dimitrios Georgiou (@digeorgi)
+<urn:uuid:11c4d6ef-8575-5c98-aec7-f5abf6fbc426> a ex:Person ;
+  ex:name "Dimitrios Georgiou" ;
+  ex:siloId "github:6976918" ;
+  ex:siloUsername "github:digeorgi" ;
+  ex:logo <https://avatars.githubusercontent.com/u/6976918?v=4> .
+
+# Emil Lundberg (@emlun) (matches W3C identity)
+<urn:uuid:3012e227-5b52-450b-b4fc-3dcebaaeea12> a ex:Person ;
+  ex:name "Emil Lundberg" ;
+  ex:siloId "github:1367758" , "urn:w3c:person:102508" ;
+  ex:siloUsername "github:emlun" ;
+  ex:landingPage <https://emlun.se> .
+
+# Emmanuel Ferdman (@emmanuel-ferdman)
+<urn:uuid:2341136f-ed60-5975-a0fb-b5365ba5e8b3> a ex:Person ;
+  ex:name "Emmanuel Ferdman" ;
+  ex:siloId "github:35470921" ;
+  ex:siloUsername "github:emmanuel-ferdman" ;
+  ex:logo <https://avatars.githubusercontent.com/u/35470921?v=4> .
+
+# Erwin Nieuwlaar (@Nieuwlaar)
+<urn:uuid:416798c5-734f-578d-ab83-d25ab9bccd6e> a ex:Person ;
+  ex:name "Erwin Nieuwlaar" ;
+  ex:siloId "github:34306523" ;
+  ex:siloUsername "github:Nieuwlaar" ;
+  ex:logo <https://avatars.githubusercontent.com/u/34306523?v=4> .
+
+# Este250 (@Este250)
+<urn:uuid:97247084-443e-5899-a4ff-d809c84dc729> a ex:Person ;
+  ex:name "Este250" ;
+  ex:siloId "github:93292665" ;
+  ex:siloUsername "github:Este250" ;
+  ex:logo <https://avatars.githubusercontent.com/u/93292665?v=4> .
+
+# Francesco Persico (@francescopersico)
+<urn:uuid:1e29e3c8-219d-5eb6-af42-b282f12cd969> a ex:Person ;
+  ex:name "Francesco Persico" ;
+  ex:siloId "github:15610456" ;
+  ex:siloUsername "github:francescopersico" ;
+  ex:logo <https://avatars.githubusercontent.com/u/15610456?v=4> .
+
+# Gatis (@unknovs)
+<urn:uuid:f0a6f1f7-9c81-5aea-b513-840e524a8bb9> a ex:Person ;
+  ex:name "Gatis" ;
+  ex:siloId "github:111489184" ;
+  ex:siloUsername "github:unknovs" ;
+  ex:logo <https://avatars.githubusercontent.com/u/111489184?v=4> .
+
+# Harri Honko (@HarriHonko)
+<urn:uuid:feddc067-5403-549b-aed2-4cee617a1d7b> a ex:Person ;
+  ex:name "Harri Honko" ;
+  ex:siloId "github:11028697" ;
+  ex:siloUsername "github:HarriHonko" ;
+  ex:logo <https://avatars.githubusercontent.com/u/11028697?v=4> ;
+  ex:landingPage <https://recceid.com> .
+
+# Jan Tiedemann (@jantdm)
+<urn:uuid:6fba3505-1595-57ed-99a3-2e41701c9b95> a ex:Person ;
+  ex:name "Jan Tiedemann" ;
+  ex:siloId "github:1919233" ;
+  ex:siloUsername "github:jantdm" ;
+  ex:logo <https://avatars.githubusercontent.com/u/1919233?v=4> .
+
+# Joel Posti (@joelposti)
+<urn:uuid:2df7284b-51e0-5f7a-9c7e-af7c50efcbb4> a ex:Person ;
+  ex:name "Joel Posti" ;
+  ex:siloId "github:2562206" ;
+  ex:siloUsername "github:joelposti" ;
+  ex:logo <https://avatars.githubusercontent.com/u/2562206?v=4> .
+
+# John Paul Otim (@jhnplotim)
+<urn:uuid:7515ac7d-4a38-5bde-a871-cf0365689ad6> a ex:Person ;
+  ex:name "John Paul Otim" ;
+  ex:siloId "github:3297681" ;
+  ex:siloUsername "github:jhnplotim" ;
+  ex:logo <https://avatars.githubusercontent.com/u/3297681?v=4> .
+
+# José Pina Miranda (@pinamiranda)
+<urn:uuid:edb2e6cc-2b67-5754-aa1e-ad7622cb2aa4> a ex:Person ;
+  ex:name "José Pina Miranda" ;
+  ex:siloId "github:10962820" ;
+  ex:siloUsername "github:pinamiranda" ;
+  ex:logo <https://avatars.githubusercontent.com/u/10962820?v=4> ;
+  ex:landingPage <https://www.devisefutures.com> .
+
+# Julian Dreissig (@thirtified)
+<urn:uuid:0767bedc-e6e9-5445-844e-93cf83937476> a ex:Person ;
+  ex:name "Julian Dreissig" ;
+  ex:siloId "github:818580" ;
+  ex:siloUsername "github:thirtified" ;
+  ex:logo <https://avatars.githubusercontent.com/u/818580?v=4> .
+
+# ktam9975 (@ktam9975)
+<urn:uuid:9ee6fe43-9bbc-5a46-a69b-9408cee01d77> a ex:Person ;
+  ex:name "ktam9975" ;
+  ex:siloId "github:94120470" ;
+  ex:siloUsername "github:ktam9975" ;
+  ex:logo <https://avatars.githubusercontent.com/u/94120470?v=4> .
+
+# Leo (@libremente)
+<urn:uuid:d2336ec4-9b34-5ddd-b22c-21db3c71744a> a ex:Person ;
+  ex:name "Leo" ;
+  ex:siloId "github:25111463" ;
+  ex:siloUsername "github:libremente" ;
+  ex:logo <https://avatars.githubusercontent.com/u/25111463?v=4> ;
+  ex:affiliation <https://github.com/eu-digital-identity-wallet> .
+
+# madisehastu (@madisehastu)
+<urn:uuid:7d956335-d96c-50e3-ae5d-72f263e57322> a ex:Person ;
+  ex:name "madisehastu" ;
+  ex:siloId "github:66207049" ;
+  ex:siloUsername "github:madisehastu" ;
+  ex:logo <https://avatars.githubusercontent.com/u/66207049?v=4> .
+
+# Martin Juell (@mjuell)
+<urn:uuid:acb9c198-a206-5b74-97e4-977ea839e69c> a ex:Person ;
+  ex:name "Martin Juell" ;
+  ex:siloId "github:185810" ;
+  ex:siloUsername "github:mjuell" ;
+  ex:logo <https://avatars.githubusercontent.com/u/185810?v=4> .
+
+# Mat Ford (@madofo)
+<urn:uuid:8abc13db-c0ec-5fad-92fb-706eb9847567> a ex:Person ;
+  ex:name "Mat Ford" ;
+  ex:siloId "github:3695437" ;
+  ex:siloUsername "github:madofo" ;
+  ex:logo <https://avatars.githubusercontent.com/u/3695437?v=4> .
+
+# Michalis Giakkoupis (@mgiakkou)
+<urn:uuid:2d926eec-22ee-56e2-bb0e-f25314256998> a ex:Person ;
+  ex:name "Michalis Giakkoupis" ;
+  ex:siloId "github:128035176" ;
+  ex:siloUsername "github:mgiakkou" ;
+  ex:logo <https://avatars.githubusercontent.com/u/128035176?v=4> .
+
+# Nikos Fotiou (@nikosft) (matches W3C name+affiliation identity)
+<urn:uuid:b3d3b931-cabf-42fc-be21-d91085dfbb57> a ex:Person ;
+  ex:name "Nikos Fotiou" ;
+  ex:siloId "github:2550499" , "urn:w3c:person:121917" ;
+  ex:siloUsername "github:nikosft" ;
+  ex:logo <https://avatars.githubusercontent.com/u/2550499?v=4> ;
+  ex:landingPage <https://www.fotiou.gr> .
+
+# Oliver Terbu (@awoie) (matches W3C identity)
+<urn:uuid:1be1d495-54e4-46b4-bda9-d112669047a4> a ex:Person ;
+  ex:name "Oliver Terbu" ;
+  ex:siloId "github:43441584" , "urn:w3c:person:110059" ;
+  ex:siloUsername "github:awoie" .
+
+# Paolo De Rosa (@paolo-de-rosa) (matches W3C identity)
+<urn:uuid:1eafcac4-9fbc-4c2c-a840-deb6d0c7ac6d> a ex:Person ;
+  ex:name "Paolo De Rosa" ;
+  ex:siloId "github:569002" , "urn:w3c:person:144124" ;
+  ex:siloUsername "github:paolo-de-rosa" ;
+  ex:landingPage <https://paoloderosa.eu> ;
+  ex:affiliation <https://commission.europa.eu/> .
+
+# Paul Hin (@phin10)
+<urn:uuid:1d6ace6d-a2e4-538f-a5ef-6244b3731700> a ex:Person ;
+  ex:name "Paul Hin" ;
+  ex:siloId "github:169948328" ;
+  ex:siloUsername "github:phin10" ;
+  ex:logo <https://avatars.githubusercontent.com/u/169948328?v=4> .
+
+# Paul van Brouwershaven (@vanbroup)
+<urn:uuid:3bf1d8be-41b9-5263-ae74-6d0fbdf0b44e> a ex:Person ;
+  ex:name "Paul van Brouwershaven" ;
+  ex:siloId "github:722070" ;
+  ex:siloUsername "github:vanbroup" ;
+  ex:logo <https://avatars.githubusercontent.com/u/722070?v=4> ;
+  ex:landingPage <https://paul.vanbrouwershaven.com> .
+
+# Sascha Block (@Sascha-Block)
+<urn:uuid:b40c7345-5750-5f35-97b6-88e30f3eeea1> a ex:Person ;
+  ex:name "Sascha Block" ;
+  ex:siloId "github:58812591" ;
+  ex:siloUsername "github:Sascha-Block" ;
+  ex:logo <https://avatars.githubusercontent.com/u/58812591?v=4> ;
+  ex:landingPage <https://rock-the-prototype.com> .
+
+# Stavros Kounis (@skounis)
+<urn:uuid:9d8b7224-a323-53ec-9fca-1ab4a4d1803f> a ex:Person ;
+  ex:name "Stavros Kounis" ;
+  ex:siloId "github:690575" ;
+  ex:siloUsername "github:skounis" ;
+  ex:logo <https://avatars.githubusercontent.com/u/690575?v=4> ;
+  ex:landingPage <https://shell.koun.is/> ;
+  ex:affiliation <https://commission.europa.eu/> .
+
+# Stefan More (@stefanmore)
+<urn:uuid:35af4259-aee4-58e9-ac33-eeceb8e45e77> a ex:Person ;
+  ex:name "Stefan More" ;
+  ex:siloId "github:15078652" ;
+  ex:siloUsername "github:stefanmore" ;
+  ex:logo <https://avatars.githubusercontent.com/u/15078652?v=4> ;
+  ex:landingPage <https://more.systems/ac> .
+
+# thodoris (@thodoris)
+<urn:uuid:50f3b18e-ae28-5dfc-bc11-ef0c650a1cdf> a ex:Person ;
+  ex:name "thodoris" ;
+  ex:siloId "github:1535619" ;
+  ex:siloUsername "github:thodoris" ;
+  ex:logo <https://avatars.githubusercontent.com/u/1535619?v=4> .
+
+# Tim Bouma (@trbouma)
+<urn:uuid:6d3f4e1c-b770-5100-b811-17116885d3be> a ex:Person ;
+  ex:name "Tim Bouma" ;
+  ex:siloId "github:12282252" ;
+  ex:siloUsername "github:trbouma" ;
+  ex:logo <https://avatars.githubusercontent.com/u/12282252?v=4> .
+
+# Tobias Heinze (@Tobix99)
+<urn:uuid:d1673ee9-8772-51d7-bb26-c3d687db410c> a ex:Person ;
+  ex:name "Tobias Heinze" ;
+  ex:siloId "github:22603015" ;
+  ex:siloUsername "github:Tobix99" ;
+  ex:logo <https://avatars.githubusercontent.com/u/22603015?v=4> .
+
+# Tomasz Mielnicki (@tmielnicki)
+<urn:uuid:67d89ad5-86a8-58c6-847a-2571e06f7a1e> a ex:Person ;
+  ex:name "Tomasz Mielnicki" ;
+  ex:siloId "github:69679731" ;
+  ex:siloUsername "github:tmielnicki" ;
+  ex:logo <https://avatars.githubusercontent.com/u/69679731?v=4> .
+
+# toonn (@toonn)
+<urn:uuid:56284628-f444-559a-8bcd-cbcc86e064b3> a ex:Person ;
+  ex:name "toonn" ;
+  ex:siloId "github:1486805" ;
+  ex:siloUsername "github:toonn" ;
+  ex:logo <https://avatars.githubusercontent.com/u/1486805?v=4> .
+
+# vkanellopoulos (@vkanellopoulos)
+<urn:uuid:914b94bd-8e26-5de2-ba4a-0cd06269a176> a ex:Person ;
+  ex:name "vkanellopoulos" ;
+  ex:siloId "github:128711815" ;
+  ex:siloUsername "github:vkanellopoulos" ;
+  ex:logo <https://avatars.githubusercontent.com/u/128711815?v=4> .

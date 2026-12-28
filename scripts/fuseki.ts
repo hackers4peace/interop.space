@@ -24,6 +24,7 @@
 //   devbox run seed -- development w3c
 //   devbox run seed -- fedidb
 //   devbox run seed -- linkml
+//   devbox run seed -- eudi
 //   devbox run seed -- apache
 //   devbox run seed -- data/nlnet.ttl
 //   devbox run seed -- production ietf data/nlnet.ttl
@@ -101,6 +102,17 @@ const LINKML_SEED_FILES = [
   'data/linkml/events.ttl',
   'data/linkml/software.ttl',
 ]
+// EUDI is curated-only: the directory has no .nq stage files, so it cannot be
+// selected by a stage group. Listing the files gives `seed -- eudi`.
+const EUDI_SEED_FILES = [
+  'data/eudi/organizations.ttl',
+  'data/eudi/groups.ttl',
+  'data/eudi/specs.ttl',
+  'data/eudi/software.ttl',
+  'data/eudi/people.ttl',
+  'data/eudi/ewc-specs.ttl',
+  'data/eudi/ewc-conformance.ttl',
+]
 // Apache is both a stage group (`data/dump/apache/*.nq`) and a curated
 // directory. The curated events identify cities by Wikidata entity IRIs; the
 // `apache` target also adds the Wikidata location descriptions when dumped.
@@ -131,6 +143,7 @@ const STATIC_SEED_FILES = [
   'data/matrix/software.ttl',
   'data/matrix/deployments.ttl',
   ...LINKML_SEED_FILES,
+  ...EUDI_SEED_FILES,
   ...APACHE_SEED_FILES,
   ...SOLID_SEED_FILES,
   PUBLICATION_SEED_FILE,
@@ -147,6 +160,7 @@ seed targets (default: all):
   fedidb   only the generated data/fedidb/*.nq files
   localfirst  only the generated data/localfirst/*.nq files
   linkml   only the curated data/linkml/*.ttl files
+  eudi     only the curated data/eudi/*.ttl files
   apache   curated data/apache/*.ttl, data/dump/apache/*.nq and Wikidata locations when dumped
   publications  data/publications.ttl plus its Solid specification records
   <group>  one stage group under data/dump (w3c, ietf, cross, ...)
@@ -245,6 +259,8 @@ function resolveTargets(targets: string[]): string[] {
       PUBLICATION_SEED_FILES.forEach(add)
     } else if (target === 'linkml') {
       LINKML_SEED_FILES.forEach(add)
+    } else if (target === 'eudi') {
+      EUDI_SEED_FILES.forEach(add)
     } else if (target === 'apache') {
       // Keep the stage-group meaning of `apache` and add the curated files.
       // The dump is optional here, so a curated-only checkout still works.
@@ -292,7 +308,7 @@ function resolveTargets(targets: string[]): string[] {
     } else {
       const path = isAbsolute(target) ? target : join(ROOT, target)
       if (!existsSync(path)) {
-        const known = [...groups, 'apache', 'fedidb', 'localfirst', 'linkml', 'publications', 'static', 'all'].join(', ')
+        const known = [...groups, 'apache', 'fedidb', 'localfirst', 'linkml', 'eudi', 'publications', 'static', 'all'].join(', ')
         throw new UsageError(
           `unknown seed target "${target}"; use ${known}, a stage group or a data/**/*.ttl / data/dump/*/*.nq / data/fedidb/*.nq / data/localfirst/*.nq path (environments are development and production)`,
         )

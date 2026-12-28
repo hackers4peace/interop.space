@@ -332,5 +332,67 @@
         ]
       }
     ]
+  },
+  {
+    "id": "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home",
+    "name": "EU Digital Identity Wallet (EUDI)",
+    "website": "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home",
+    "logo": "/logos/eudi.svg",
+    "sections": [
+      {
+        "kind": "chips",
+        "title": "Focus",
+        "items": [
+          {
+            "label": "Digital identity"
+          },
+          {
+            "label": "Digital wallets"
+          },
+          {
+            "label": "Verifiable credentials"
+          },
+          {
+            "label": "eIDAS"
+          }
+        ]
+      },
+      {
+        "kind": "cards",
+        "title": "Large Scale Pilots",
+        "items": [
+          {
+            "name": "APTITUDE",
+            "url": "https://aptitude.digital-identity-wallet.eu/",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-aptitude.svg"
+          },
+          {
+            "name": "WE BUILD Consortium",
+            "url": "https://www.webuildconsortium.eu/",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-webuild.svg"
+          },
+          {
+            "name": "POTENTIAL",
+            "url": "https://www.digital-identity-wallet.eu/",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-potential.svg"
+          },
+          {
+            "name": "Digital Credentials for Europe (DC4EU)",
+            "url": "https://www.dc4eu.eu/",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-dc4eu.svg"
+          },
+          {
+            "name": "NOBID Consortium",
+            "url": "https://www.nobidconsortium.com/",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-nobid.svg"
+          },
+          {
+            "name": "EU Digital Wallet Consortium (EWC)",
+            "url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/920064565/LSP-EWC",
+            "logo": "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/694487738/logo-home-ewc.svg"
+          }
+        ]
+      }
+    ]
   }
 ]

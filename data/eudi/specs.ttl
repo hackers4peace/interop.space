@@ -1,0 +1,262 @@
+# EU Digital Identity Wallet specifications.
+#
+# Curated snapshot of the Architecture and Reference Framework (ARF v3.0.0)
+# and the 14 European Commission technical specifications (TS01-TS14) that
+# accompany it. There is no workflow for this directory; the records are
+# reviewed and seeded with the rest of the curated data.
+#
+# Sources:
+#   https://ec.europa.eu/digital-building-blocks/sites/display/EUDIGITALIDENTITYWALLET/Technical+Specifications
+#   https://eudi.dev/latest/
+#   https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework
+#   https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/README.md
+# Snapshot: 2026-12-28.
+#
+# The ARF subject is the versionless latest rendering on eudi.dev; bibo:status
+# carries the release tag v3.0.0 (published 23 July 2026). The TS subjects are
+# their ARF technical-specification pages; the normative document text lives
+# in the standards and technical specifications repository and dcterms:source
+# points at that Markdown file. Versions and dates in bibo:status and
+# dcterms:date come from each document's versioning table.
+#
+# The ARF README points readers to the GitHub contributors graph for its
+# authors. Those GitHub accounts are the catalog's EUDI people; they are linked
+# as dcterms:creator of the ARF (contribution credit, not an editorial byline).
+# The TS documents name no individual authors and are published by the
+# European Commission, so they carry dcterms:publisher only.
+#
+# Seeded with `devbox run seed -- static` or `devbox run seed -- eudi`.
+
+@prefix ex: <http://example.org#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+
+<https://eudi.dev/latest/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Architecture and Reference Framework for the EU Digital Identity Wallet" ;
+  ex:shortname "eudi-arf" ;
+  ex:landingPage <https://eudi.dev/latest/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "v3.0.0" ;
+  dcterms:date "23 July 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework> ;
+  ex:source <https://eudi.dev/latest/> ;
+  dcterms:creator
+    <urn:uuid:1eafcac4-9fbc-4c2c-a840-deb6d0c7ac6d>, # Paolo De Rosa
+    <urn:uuid:9d8b7224-a323-53ec-9fca-1ab4a4d1803f>, # Stavros Kounis
+    <urn:uuid:67d89ad5-86a8-58c6-847a-2571e06f7a1e>, # Tomasz Mielnicki
+    <urn:uuid:1d6ace6d-a2e4-538f-a5ef-6244b3731700>, # Paul Hin
+    <urn:uuid:2df7284b-51e0-5f7a-9c7e-af7c50efcbb4>, # Joel Posti
+    <urn:uuid:feddc067-5403-549b-aed2-4cee617a1d7b>, # Harri Honko
+    <urn:uuid:56284628-f444-559a-8bcd-cbcc86e064b3>, # toonn
+    <urn:uuid:11c4d6ef-8575-5c98-aec7-f5abf6fbc426>, # Dimitrios Georgiou
+    <urn:uuid:edb2e6cc-2b67-5754-aa1e-ad7622cb2aa4>, # José Pina Miranda
+    <urn:uuid:89ea28ae-9aaa-5b64-8d27-2d8a82030fed>, # David Bakker
+    <urn:uuid:b3d3b931-cabf-42fc-be21-d91085dfbb57>, # Nikos Fotiou
+    <urn:uuid:3012e227-5b52-450b-b4fc-3dcebaaeea12>, # Emil Lundberg
+    <urn:uuid:2d926eec-22ee-56e2-bb0e-f25314256998>, # Michalis Giakkoupis
+    <urn:uuid:d2336ec4-9b34-5ddd-b22c-21db3c71744a>, # Leo
+    <urn:uuid:7d956335-d96c-50e3-ae5d-72f263e57322>, # madisehastu
+    <urn:uuid:50f3b18e-ae28-5dfc-bc11-ef0c650a1cdf>, # thodoris
+    <urn:uuid:914b94bd-8e26-5de2-ba4a-0cd06269a176>, # vkanellopoulos
+    <urn:uuid:27f166ea-a470-5d10-a2c0-3b8b715e2908>, # Daniel Fett
+    <urn:uuid:97247084-443e-5899-a4ff-d809c84dc729>, # Este250
+    <urn:uuid:1be1d495-54e4-46b4-bda9-d112669047a4>, # Oliver Terbu
+    <urn:uuid:2341136f-ed60-5975-a0fb-b5365ba5e8b3>, # Emmanuel Ferdman
+    <urn:uuid:416798c5-734f-578d-ab83-d25ab9bccd6e>, # Erwin Nieuwlaar
+    <urn:uuid:1e29e3c8-219d-5eb6-af42-b282f12cd969>, # Francesco Persico
+    <urn:uuid:f0a6f1f7-9c81-5aea-b513-840e524a8bb9>, # Gatis
+    <urn:uuid:6fba3505-1595-57ed-99a3-2e41701c9b95>, # Jan Tiedemann
+    <urn:uuid:7515ac7d-4a38-5bde-a871-cf0365689ad6>, # John Paul Otim
+    <urn:uuid:0767bedc-e6e9-5445-844e-93cf83937476>, # Julian Dreissig
+    <urn:uuid:acb9c198-a206-5b74-97e4-977ea839e69c>, # Martin Juell
+    <urn:uuid:8abc13db-c0ec-5fad-92fb-706eb9847567>, # Mat Ford
+    <urn:uuid:3bf1d8be-41b9-5263-ae74-6d0fbdf0b44e>, # Paul van Brouwershaven
+    <urn:uuid:b40c7345-5750-5f35-97b6-88e30f3eeea1>, # Sascha Block
+    <urn:uuid:35af4259-aee4-58e9-ac33-eeceb8e45e77>, # Stefan More
+    <urn:uuid:d1673ee9-8772-51d7-bb26-c3d687db410c>, # Tobias Heinze
+    <urn:uuid:9ee6fe43-9bbc-5a46-a69b-9408cee01d77>, # ktam9975
+    <urn:uuid:6d3f4e1c-b770-5100-b811-17116885d3be> . # Tim Bouma
+
+# TS01 - Specification of EUDI Wallet Trust Mark
+<https://eudi.dev/latest/technical-specifications/ts1-eudi-wallet-trust-mark/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of EUDI Wallet Trust Mark" ;
+  ex:shortname "eudi-ts01" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts1-eudi-wallet-trust-mark/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.2" ;
+  dcterms:date "3 June 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts1-eudi-wallet-trust-mark.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts1-eudi-wallet-trust-mark/> .
+
+# TS02 - Specification of systems enabling the notification and subsequent publication of Provider information
+<https://eudi.dev/latest/technical-specifications/ts2-notification-publication-provider-information/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of systems enabling the notification and subsequent publication of Provider information" ;
+  ex:shortname "eudi-ts02" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts2-notification-publication-provider-information/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts2-notification-publication-provider-information.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts2-notification-publication-provider-information/> .
+
+# TS03 - Specification of Wallet Unit Attestations (WUA) used in issuance of PID and Attestations
+<https://eudi.dev/latest/technical-specifications/ts3-wallet-unit-attestation/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of Wallet Unit Attestations (WUA) used in issuance of PID and Attestations" ;
+  ex:shortname "eudi-ts03" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts3-wallet-unit-attestation/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.5.2" ;
+  dcterms:date "26 May 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts3-wallet-unit-attestation/> .
+
+# TS04 - Specification for ZKP Implementation in EUDI Wallet
+<https://eudi.dev/latest/technical-specifications/ts4-zkp/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification for ZKP Implementation in EUDI Wallet" ;
+  ex:shortname "eudi-ts04" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts4-zkp/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts4-zkp.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts4-zkp/> .
+
+# TS05 - Specification of common formats and API for Relying Party Registration information
+<https://eudi.dev/latest/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of common formats and API for Relying Party Registration information" ;
+  ex:shortname "eudi-ts05" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.2.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information/> .
+
+# TS06 - Common Set of Relying Party Information to be Registered
+<https://eudi.dev/latest/technical-specifications/ts6-common-set-of-rp-information-to-be-registered/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Common Set of Relying Party Information to be Registered" ;
+  ex:shortname "eudi-ts06" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts6-common-set-of-rp-information-to-be-registered/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.2.2" ;
+  dcterms:date "20 August 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts6-common-set-of-rp-information-to-be-registered.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts6-common-set-of-rp-information-to-be-registered/> .
+
+# TS07 - Specification of Common Interface for Data Deletion Requests to Relying Parties
+<https://eudi.dev/latest/technical-specifications/ts7-common-interface-for-data-deletion-request/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of Common Interface for Data Deletion Requests to Relying Parties" ;
+  ex:shortname "eudi-ts07" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts7-common-interface-for-data-deletion-request/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0" ;
+  dcterms:date "12 July 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts7-common-interface-for-data-deletion-request.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts7-common-interface-for-data-deletion-request/> .
+
+# TS08 - Specification of Common Interface for reporting of Relying Parties to Data Protection Authorities
+<https://eudi.dev/latest/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of Common Interface for reporting of Relying Parties to Data Protection Authorities" ;
+  ex:shortname "eudi-ts08" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0" ;
+  dcterms:date "12 August 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa/> .
+
+# TS09 - Specification of Wallet to Wallet interactions
+<https://eudi.dev/latest/technical-specifications/ts9-wallet-to-wallet-interactions/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of Wallet to Wallet interactions" ;
+  ex:shortname "eudi-ts09" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts9-wallet-to-wallet-interactions/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.1" ;
+  dcterms:date "28 May 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts9-wallet-to-wallet-interactions.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts9-wallet-to-wallet-interactions/> .
+
+# TS10 - Data Portability and Download (Export)
+<https://eudi.dev/latest/technical-specifications/ts10-data-portability-and-download-%28export%29/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Data Portability and Download (Export)" ;
+  ex:shortname "eudi-ts10" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts10-data-portability-and-download-%28export%29/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.2" ;
+  dcterms:date "4 February 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts10-data-portability-and-download-(export> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts10-data-portability-and-download-%28export%29/> .
+
+# TS11 - Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations
+<https://eudi.dev/latest/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations" ;
+  ex:shortname "eudi-ts11" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes/> .
+
+# TS12 - Specification of Strong Customer Authentication (SCA) Implementation with the Wallet
+<https://eudi.dev/latest/technical-specifications/ts12-electronic-payments-SCA-implementation-with-wallet/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification of Strong Customer Authentication (SCA) Implementation with the Wallet" ;
+  ex:shortname "eudi-ts12" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts12-electronic-payments-SCA-implementation-with-wallet/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts12-electronic-payments-SCA-implementation-with-wallet.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts12-electronic-payments-SCA-implementation-with-wallet/> .
+
+# TS13 - Specification for the implementation of Zero-Knowledge Proofs based on arithmetic circuits in the EUDI Wallet
+<https://eudi.dev/latest/technical-specifications/ts13-zksnarks/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification for the implementation of Zero-Knowledge Proofs based on arithmetic circuits in the EUDI Wallet" ;
+  ex:shortname "eudi-ts13" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts13-zksnarks/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0.1" ;
+  dcterms:date "30 January 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts13-zksnarks.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts13-zksnarks/> .
+
+# TS14 - Specification for the implementation of Zero-Knowledge Proofs based on multi-message signatures in the EUDI Wallet
+<https://eudi.dev/latest/technical-specifications/ts14-zkps-from-mms/> a ex:Specification ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "Specification for the implementation of Zero-Knowledge Proofs based on multi-message signatures in the EUDI Wallet" ;
+  ex:shortname "eudi-ts14" ;
+  ex:landingPage <https://eudi.dev/latest/technical-specifications/ts14-zkps-from-mms/> ;
+  dcterms:publisher "European Commission" ;
+  bibo:status "1.0" ;
+  dcterms:date "27 February 2026" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:source <https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts14-zkps-from-mms.md> ;
+  ex:source <https://eudi.dev/latest/technical-specifications/ts14-zkps-from-mms/> .

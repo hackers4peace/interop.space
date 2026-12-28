@@ -105,6 +105,22 @@ const InfoPage: Component = () => {
             <AttributionLink href="https://interoperable-europe.ec.europa.eu/" />)
           </li>
           <li>
+            EU Digital Identity Wallet specifications, Large Scale Pilot and
+            Reference Implementation data from the European Commission (
+            <AttributionLink href="https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home" />
+            ), the Architecture and Reference Framework (
+            <AttributionLink href="https://eudi.dev/latest/" />
+            ), the standards and technical specifications repository (
+            <AttributionLink href="https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications" />
+            ), the Reference Implementation repositories list (
+            <AttributionLink href="https://docs.eudi.dev/latest/reference-implementation/repositories-list/" />
+            ), the GitHub contributors graph (
+            <AttributionLink href="https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/graphs/contributors" />
+            ) and the EWC EUDI Wallet RFCs and ITB conformance tables (
+            <AttributionLink href="https://ewc-consortium.github.io/eudi-wallet-rfcs/" />
+            ), CC BY 4.0 and Apache-2.0
+          </li>
+          <li>
             Project, committee and committer data from Apache projects (
             <AttributionLink href="https://projects.apache.org/" />)
           </li>

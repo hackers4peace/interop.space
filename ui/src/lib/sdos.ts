@@ -49,6 +49,9 @@ const LEGACY_IDS: Record<string, string> = {
   'local-first': 'https://www.localfirst.fm/',
   localfirstconf: 'https://www.localfirst.fm/',
   linkml: 'https://linkml.io/',
+  eudi: 'https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home',
+  'eu-digital-identity-wallet': 'https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home',
+  'eudi-wallet': 'https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home',
 }
 
 export const normalizeSdoId = (id: string | undefined): string | undefined =>

@@ -66,6 +66,7 @@ devbox run seed -- fedidb                  # only data/fedidb/*.nq
 devbox run seed -- localfirst              # only data/localfirst/*.nq
 devbox run seed -- wikidata                # only data/dump/wikidata/locations.nq
 devbox run seed -- linkml                  # only the curated data/linkml/*.ttl
+devbox run seed -- eudi                    # only the curated data/eudi/*.ttl
 devbox run seed -- apache                  # curated data/apache/*.ttl + Apache dump + Wikidata locations when dumped
 devbox run seed -- publications            # data/publications.ttl + data/solid
 devbox run seed -- ietf data/nlnet.ttl     # a stage group plus one curated file
@@ -75,8 +76,8 @@ devbox run seed -- static wikidata         # curated files + Wikidata location d
 ```
 
 The targets are `all` (default), `static`, `fedidb`, `localfirst`, `wikidata`,
-`linkml`, `apache`, `publications`, a stage group under `data/dump/` (`w3c`,
-`ietf`, `cross`, …), or a `.ttl`/`.nq` file or directory path. `apache` keeps
+`linkml`, `eudi`, `apache`, `publications`, a stage group under `data/dump/`
+(`w3c`, `ietf`, `cross`, …), or a `.ttl`/`.nq` file or directory path. `apache` keeps
 its stage-group meaning and adds the curated `data/apache` files and, when
 dumped, `data/dump/wikidata/locations.nq` (Wikidata labels for its locations).
 `all` includes the generated exports and the curated files. `seed` only
@@ -235,6 +236,35 @@ OSOR sub-bodies, and the 2026 SEMIC/OSOR events linked to Wikidata city
 entities. The directory is named after SEMIC, the first collection added; it
 covers both sub-bodies. See `data/semic/README.md` for sources, event dates
 and the RDF mapping. The files are part of `seed -- static` and `seed -- all`.
+
+## EU Digital Identity Wallet data
+
+`data/eudi/` holds a semi-manual snapshot of the **EU Digital Identity
+Wallet (EUDI)** programme: the Architecture and Reference Framework (ARF
+v3.0.0), the 14 European Commission technical specifications (TS01–TS14), the
+13 EWC EUDI Wallet RFCs with their cross-references and JSON schema links, the
+EWC ITB conformance tables for 18 implementer offerings, the 42 repositories
+of the Reference Implementation, the European institutions and Large Scale
+Pilot consortia, and the 35 GitHub contributors listed as ARF authors. The
+EDICG and the EWC RFC group are `ex:Group` records linking their
+specifications. Unlike the W3C and IETF dumps, this is a curated snapshot: the
+Commission pages, EWC RFC repository and GitHub metadata were reviewed by
+hand, with sources and counts documented in `data/eudi/README.md`.
+
+The EUDI home page
+(<https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home>)
+is the `ex:sdo` and organization identifier. The SDO card in
+`ui/src/data/sdos.json` uses the display name **EU Digital Identity Wallet
+(EUDI)** and `ui/public/logos/eudi.svg`; `?sdo=eudi` is accepted as a legacy
+id. The files are part of `seed -- static` and `seed -- all`, or seed just this
+directory with:
+
+```sh
+devbox run seed -- eudi
+```
+
+See `data/eudi/README.md` for the specification versions, repository list,
+identity matches and refresh steps.
 
 ## LinkML data
 

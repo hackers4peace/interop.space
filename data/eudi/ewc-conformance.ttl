@@ -1,0 +1,252 @@
+# EWC ITB conformance data (EWC Wallet Implementers, EWC 3.0 / Phase 03).
+#
+# One-time manual snapshot of the implementer tables published on the EWC RFC
+# site: https://ewc-consortium.github.io/eudi-wallet-rfcs/
+# Source Markdown (README tables):
+#   https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md
+# Snapshot: 2026-12-28.
+#
+# The page has three tables — Individual Wallets, Organisational Wallets (With
+# Issuer/Holder/Verifier functionalities) and Issuer and/or Verifier Only —
+# and each row is a wallet or enterprise offering with a check mark per EWC
+# RFC it reports through the EWC Interoperability Test Bed (ITB) survey. The
+# 19 published rows collapse to 18 offerings: Digidentity appears in both the
+# Individual and Issuer/Verifier tables with the same coverage, so it is
+# recorded once with both ex:category values.
+#
+# Each offering is a doap:Project with:
+#   - doap:name from the table row and ex:vendor as printed in the offering
+#     name where a vendor is named;
+#   - ex:category for each table it appears in;
+#   - doap:homepage for the row's URL link and doap:download-page for iOS and
+#     Android app links where published;
+#   - doap:implements for every RFC column marked compliant, pointing at the
+#     EWC RFC specification nodes in ewc-specs.ttl (so each RFC page lists
+#     the ITB-compliant implementations);
+#   - ex:conformance with the ITB/EWC 3.0 conformance status from the page.
+# No ex:sdo is set: these are third-party offerings, not EUDI project software,
+# following the same rule as LinkML's third-party ecosystem tools. The binary
+# doap:implements relation is still how the specification pages join them.
+# No maintainers are recorded: the conformance table names offerings and
+# vendors, not people.
+#
+# Subjects are UUIDv5 values (URL namespace) derived from
+# `eudi:ewc-software:<name slug>`.
+
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org#> .
+
+# iGrant.io - Data Wallet
+<urn:uuid:757aaae3-180d-58a4-a5a0-7f7ef09f3669> a doap:Project ;
+  doap:name "iGrant.io - Data Wallet" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "iGrant.io" ;
+  ex:category "Individual Wallets" ;
+  doap:homepage <https://www.igrant.io/datawallet-for-eudi-wallet.html> ;
+  doap:download-page <https://apple.co/2Mz9nJp> ;
+  doap:download-page <https://play.google.com/store/apps/details?id=io.igrant.mobileagent> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc006-organisational-wallet-unit-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc011-payments-with-verifiable-receipts.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Lissi ID-Wallet
+<urn:uuid:c57ee535-a862-5df4-a7bd-4506ed5edc70> a doap:Project ;
+  doap:name "Lissi ID-Wallet" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Lissi" ;
+  ex:category "Individual Wallets" ;
+  doap:download-page <https://apps.apple.com/de/app/lissi-id-wallet/id6475958390> ;
+  doap:download-page <https://play.google.com/store/apps/details?id=io.lissi.mobile.android> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Validated ID
+<urn:uuid:086e9a16-cfe7-5bf3-a46b-e7012bd400e7> a doap:Project ;
+  doap:name "Validated ID" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Validated ID" ;
+  ex:category "Individual Wallets" ;
+  doap:download-page <https://apps.apple.com/us/app/id-wallet-lsp/id6504026408> ;
+  doap:download-page <https://play.google.com/store/apps/details?id=com.vididentity.wallet.lsp> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Digidentity
+<urn:uuid:47284e21-c51a-5129-b3fd-880e360e3b77> a doap:Project ;
+  doap:name "Digidentity" ;
+  doap:shortdesc "Individual wallet and issuer/verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Digidentity" ;
+  ex:category "Individual Wallets" , "Issuer and/or Verifier Only" ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# E-Group MyD
+<urn:uuid:b70d79bf-1971-5c13-a1da-e865914f2ad5> a doap:Project ;
+  doap:name "E-Group MyD" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "E-Group" ;
+  ex:category "Individual Wallets" ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# SE - DIGG
+<urn:uuid:5f17e483-d81f-56ce-b860-74908aacccc9> a doap:Project ;
+  doap:name "SE - DIGG" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "DIGG" ;
+  ex:category "Individual Wallets" ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Identity Consortium
+<urn:uuid:7724a870-baa2-51e1-a4b7-8eb97d503281> a doap:Project ;
+  doap:name "Identity Consortium" ;
+  doap:shortdesc "Individual wallet reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Identity Consortium" ;
+  ex:category "Individual Wallets" ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# iGrant.io - Organisation Wallet Suite
+<urn:uuid:a0fcb226-f61b-5800-a7aa-c64ffef9ec71> a doap:Project ;
+  doap:name "iGrant.io - Organisation Wallet Suite" ;
+  doap:shortdesc "Organisational wallet offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "iGrant.io" ;
+  ex:category "Organisational Wallets (With Issuer/Holder/Verifier functionalities)" ;
+  doap:homepage <https://www.igrant.io/organisationwallet-for-eudi-wallet.html> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc006-organisational-wallet-unit-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc011-payments-with-verifiable-receipts.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Mini-Wallet
+<urn:uuid:dc48397e-763b-5e53-91d7-2ca23a458428> a doap:Project ;
+  doap:name "Mini-Wallet" ;
+  doap:shortdesc "Organisational wallet offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:category "Organisational Wallets (With Issuer/Holder/Verifier functionalities)" ;
+  doap:homepage <https://test.minisuomi.fi/swagger/> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# VIDidentity Studio
+<urn:uuid:4d4e3ce0-3e97-5699-9de7-e5f7d2db9618> a doap:Project ;
+  doap:name "VIDidentity Studio" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "VIDidentity" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://studio.vididentity.net/login> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Lissi EUDI Wallet Connector
+<urn:uuid:d44ce48f-51e3-5d19-8474-2a4921550543> a doap:Project ;
+  doap:name "Lissi EUDI Wallet Connector" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Lissi" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://www.lissi.id/> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# University of Aegean
+<urn:uuid:8ff6a95a-7550-5df2-bd49-80b05eb4b3d1> a doap:Project ;
+  doap:name "University of Aegean" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "University of Aegean" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# SICPA Digital Trust Suite
+<urn:uuid:62585bbb-a9bc-51c6-9668-f2599a285732> a doap:Project ;
+  doap:name "SICPA Digital Trust Suite" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "SICPA" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://docs.dip.sicpa.com/> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# CZ.NIC
+<urn:uuid:af9c32a6-6b68-5783-bec0-2c90183f2f69> a doap:Project ;
+  doap:name "CZ.NIC" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "CZ.NIC" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://eudiw.regtest.nic.cz/.well-known/openid-credential-issuer> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Amadeus
+<urn:uuid:3479c1cf-9d90-50e8-add9-c3bf9f9691b5> a doap:Project ;
+  doap:name "Amadeus" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Amadeus" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://amadeus.com/en> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Robert Bosch GmbH
+<urn:uuid:56b149be-cc52-5ab8-a137-def124e74f45> a doap:Project ;
+  doap:name "Robert Bosch GmbH" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Robert Bosch GmbH" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://orgwallet.de> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Infocert
+<urn:uuid:73c57398-cb40-5373-850c-dd6d248dfbd2> a doap:Project ;
+  doap:name "Infocert" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Infocert" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://infocert.digital/> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .
+
+# Signicat
+<urn:uuid:4169c51f-0754-5d9f-a63c-ced06093b87b> a doap:Project ;
+  doap:name "Signicat" ;
+  doap:shortdesc "Issuer and/or verifier offering reported as EWC ITB compliant (EWC 3.0, Phase 03)." ;
+  ex:vendor "Signicat" ;
+  ex:category "Issuer and/or Verifier Only" ;
+  doap:homepage <https://api.signicat.dev/wallet-poc/issuer/.well-known/openid-credential-issuer> ;
+  doap:implements <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html> , <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html> , <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> ;
+  ex:conformance "EWC Interoperability Test Bed (ITB) compliant — EWC 3.0 (Phase 03)" ;
+  ex:source <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  dcterms:source <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/README.md> .

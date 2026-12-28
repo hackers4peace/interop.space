@@ -1,0 +1,64 @@
+# European Digital Identity Cooperation Group (EDICG) and the EWC RFC group.
+#
+# The ARF and the European Commission technical specifications are developed
+# in the Common Union Toolbox by the European Commission with the EDICG
+# (formerly the eIDAS Expert Group) and the European Standards Organisations.
+# The group page is not a W3C group; it is curated here so the ARF and TS
+# specification pages show who delivers them.
+#
+# Sources:
+#   https://digital-strategy.ec.europa.eu/en/policies/european-digital-identity-cooperation-group
+#   https://eudi.dev/latest/about/
+#   https://ewc-consortium.github.io/eudi-wallet-rfcs/
+#   https://github.com/EWC-consortium/eudi-wallet-rfcs
+# Snapshot: 2026-12-28.
+#
+# Seeded with `devbox run seed -- static` or `devbox run seed -- eudi`.
+
+@prefix ex: <http://example.org#> .
+
+<https://digital-strategy.ec.europa.eu/en/policies/european-digital-identity-cooperation-group> a ex:Group ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "European Digital Identity Cooperation Group" ;
+  ex:shortname "EDICG" ;
+  ex:homepage <https://digital-strategy.ec.europa.eu/en/policies/european-digital-identity-cooperation-group> ;
+  ex:description "Cooperation group of Member State experts, formerly the eIDAS Expert Group, that develops the Common Union Toolbox and the ARF together with the European Commission." ;
+  ex:source <https://eudi.dev/latest/about/> ;
+  ex:specification
+    <https://eudi.dev/latest/>,
+    <https://eudi.dev/latest/technical-specifications/ts1-eudi-wallet-trust-mark/>,
+    <https://eudi.dev/latest/technical-specifications/ts2-notification-publication-provider-information/>,
+    <https://eudi.dev/latest/technical-specifications/ts3-wallet-unit-attestation/>,
+    <https://eudi.dev/latest/technical-specifications/ts4-zkp/>,
+    <https://eudi.dev/latest/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information/>,
+    <https://eudi.dev/latest/technical-specifications/ts6-common-set-of-rp-information-to-be-registered/>,
+    <https://eudi.dev/latest/technical-specifications/ts7-common-interface-for-data-deletion-request/>,
+    <https://eudi.dev/latest/technical-specifications/ts8-common-interface-for-reporting-of-wrp-to-dpa/>,
+    <https://eudi.dev/latest/technical-specifications/ts9-wallet-to-wallet-interactions/>,
+    <https://eudi.dev/latest/technical-specifications/ts10-data-portability-and-download-%28export%29/>,
+    <https://eudi.dev/latest/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes/>,
+    <https://eudi.dev/latest/technical-specifications/ts12-electronic-payments-SCA-implementation-with-wallet/>,
+    <https://eudi.dev/latest/technical-specifications/ts13-zksnarks/>,
+    <https://eudi.dev/latest/technical-specifications/ts14-zkps-from-mms/> .
+
+<https://ewc-consortium.github.io/eudi-wallet-rfcs/> a ex:Group ;
+  ex:sdo <https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/694487738/EU+Digital+Identity+Wallet+Home> ;
+  ex:name "EWC EUDI Wallet Request for Comments (RFCs)" ;
+  ex:shortname "EWC RFCs" ;
+  ex:homepage <https://ewc-consortium.github.io/eudi-wallet-rfcs/> ;
+  ex:description "The EU Digital Wallet Consortium's EWC Large Scale Pilot work group publishing the EUDI Wallet RFCs and the ITB interoperability profile." ;
+  ex:source <https://github.com/EWC-consortium/eudi-wallet-rfcs> ;
+  ex:specification
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc001-issue-verifiable-credential.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc002-present-verifiable-credentials.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc003-issue-person-identification-data.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc004-individual-wallet-attestation.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc005-issue-legal-person-identification-data.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc006-organisational-wallet-unit-attestation.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc007-payment-wallet-attestation.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/payment-rfcs/ewc-rfc008-payment-data-confirmation.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc010-long-term-certifice-qes-creation.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc011-payments-with-verifiable-receipts.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc012-trust-mechanism.html>,
+    <https://ewc-consortium.github.io/eudi-wallet-rfcs/ewc-rfc013-issue-photoid.html>,
+    <https://github.com/EWC-consortium/eudi-wallet-rfcs/blob/main/ewc-rfc100-interoperability-profile-towards-itb.md> .
